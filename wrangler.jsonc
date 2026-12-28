@@ -1,0 +1,7 @@
+{
+  // Shab Neshini, party games. Static files only: Cloudflare serves site/ at games.mooteef.shop.
+  "name": "mooteef-games",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "games.mooteef.shop", "custom_domain": true }]
+}

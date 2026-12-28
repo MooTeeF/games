@@ -1,0 +1,59 @@
+.hub{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;font-size:15px!important;padding:4px 16px!important;min-height:44px}
+.head h2{flex:1}
+.off{opacity:.45}
+.step{display:inline-flex;align-items:center;gap:14px;font:400 32px/1 Lalezar,Tahoma,sans-serif}
+.step button{width:52px;padding:0;font-size:26px}
+.names{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+/* players and teams */
+.strip{display:grid;grid-template-columns:repeat(var(--per),minmax(0,1fr));gap:6px}
+.pl{background:var(--team);color:#fff;border-radius:12px;padding:4px 10px;min-height:0;font-size:16px;font-weight:700;line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:start}
+button.pl{min-height:48px}
+.pl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl b{direction:ltr;font:400 1.25em/1.2 Lalezar,Tahoma,sans-serif}
+.pl.on{outline:4px solid var(--ink)}
+.pl small{font-size:13px;font-weight:600}
+.pl.yes{outline:5px solid var(--good);outline-offset:1px}
+/* the board is a mouth: every question is a tooth, and answering pulls it */
+.grid main{max-width:980px;gap:12px;padding-top:14px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.head h2{font-size:clamp(24px,6.5vw,36px)}
+.jaw{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:4px;background:var(--ink);border-radius:34px 34px 44px 44px;overflow:hidden;padding-bottom:20px;box-shadow:0 0 0 7px var(--lip),0 7px 0 7px var(--lip2);margin:7px 7px 14px}
+.gum{background:var(--lip);color:#fff;font:400 clamp(13px,3.5vw,24px)/1.15 Lalezar,Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 3px;min-height:66px;margin-inline:-2px;text-wrap:balance}
+.jaw button,.hole{min-height:58px;padding:0;margin-inline:2px;font:400 clamp(21px,6vw,36px)/1 Lalezar,Tahoma,sans-serif;color:var(--lip);border-radius:9px 9px 18px 18px;padding-top:4px}
+.jaw button{background:#fff;box-shadow:inset 0 -6px 0 #f0e2e4}
+.hole{background:#571243}
+/* question */
+.ask main{max-width:980px;gap:12px;padding-top:14px}
+.clock{display:grid;grid-template-columns:1fr minmax(96px,130px) 1fr;align-items:center;gap:10px}
+.clock .big{font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+.clock .val{text-align:end;font:400 21px/1.3 Lalezar,Tahoma,sans-serif}
+.clock .row{grid-column:1/4;justify-content:space-between}
+.low #sec{color:var(--lip2)}
+.box{display:grid;gap:10px;align-content:center}
+.q{background:var(--lip);color:#fff;border-radius:26px;padding:20px 18px;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 clamp(27px,7vw,46px)/1.3 Lalezar,Tahoma,sans-serif;text-wrap:balance}
+.q.long{font-size:clamp(23px,5.8vw,38px)}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.os button,.os div{background:#fff;border-radius:9px 9px 22px 22px;min-height:66px;padding:8px 10px;font-weight:700;font-size:clamp(17px,4.4vw,25px);line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:1}
+.os small{font-size:14px;line-height:1.3}
+.os .sel{background:var(--ink);color:#fff}
+.os .dim{opacity:.55}
+.os .cut{background:none;text-decoration:line-through;opacity:.5;box-shadow:inset 0 0 0 2px var(--ink)}
+.os .ok{background:var(--good);color:#fff}
+.os .ans{grid-column:1/3;background:var(--good);color:#fff;font:400 clamp(28px,7vw,48px)/1.2 Lalezar,Tahoma,sans-serif}
+.os .show{grid-column:1/3;background:var(--ink);color:#fff}
+.act{display:grid;gap:8px;align-content:center}
+.act p{font-weight:700;font-size:18px;line-height:1.4}
+.act .say{font:400 clamp(28px,7.6vw,48px)/1.2 Lalezar,Tahoma,sans-serif;background:var(--team);color:#fff;border-radius:18px;padding:12px 20px;text-align:center}
+.act .row{justify-content:center}
+.wager main{max-width:980px;justify-content:center}
+.wager h2{font-size:clamp(34px,9vw,64px)}
+.wager .pl{flex-direction:column;align-items:stretch;gap:0;min-height:66px}.wager .pl div{display:flex;justify-content:space-between;gap:6px}
+.winner{width:min(100%,330px);margin:0 auto}
+.end h2{text-align:center;font-size:clamp(38px,10vw,70px)}
+.end .pl{font-size:19px;padding:9px 16px}
+.goodb{background:var(--good);color:#fff}.badb{background:var(--lip);color:#fff}
+.act .head p{flex:1}.head .quiet{padding:4px 6px;font-size:14px}
+@media(orientation:portrait) and (max-width:700px){
+.many{--per:3!important}.many .pl{padding:4px 10px;font-size:15px}.end .winner{width:min(100%,32vh)}
+.tight .pl{flex-direction:column;align-items:stretch;gap:0;text-align:center;font-size:14px;padding:3px 5px;line-height:1.35}.tight .pl span{font-size:14px}
+.wager .tight .pl div{flex-direction:column;gap:0}}

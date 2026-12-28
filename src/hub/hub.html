@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شب‌نشینی</title>
+<meta name="claude:search" content="@@DESC@@">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Lalezar;src:url(data:font/woff2;base64,@@F1@@) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:400 800;src:url(data:font/woff2;base64,@@F2@@) format('woff2')}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#35082a;color:#35082a;font:16px/1.5 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{height:100vh;height:100dvh;min-height:300px;display:flex;flex-direction:column}
+header{color:#fff;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+h1{margin:0;font:400 clamp(36px,10vw,60px)/1.1 Lalezar,Tahoma,sans-serif}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+button{touch-action:manipulation}
+.tools button,dialog button{min-height:44px;border:0;border-radius:14px;padding:6px 16px;font:700 16px/1.3 Vazirmatn,Tahoma,sans-serif;background:#fff;color:#35082a;cursor:pointer}
+.tools .go,dialog .go{background:#c8102e;color:#fff}
+.tools button:focus-visible,dialog button:focus-visible,#wait button:focus-visible,footer a:focus-visible{outline:4px solid #ffbe1a;outline-offset:2px}
+footer{color:#fff;text-align:center;font-size:14px;padding:6px 14px calc(6px + env(safe-area-inset-bottom))}
+footer a{color:#ffbe1a;font-weight:700;display:inline-block;padding:6px 4px}
+nav button{transition:opacity .12s steps(2),filter .12s steps(2)}
+nav.spin button{opacity:.28}nav.spin button.on{opacity:1}
+dialog{border:0;border-radius:24px;padding:22px 22px 20px;width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 24px);overflow:auto;color:#35082a;background:#fff}
+dialog::backdrop{background:rgba(53,8,42,.72)}
+dialog h2{margin:0 0 10px;font:400 clamp(28px,7vw,38px)/1.2 Lalezar,Tahoma,sans-serif}
+dialog p{margin:0 0 14px}dialog ol{list-style:persian}dialog ol,dialog ul{margin:0 0 16px;padding-inline-start:24px}dialog li{margin-bottom:8px}
+dialog .row{display:flex;flex-wrap:wrap;gap:8px}dialog .row button{background:#35082a;color:#fff}dialog .row .go{background:#c8102e}dialog .row .soft{background:#eadfe8;color:#35082a}
+#won ul{list-style:none;padding:0}#won li{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:18px}#won li span:last-child{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.crown{width:26px;height:20px;fill:#ffbe1a;stroke:#35082a;stroke-width:2;stroke-linejoin:round}
+#pick .show{display:flex;align-items:center;gap:16px;background:var(--g);border-radius:18px;padding:12px 16px;margin-bottom:14px}#pick .show svg{width:104px;height:118px;flex:none;overflow:visible}#pick .show b{font:400 34px/1.2 Lalezar,Tahoma,sans-serif;display:block}
+nav{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);min-height:0}
+nav button{border:0;margin:0;font:inherit;color:inherit;background:var(--g);cursor:pointer;padding:12px 10px 18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;touch-action:manipulation;overflow:hidden}
+nav button:active svg{transform:scale(1.06)}
+nav button:disabled{cursor:default}
+nav button:focus-visible{outline:5px solid #35082a;outline-offset:-8px}
+nav svg{display:block;width:min(100%,34vh);flex:1 1 0;min-height:0;overflow:visible}
+nav b{font:400 clamp(30px,8.4vw,58px)/1.15 Lalezar,Tahoma,sans-serif}
+nav span{font-weight:600;text-align:center;text-wrap:balance}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#35082a}
+@media(orientation:landscape){
+nav{grid-template-columns:repeat(4,1fr)}
+header{flex-direction:row;justify-content:space-between;padding:6px 16px}h1{font-size:min(6vw,12vh)}footer{padding:1px 14px;font-size:13px}footer a{padding:4px}
+nav b{font-size:min(5.4vw,13vh)}nav button{padding:10px 10px 14px}nav span{font-size:clamp(14px,1.6vw,20px)}}
+footer{font-size:11px;font-weight:400}footer a{color:inherit;font-weight:400}
+iframe.warm{visibility:hidden;pointer-events:none}
+#wait{position:fixed;inset:0;z-index:1;background:var(--g);display:grid;place-content:center;justify-items:center;gap:10px;text-align:center}#wait[hidden]{display:none}#wait svg{height:min(46vh,300px)}#wait button{min-height:44px;border:0;border-radius:14px;padding:6px 20px;font:700 16px/1.3 Vazirmatn,Tahoma,sans-serif;background:#fff;color:#35082a}#wait p{margin:0;font-size:22px;font-weight:700;color:#35082a}
+</style>
+</head>
+<body>
+<main><header><h1>شب‌نشینی</h1><div class="tools"><button class="go" id="pick-open">چی بازی کنیم؟</button><button id="help-open">بار اولتونه؟</button><button id="won-open" hidden>تاج‌های امشب</button></div></header>
+<nav id="nav" aria-label="بازی‌ها"></nav>
+<footer>@@BY@@</footer></main>
+<div id="wait" role="status" hidden></div>
+<dialog id="help" aria-labelledby="help-h"><h2 id="help-h">سه قدم تا بازی</h2>
+<ol><li>یک گوشی برای همه کافی است. بخوابانیدش، یا روی تلویزیون بیندازید.</li>
+<li>یک بازی را بزنید. قانون‌هایش توی صفحه‌ی اول همان بازی است.</li>
+<li>تیم‌ها را بچینید و «بزن بریم»!</li></ol>
+<p>لب‌گزه و ادا اطوار دست‌کم چهار نفر می‌خواهند. حاضرجواب و ذره‌بین دونفره هم می‌چسبند.</p>
+<div class="row"><button class="go" data-close>فهمیدم</button></div></dialog>
+<dialog id="pick" aria-labelledby="pick-h"></dialog>
+<dialog id="won" aria-labelledby="won-h"></dialog>
+<script type="application/json" id="frames">@@FRAMES@@</script>
+<script>
+{
+const GAMES=[@@GAMES@@];
+const nav=document.getElementById('nav'),frames=JSON.parse(document.getElementById('frames').textContent),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+nav.innerHTML=GAMES.map(g=>`<button id="${g.id}-open" data-id="${g.id}" style="--g:${g.c}" ${g.soon?'disabled':''}><svg viewBox="-60 -170 520 590" aria-hidden="true">${frames[g.id][0]}</svg><b>${g.name}</b><span>${g.say}</span></button>`).join('');
+const $=s=>document.querySelector(s),fa=n=>Number(n).toLocaleString('fa-IR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let f=0,open=null;
+if(!calm)setInterval(()=>{if(open||document.hidden)return;f++;nav.querySelectorAll('svg').forEach((s,i)=>{const a=frames[GAMES[i].id];s.innerHTML=a[(f+i*3)%a.length]})},150);
+/* Each game is its own page, shown over the menu; the address keeps which one is open.
+   While the menu is on screen the game pages load quietly behind it, so a tap opens one at once. */
+const warm=new Map(),wait=$('#wait');let cur=null,late;
+function page(g){
+  const i=document.createElement('iframe');i.name='hub';i.title=g.name;i.allow='autoplay; fullscreen; screen-wake-lock';i.className='warm';i.style.background=g.c;i.src=g.id+'.html';
+  i.onload=()=>{i.ready=true;if(i===cur)front(i);else ahead()};
+  i.onerror=()=>warm.delete(g.id);
+  warm.set(g.id,i);document.body.append(i);return i;
+}
+function front(i){clearTimeout(late);wait.hidden=true;i.className='';i.focus()}
+function ahead(){
+  if(open||navigator.connection?.saveData||[...warm.values()].some(i=>!i.ready))return;
+  const g=GAMES.find(g=>!g.soon&&!warm.has(g.id));if(g)page(g);
+}
+// the strips above and below a game on a phone show the page behind it, so it takes the game's colour
+function paint(c){for(const e of [document.documentElement,document.body])e.style.backgroundColor=c;let m=$('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=c}
+function show(){
+  const g=GAMES.find(g=>g.id===location.hash.slice(1)&&!g.soon)||null;
+  if(g===open)return;
+  if(cur){cur.remove();warm.delete(open.id);cur=null}
+  open=g;paint(g?g.c:'#35082a');clearTimeout(late);wait.hidden=true;
+  if(!g)return void setTimeout(ahead,600);
+  cur=warm.get(g.id)||page(g);
+  // the other pages would keep drawing behind the game
+  for(const [k,i] of warm)if(i!==cur){i.remove();warm.delete(k)}
+  if(cur.ready)return front(cur);
+  wait.style.setProperty('--g',g.c);wait.innerHTML=`<svg viewBox="-20 -160 440 580" aria-hidden="true">${frames[g.id][0]}</svg><p>${g.name} دارد می‌آید…</p><button class="soft">برگشت</button>`;
+  wait.hidden=false;wait.lastChild.onclick=()=>{location.hash='games';show()};
+  late=setTimeout(()=>{if(!wait.hidden)wait.querySelector('p').textContent='اینترنت کمی کند است، هنوز دارد می‌آید…'},8000);
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(nav.classList.contains('spin'))return;if(b&&!b.disabled){location.hash=b.dataset.id;show()}});
+addEventListener('hashchange',show);
+addEventListener('message',e=>{
+  if(!cur||e.source!==cur.contentWindow)return;
+  if(e.data==='hub'){location.hash='games';show()}
+  else if(typeof e.data?.win==='string')crown(e.data.win.trim().slice(0,30));
+});
+document.addEventListener('click',e=>{if(e.target.matches('[data-close]')||e.target.nodeName==='DIALOG')e.target.closest('dialog').close()});
+$('#help-open').onclick=()=>$('#help').showModal();
+
+/* Crowns of the night: who won how many games on this device; a new night starts 12 hours after the last win */
+const NIGHT=12*3600e3,CROWN='<svg class="crown" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18V4l6 6 5-8 5 8 6-6v14z"/></svg>';
+const won={get(){try{const x=JSON.parse(localStorage.getItem('shab.won'));if(x&&Array.isArray(x.w)&&Date.now()-x.at<NIGHT)return x.w}catch{}return[]},set(w){try{localStorage.setItem('shab.won',JSON.stringify({at:Date.now(),w}))}catch{}mem=w;tools()}};
+let mem=won.get();
+const tools=()=>{$('#won-open').hidden=!mem.length};
+function crown(n){if(!n)return;const w=mem.map(x=>[...x]),i=w.findIndex(x=>x[0]===n);if(i<0)w.push([n,1]);else w[i][1]++;won.set(w)}
+$('#won-open').onclick=()=>{
+  const w=[...mem].sort((a,b)=>b[1]-a[1]);
+  $('#won').innerHTML=`<h2 id="won-h">تاج‌های امشب</h2><ul>${w.map(([n,k])=>`<li><span>${esc(n)}</span><span aria-label="${fa(k)} برد">${k>5?CROWN+'×'+fa(k):CROWN.repeat(k)}</span></li>`).join('')}</ul><p>هر بازی که کسی ببرد، یک تاج می‌گیرد.</p><div class="row"><button class="go" data-close>ادامه بدهیم</button><button class="soft" id="won-clear">از اول بشماریم</button></div>`;
+  $('#won-clear').onclick=()=>{won.set([]);$('#won').close()};
+  $('#won').showModal();
+};
+tools();
+
+/* "What shall we play?": asks how many people, then the panels light up in turn and one is chosen */
+const FEW=['trivia','zoom'],WHY={word:'یکی توضیح می‌دهد، بقیه داد می‌زنند.',mime:'وقتش است یکی آبرویش را بگذارد وسط.',trivia:'ببینیم کی واقعاً حاضرجواب است.',zoom:'چشم‌ها را تیز کنید.'};
+let few=false,last='';
+$('#pick-open').onclick=()=>{
+  $('#pick').innerHTML=`<h2 id="pick-h">چند نفرید؟</h2><p>بگویید تا بازی را ما انتخاب کنیم.</p><div class="row"><button id="pick-few">۲ یا ۳ نفر</button><button id="pick-many">۴ نفر یا بیشتر</button></div>`;
+  $('#pick-few').onclick=()=>spin(true);$('#pick-many').onclick=()=>spin(false);
+  $('#pick').showModal();
+};
+function spin(x){
+  few=x;$('#pick').close();
+  const can=GAMES.map((g,i)=>i).filter(i=>!GAMES[i].soon&&(!few||FEW.includes(GAMES[i].id))),fresh=can.filter(i=>GAMES[i].id!==last),to=fresh[Math.random()*fresh.length|0],b=[...nav.children];
+  let left=calm?0:can.length*3+can.indexOf(to),at=0;
+  nav.classList.add('spin');
+  (function step(){
+    b.forEach((e,i)=>e.classList.toggle('on',i===can[at%can.length]));
+    if(at++<left)return void setTimeout(step,90+at*at*1.6);
+    b.forEach((e,i)=>e.classList.toggle('on',i===to));
+    setTimeout(()=>{nav.classList.remove('spin');b.forEach(e=>e.classList.remove('on'));if(!open)chosen(GAMES[to])},calm?0:650);
+  })();
+}
+function chosen(g){
+  last=g.id;
+  $('#pick').innerHTML=`<h2 id="pick-h">امشب این!</h2><div class="show" style="--g:${g.c}"><svg viewBox="-20 -160 440 580" aria-hidden="true">${frames[g.id][0]}</svg><div><b>${g.name}</b>${WHY[g.id]}</div></div><div class="row"><button class="go" id="pick-go">بزن بریم</button><button class="soft" id="pick-again">یکی دیگر</button></div>`;
+  $('#pick-go').onclick=()=>{$('#pick').close();location.hash=g.id;show()};$('#pick-again').onclick=()=>spin(few);
+  $('#pick').showModal();
+}
+show();
+if(!open)addEventListener('load',()=>setTimeout(ahead,300));
+}
+</script>
+</body>
+</html>

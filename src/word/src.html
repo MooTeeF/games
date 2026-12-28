@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لب‌گزه</title>
+<meta name="claude:search" content="A Persian (Farsi) party game for two to four teams sharing one phone. One player describes a word without saying five forbidden words while the team guesses against a timer. Includes over 600 Persian cards in eighteen categories at two difficulty levels, scoring, passes, fouls and custom cards. Saffron yellow page with a red cartoon mouth that slowly closes as time runs out and gets hit by a flying slipper on a foul. Has a landscape layout for mirroring a phone to a TV. A forbidden-word guessing game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Lalezar;src:url(data:font/woff2;base64,@@F1@@) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:400 800;src:url(data:font/woff2;base64,@@F2@@) format('woff2')}
+:root{color-scheme:light;--ground:#ffbe1a;--ink:#35082a;--lip:#c8102e;--lip2:#94091f;--paper:#fff;--good:#00706b;--team:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.7 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400;line-height:1.2;margin:0}
+h2{font-size:38px}h3{font-size:25px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:8px 20px;cursor:pointer;background:var(--paper);font-weight:700;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.main{background:var(--ink);color:#fff}
+.bigbtn{min-height:62px;font:400 26px/1.2 Lalezar,Tahoma,sans-serif;padding:10px 30px}
+.quiet{background:none;text-decoration:underline;text-underline-offset:6px}
+#app{min-height:100%;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:720px;margin:auto;padding:22px max(18px,env(safe-area-inset-right)) 28px;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+svg{display:block;width:100%;height:auto}
+
+main.home{max-width:1160px;justify-content:center;gap:14px;text-align:center}
+main.home h1{font-size:clamp(84px,24vw,190px);line-height:1}
+main.home .mouth{width:min(100%,640px);margin:0 auto;background:none;padding:0;border-radius:40px}
+main.home p{font-size:20px;max-width:32em;margin:0 auto}
+main.home .row{justify-content:center}
+@media(min-width:900px){main.home{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;column-gap:50px;text-align:start}main.home .mouth{width:100%;grid-row:1/5;grid-column:1}main.home h1{align-self:end}main.home p{margin:0}main.home .row{justify-content:start;align-self:start}}
+
+fieldset{border:0;margin:0;padding:0}
+legend{font:400 25px/1.3 Lalezar,Tahoma,sans-serif;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:flex}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{min-height:46px;padding:8px 18px;border-radius:23px;background:#ffdf85;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.opts input:checked+span{background:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+input[type=text]{width:100%;min-height:50px;border:0;border-radius:14px;padding:8px 16px;background:#fff;font-size:17px}
+.names input{background:var(--team);color:#fff;font-weight:700}
+.names input::selection{background:var(--ink)}
+.note{font-size:15px}
+.err{font-weight:700;color:#8d0820}
+
+.ready{background:var(--team);color:#fff}
+.ready main{justify-content:center;text-align:center;align-items:center;gap:24px}
+.ready h2{font-size:clamp(50px,14vw,92px)}
+.ready p{font-size:20px;max-width:28em}
+.ready .bigbtn{background:var(--ground);color:var(--ink)}
+.ready :focus-visible{outline-color:#fff}
+.ready .quiet{color:#fff}
+
+.play main{gap:14px;padding-top:14px;justify-content:center}
+.clock{display:grid;grid-template-columns:1fr minmax(100px,150px) 1fr;align-items:center;gap:12px}
+.clock .big{font-size:58px;line-height:1;font-variant-numeric:tabular-nums}
+.clock .who{text-align:end;font-weight:700;line-height:1.5}
+.low .big{color:var(--lip2)}
+.card{border-radius:26px;overflow:hidden;background:#fff;text-align:center;box-shadow:0 7px 0 var(--ink)}
+.word{background:var(--lip);color:#fff;padding:26px 16px 34px;font:400 clamp(42px,12vw,74px)/1.2 Lalezar,Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;min-height:148px;text-wrap:balance}
+.word.long{font-size:clamp(32px,8.5vw,54px)}
+.teeth{display:flex;margin-top:-18px;gap:2px;padding:0 6px}
+.teeth i{flex:1;height:26px;background:#fff;border-radius:12px 12px 0 0}
+.no{list-style:none;margin:0;padding:4px 16px 18px;font-size:23px;font-weight:700;line-height:1.3}
+.no li{padding:8px 0}
+.no li+li{border-top:2px solid #ffe9ae}
+.acts{margin-top:8px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.acts button{min-height:72px;font:400 24px/1.15 Lalezar,Tahoma,sans-serif;padding:6px}
+.acts small{display:block;font:600 13px/1.4 Vazirmatn,Tahoma,sans-serif}
+.good{background:var(--good);color:#fff}.bad{background:var(--lip);color:#fff}
+.paused{padding:60px 20px;text-align:center;background:#fff;border-radius:26px;display:grid;gap:18px;justify-items:center}
+
+.list{list-style:none;margin:0;padding:6px 18px;background:#fff;border-radius:22px}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-weight:700}
+.list li+li{border-top:2px solid #ffe9ae}
+.list button{min-width:104px;min-height:44px;padding:4px 12px}
+.list small{display:block;font-weight:400;font-size:14px;line-height:1.6}
+.st0{background:#ece4ea}.st1{background:var(--good);color:#fff}.st2{background:var(--lip);color:#fff}.st3{background:#ffdf85}
+.board .board,form.board{display:grid;gap:12px}
+.bar{background:var(--team);color:#fff;border-radius:18px;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:20px}
+.bar .big{font-size:46px;line-height:1;direction:ltr}
+.rules{list-style:persian;margin:0;padding-inline-start:1.5em;display:grid;gap:12px;font-size:18px}
+.delta{font-size:24px}
+@media(max-height:700px){.word{min-height:104px;padding-block:14px 28px}.no{font-size:20px}.no li{padding:5px 0}.acts button{min-height:60px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .22s ease-out}@keyframes in{from{transform:translateY(16px) rotate(-1.5deg)}}}
+main.home .mouth{width:min(100%,430px)}
+.dude{width:min(56vw,230px)}
+.say{display:flex;flex-direction:column;align-items:center;gap:20px}
+.winner{width:min(100%,360px);margin:0 auto}
+.under{justify-content:space-between}
+.mini{display:none;list-style:none;margin:0;padding:0}
+.clock{grid-template-columns:1fr minmax(120px,170px) 1fr}
+#ov{position:fixed;inset:0;z-index:9;background:var(--ground);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;cursor:pointer}
+#ov{overflow:hidden}#ov svg{overflow:visible}
+#ov div{width:min(92vw,62vh,560px)}
+#ov p{font-size:clamp(44px,11vw,96px);text-align:center;line-height:1.15}
+.hub{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;font-size:15px!important;padding:4px 16px!important;min-height:44px;color:var(--ink)}
+/* Phone held sideways and mirrored to a TV: everything on one screen, as large as it goes */
+@media(orientation:landscape) and (max-height:600px){
+main{max-width:none;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+#ov{flex-direction:row;gap:4vw}#ov div{width:min(50vw,92vh)}#ov p{font-size:clamp(48px,10vw,120px);flex:0 1 auto}
+main.home{display:grid;grid-template-columns:min(42vw,88vh) 1fr;align-items:center;column-gap:4vw;row-gap:8px;text-align:start;align-content:center}
+main.home .mouth{width:100%;grid-row:1/4;grid-column:1}
+main.home h1{font-size:min(17vw,34vh);align-self:end}main.home p{margin:0;font-size:17px;line-height:1.5}main.home .row{justify-content:start;gap:8px;align-self:start}
+.home .bigbtn{min-height:52px;padding:6px 22px}main.home button:not(.mouth){font-size:clamp(15px,2vw,22px);padding-inline:16px}
+.ready main{flex:none;flex-direction:row;gap:5vw;height:100vh;height:100dvh}.dude{width:min(32vw,80vh);flex:none}.say{gap:8px;max-width:54vw}.ready h2{font-size:min(11vw,20vh)}.say .row{gap:4px 12px}.ready p{font-size:clamp(14px,4.7vh,20px);line-height:1.45}.ready .bigbtn{min-height:48px;padding-block:4px}
+.play main{display:grid;grid-template-columns:minmax(140px,23vw) 1fr minmax(96px,14vw);grid-template-rows:minmax(0,1fr) auto;gap:4px 14px;flex:none;height:100vh;height:100dvh}
+.clock{display:flex;flex-direction:column;gap:4px;grid-column:1;grid-row:1;min-height:0;justify-content:center}
+.clock .big{font-size:min(9vw,21vh)}#lips{width:min(100%,36vh);flex:0 1 auto}
+.clock:has(.mini li:nth-child(3)){display:grid;grid-template-columns:1fr 1.25fr;align-content:center;gap:10px 4px}.clock:has(.mini li:nth-child(3)) .mini{grid-column:1/3}
+.play main{overflow:clip}
+.clock .who{display:none}.mini{display:grid;gap:4px;width:100%}
+.mini li{display:flex;justify-content:space-between;gap:6px;background:var(--team);color:#fff;border-radius:9px;padding:1px 10px;font-size:clamp(13px,1.6vw,20px);font-weight:700}
+.mini li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini li.on{outline:3px solid var(--ink)}
+.card{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1.15fr 1fr;margin-bottom:7px}
+.word,.word.long{min-height:0;padding:12px 26px 12px 34px;font-size:min(7.6vw,23vh)}.word.long{font-size:min(5.2vw,16vh)}.word.xl{font-size:min(4.3vw,14vh)}
+.teeth{display:none}.no{display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 14px;font-size:min(3.7vw,8.4vh);position:relative}
+.no::before{content:"";position:absolute;inset-block:3px;right:-17px;width:26px;background:radial-gradient(ellipse at 100% 50%,transparent 0,transparent 0),repeating-linear-gradient(#fff 0 calc(12.5% - 3px),transparent 0 12.5%);border-radius:10px}
+.card{min-height:0}.no li{padding:0}.no li+li{padding-top:1vh}
+.acts{grid-column:3;grid-row:1/3;grid-template-columns:1fr;grid-template-rows:2fr 1.2fr 1.2fr;margin:0 0 7px}.acts button{min-height:52px;font-size:clamp(22px,3.4vw,40px)}
+.under{grid-column:1;grid-row:2;gap:4px;flex-wrap:nowrap}.under button{padding:2px 4px;min-height:44px;font-size:14px}
+.paused{grid-column:2/4;grid-row:1/3;padding:14px;align-content:center;gap:10px}
+.review .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}.review .list li+li{border:0}.review main{gap:10px}
+.review h2,.board h2{font-size:32px}
+.board main{gap:12px;justify-content:center}.board .board{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.board .bar{flex-direction:column;gap:4px;font-size:22px}.board .bar .big{font-size:min(10vw,20vh)}
+.board main.over{display:grid;grid-template-columns:min(34vw,76vh) 1fr;align-content:center;column-gap:3vw}.over .winner{width:100%;grid-row:1/4}.board main.over{gap:6px 3vw}.over .bar{line-height:1.3;font-size:19px!important}.over .bar .big{font-size:min(9vw,16vh)!important}.over h2{font-size:min(7vw,15vh);text-align:start!important}.over .bar{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/plain" id="deck">
+@@DECK@@
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const fa=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false});
+const sgn=n=>(n<0?'−':'')+fa(Math.abs(n));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem('labgaze.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('labgaze.'+k,JSON.stringify(v))}catch{}}};
+
+/* Deck: "#id title" opens a category, "!" marks a hard card, then word|five forbidden words */
+const cats=[], deck=[];
+for(const raw of $('#deck').textContent.trim().split('\n')){
+  const l=raw.trim(); if(!l)continue;
+  if(l[0]==='#'){const i=l.indexOf(' ');cats.push({id:l.slice(1,i),name:l.slice(i+1)});continue}
+  const hard=l[0]==='!',[w,f]=l.replace(/^!/,'').split('|');
+  deck.push({w,f:f.split(','),hard,c:cats.at(-1).id});
+}
+const TEAMS=[['تیم انار','#c8102e'],['تیم نعنا','#00706b'],['تیم بادمجان','#55309c'],['تیم گردو','#6b3a17']];
+/* Long words, and phrases with a long unbroken part, are set smaller */
+const size=w=>{const m=Math.max(...w.split(' ').map(x=>x.length));return m>11?'long xl':w.length>11||m>7?'long':''};
+const LABEL=['نیمه‌کاره','درست','خطا','رد'], POINT=[0,1,-1,0];
+const DEF={n:2,names:TEAMS.map(t=>t[0]),sec:60,pass:3,rounds:5,level:'mix',anim:true,tv:true,sound:true,music:'low',cats:[...cats.map(c=>c.id),'mine']}, OK=Number.isFinite, list=k=>{const v=store.get(k);return Array.isArray(v)?v:[]};
+const cfg={...DEF,...store.get('cfg')};
+/* Damaged settings fall back to the defaults, one by one */
+if(![2,3,4].includes(cfg.n))cfg.n=2;
+if(!(OK(cfg.sec)&&cfg.sec>0))cfg.sec=DEF.sec;
+for(const k of ['pass','rounds'])if(!(OK(cfg[k])&&cfg[k]>=0))cfg[k]=DEF[k];
+if(!/^(easy|mix|hard)$/.test(cfg.level))cfg.level=DEF.level;
+if(!/^(off|low|high)$/.test(cfg.music))cfg.music=DEF.music;
+if(!Array.isArray(cfg.cats))cfg.cats=DEF.cats;
+cfg.names=DEF.names.map((x,i)=>typeof cfg.names?.[i]==='string'?cfg.names[i]:x);
+/* Settings saved before the new categories existed: switch those categories on */
+if(cfg.known!==cats.length){cfg.cats=[...new Set([...cfg.cats,...cats.slice(cfg.known||9).map(c=>c.id)])];cfg.known=cats.length}
+let mine=list('mine').filter(m=>typeof m?.w==='string'&&Array.isArray(m.f)), used=list('used');
+let good=0,skip=0;
+const card=c=>typeof c?.w==='string'&&Array.isArray(c.f);
+const sane=g=>g&&[2,3,4].includes(g.n)&&[g.names,g.score,g.turn].every(Array.isArray)&&g.names.length===g.n&&g.score.length===g.n&&g.score.every(OK)&&OK(g.t)&&g.t>=0&&OK(g.sec)&&g.sec>0&&OK(g.pass)
+  &&g.turn.every(t=>card(t)&&[0,1,2,3].includes(t.s))&&(g.phase==='play'?card(g.card):/^(ready|review|board)$/.test(g.phase))?g:null;
+let G=sane(store.get('game')), view='home', tick=0, end=0, left=0, playing=false, lastBeep=0;
+
+/* The mouth: o=1 is wide open, o=0 is biting its lip */
+function lips(o){
+  const ut=62-34*o, dip=ut+15, ui=122-26*o, li=126+94*o, lo=li+58-6*o, c=128;
+  const xs=[[104,24],[132,30],[166,33],[201,33],[235,30],[265,24]];
+  const teeth=xs.map(([x,w],i)=>{const h=[24,32,41,41,32,24][i],k=Math.abs(x+w/2-201)/200,y=ui+k*k*22-10;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${i<3?'#fff':'#f3e6e4'}"/>`}).join('');
+  return `<path d="M28 ${c}C90 ${ui-8} 140 ${ui-8} 200 ${ui-8}S310 ${ui-8} 372 ${c}C320 ${li+14} 260 ${li+14} 200 ${li+14}S80 ${li+14} 28 ${c}Z" fill="#35082a"/>
+<path d="M${200-86*o} ${li+10}C${200-70*o} ${li-52*o} ${200-14*o} ${li-46*o} 200 ${li-32*o}C${200+14*o} ${li-46*o} ${200+70*o} ${li-52*o} ${200+86*o} ${li+10}Z" fill="#ef5b74"/>
+<path d="M22 ${c}C90 ${li+4} 140 ${li} 200 ${li}S310 ${li+4} 378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}S70 ${lo-6} 22 ${c}Z" fill="#c8102e"/>
+<path d="M378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}C185 ${lo+16} 172 ${lo+16} 160 ${lo+14}C180 ${lo+8} 195 ${lo+2} 215 ${lo-3}C290 ${lo-8} 335 ${lo-40} 378 ${c}Z" fill="#94091f"/>
+<path d="M126 ${li+22}Q165 ${li+31} 208 ${li+29}" fill="none" stroke="#ff8b97" stroke-width="9" stroke-linecap="round"/>
+${teeth}
+<path d="M22 ${c}C84 ${ut+34} 124 ${ut} 162 ${ut}C182 ${ut} 190 ${dip} 200 ${dip}S218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C310 ${ui} 255 ${ui} 200 ${ui}S90 ${ui} 22 ${c}Z" fill="#c8102e"/>
+<path d="M200 ${dip}C210 ${dip} 218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C320 ${ui-6} 270 ${ut+34} 236 ${ut+28}C216 ${ut+25} 208 ${dip+16} 200 ${dip+14}Z" fill="#94091f"/>
+<path d="M106 ${ut+30}Q132 ${ut+13} 158 ${ut+13}" fill="none" stroke="#ff8b97" stroke-width="8" stroke-linecap="round"/>`;
+}
+@@JS@@
+@@MUSIC@@
+
+let ac;
+function beep(f,d=.1,type='sine',v=.18){
+  if(!cfg.sound)return;
+  try{audio();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}
+}
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+let lock,want=false; const awake=async on=>{want=on;try{
+  if(on){if(lock&&!lock.released)return;const l=await navigator.wakeLock.request('screen');if(!want||lock&&!lock.released)l.release();else lock=l}
+  else{const l=lock;lock=null;await l?.release()}}catch{}};
+
+const save=()=>store.set('game',G);
+const all=()=>[...deck,...mine.map(m=>({...m,c:'mine'}))];
+const pool=()=>all().filter(c=>cfg.cats.includes(c.c)&&(cfg.level==='mix'||c.c==='mine'||(cfg.level==='hard')===!!c.hard));
+const pick=a=>a[Math.random()*a.length|0];
+function draw(){
+  const p=pool(), inTurn=G.turn.map(t=>t.w);
+  let q=p.filter(c=>!used.includes(c.w)&&!inTurn.includes(c.w));
+  if(!q.length){const ws=new Set(p.map(c=>c.w)),seq=used.filter(w=>ws.has(w)),old=new Set(seq.slice(0,Math.ceil(seq.length/2)));
+    /* Out of new cards: bring back the half seen longest ago */
+    used=used.filter(w=>!old.has(w));q=p.filter(c=>!used.includes(c.w)&&!inTurn.includes(c.w));if(!q.length)q=p.filter(c=>!inTurn.includes(c.w));if(!q.length)q=p}
+  /* Category first, then card, so big categories don't dominate and neighbours differ */
+  let ks=[...new Set(q.map(c=>c.c))];if(ks.length>1)ks=ks.filter(k=>k!==G.last);
+  const k=pick(ks),hard=Math.random()<.5;let z=q.filter(c=>c.c===k);const zz=z.filter(c=>!!c.hard===hard);if(zz.length)z=zz;
+  const c=pick(z);G.last=c.c;
+  used.push(c.w);store.set('used',used);G.card={w:c.w,f:c.f};
+}
+const team=i=>`style="--team:${TEAMS[i][1]}"`;
+const round=()=>Math.floor(G.t/G.n)+1;
+const cur=()=>G.t%G.n;
+const turnScore=()=>G.turn.reduce((s,t)=>s+POINT[t.s],0);
+const passes=()=>G.turn.filter(t=>t.s===3).length;
+function isOver(){
+  if(!G.rounds||G.t===0||G.t%G.n||G.t/G.n<G.rounds)return false;
+  const m=Math.max(...G.score);return G.score.filter(s=>s===m).length===1;
+}
+
+/* Inside the page that holds all the games, offer the way back to it */
+/* The menu page counts who won tonight */
+const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]===m);if(window.name==='hub'&&w.length===1)parent.postMessage({win:w[0]},'*')};
+const HUB=window.name==='hub'?'<button class="hub" data-a="hub">همه‌ی بازی‌ها</button>':'';
+const V={
+home(){return `${HUB}<main class="home"><button class="mouth" data-a="bite" aria-label="دیدن یک شوخی">${still('idle')}</button>
+<h1>لب‌گزه</h1><p>کلمه را برای هم‌تیمی‌هایت توضیح بده، ولی اگر کلمه‌ی ممنوع از دهانت بپرد، امتیاز کم می‌شود!</p>
+<div class="row">${G&&!G.done?`<button class="main bigbtn" data-a="resume">ادامه‌ی بازی</button><button data-a="go:setup">بازی تازه</button>`:`<button class="main bigbtn" data-a="go:setup">شروع بازی</button>${G?`<button data-a="resume">نتیجه‌ی بازی قبل</button>`:''}`}
+<button data-a="go:rules">قانون‌ها</button><button data-a="go:mine">کارت‌های من</button></div></main>`},
+
+rules(){return `<main>${head('قانون‌ها')}<ol class="rules">
+<li>دو تا چهار تیم شوید. هر تیم دست‌کم دو نفر می‌خواهد و یک گوشی برای همه بس است.</li>
+<li>در هر نوبت، یک نفر گوشی را برمی‌دارد و کلمه‌ی قرمز را برای تیم خودش توضیح می‌دهد. هم‌تیمی‌ها نباید کارت را ببینند.</li>
+<li>گفتن خود کلمه، بخشی از آن، هم‌خانواده‌اش یا پنج کلمه‌ی ممنوع روی کارت خطاست. ترجمه، اشاره و ادا هم قبول نیست.</li>
+<li>یک نفر از تیم حریف کنار گوینده می‌نشیند، کارت را می‌بیند و خطاها را می‌گیرد.</li>
+<li>بعد از هر کارت یک دکمه بزنید: «درست» یک امتیاز دارد، «خطا» یک امتیاز کم می‌کند و «رد» امتیازی ندارد.</li>
+<li>دهان کم‌کم بسته می‌شود. وقتی سماور جوش آمد، وقت تمام است.</li>
+<li>آخر نوبت می‌توانید نتیجه‌ها را درست کنید. اگر آخر بازی مساوی شوید، یک دور دیگر بازی می‌کنید.</li></ol>
+<button class="main bigbtn" data-a="go:setup">شروع بازی</button></main>`},
+
+setup(){
+  const radio=(k,opts)=>`<div class="opts">${opts.map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}" ${cfg[k]===v?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+  const n=pool().length;
+  return `<main>${head('بازی تازه')}
+<fieldset><legend>تیم‌ها</legend>${radio('n',[[2,'۲ تیم'],[3,'۳ تیم'],[4,'۴ تیم']])}
+<div class="names" style="margin-top:12px">${cfg.names.slice(0,cfg.n).map((t,i)=>`<input type="text" ${team(i)} id="name-${i}" maxlength="22" aria-label="نام تیم ${fa(i+1)}" value="${esc(t)}">`).join('')}</div></fieldset>
+<fieldset><legend>وقت هر نوبت</legend>${radio('sec',[[45,'۴۵ ثانیه'],[60,'۶۰ ثانیه'],[90,'۹۰ ثانیه']])}</fieldset>
+<fieldset><legend>تعداد دورها</legend>${radio('rounds',[[3,'۳ دور'],[5,'۵ دور'],[8,'۸ دور'],[0,'بی‌پایان']])}</fieldset>
+<fieldset><legend>رد کردن در هر نوبت</legend>${radio('pass',[[1,'۱ بار'],[3,'۳ بار'],[99,'آزاد']])}</fieldset>
+<fieldset><legend>سختی کلمه‌ها</legend>${radio('level',[['easy','آسان'],['mix','مخلوط'],['hard','فقط سخت']])}</fieldset>
+<fieldset><legend>کارت‌ها</legend><div class="opts">${[...cats,...(mine.length?[{id:'mine',name:'کارت‌های من'}]:[])].map(c=>`<label><input type="checkbox" name="cats" id="cat-${c.id}" value="${c.id}" ${cfg.cats.includes(c.id)?'checked':''}><span>${c.name}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>آهنگ</legend>${radio('music',[['off','خاموش'],['low','آرام'],['high','بلند']])}</fieldset>
+<fieldset><legend>تنظیم‌های دیگر</legend><div class="opts"><label><input type="checkbox" id="tv" ${cfg.tv?'checked':''}><span>پخش روی تلویزیون</span></label><label><input type="checkbox" id="anim" ${cfg.anim?'checked':''}><span>انیمیشن‌های خنده‌دار</span></label><label><input type="checkbox" id="sound" ${cfg.sound?'checked':''}><span>صداهای بامزه</span></label></div></fieldset>
+<p class="${n<20?'err':'note'}" role="status">${n<20?`فقط ${fa(n)} کارت انتخاب شده است. دست‌کم ۲۰ کارت لازم است؛ ${cfg.level==='mix'?'':'سختی را «مخلوط» بگذارید یا '}دسته‌های بیشتری انتخاب کنید.`:`با ${fa(n)} کارت بازی می‌کنید.`}${G&&!G.done?' با شروع بازی تازه، بازی نیمه‌کاره‌ی قبلی پاک می‌شود.':''}</p>
+<button class="main bigbtn" data-a="start" ${n<20?'disabled':''}>بزن بریم</button></main>`},
+
+ready(){const i=cur();return `${HUB}<main><div class="dude">${still('idle')}</div><div class="say"><p>${G.rounds&&round()>G.rounds?'دور اضافه، چون مساوی شدید':`دور ${fa(round())}${G.rounds?` از ${fa(G.rounds)}`:''}`}</p>
+<h2>${esc(G.names[i])}</h2><p>گوشی را به گوینده بدهید؛ هم‌تیمی‌ها کارت را نبینند. یک نفر از تیم حریف کنارش بنشیند و خطاها را بگیرد.</p>${cfg.tv?'<p><b>اگر روی تلویزیون بازی می‌کنید، هم‌تیمی‌ها پشت به آن بنشینند!</b></p>':''}
+<div class="row" style="justify-content:center"><button class="bigbtn" data-a="begin">آماده‌ام</button><button class="quiet" data-a="go:board">جدول امتیازها</button></div></div></main>`},
+
+play(){const c=G.card,p=G.pass-passes();return `<main>
+<div class="clock"><div class="big" id="sec" role="timer">${fa(Math.ceil(left))}</div><div id="lips">${still('time')}</div>
+<div class="who">${esc(G.names[cur()])}<br>این نوبت: <bdi dir="ltr">${sgn(turnScore())}</bdi></div>
+<ul class="mini">${G.names.map((n,i)=>`<li ${team(i)} ${i===cur()?'class="on"':''}><span>${esc(n)}</span><b dir="ltr">${sgn(G.score[i])}</b></li>`).join('')}</ul></div>
+${playing?`<div class="card"><div class="word ${size(c.w)}">${esc(c.w)}</div><div class="teeth">${'<i></i>'.repeat(9)}</div><ul class="no" aria-label="کلمه‌های ممنوع">${c.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="acts"><button class="good" data-a="mark:1">درست</button><button data-a="mark:3" ${p<1?'disabled':''}>رد${G.pass<99?`<small>${fa(p)} مانده</small>`:''}</button><button class="bad" data-a="mark:2">خطا</button></div>
+<div class="row under"><button class="quiet" data-a="undo" ${G.turn.length?'':'disabled'}>برگرداندن قبلی</button><button class="quiet" data-a="pause">توقف</button></div>`
+:`<div class="paused"><h2>بازی ایستاده</h2><p>کارت پنهان است تا کسی تقلب نکند.</p><button class="main bigbtn" data-a="unpause">ادامه</button><button class="quiet" data-a="stop">پایان این نوبت</button></div>`}</main>`},
+
+review(){return `<main><div><h2>وقت تمام شد!</h2><p>اگر نتیجه‌ای اشتباه ثبت شده، روی دکمه‌اش بزنید تا عوض شود.</p></div>
+<ul class="list">${G.turn.map((t,i)=>`<li><span>${esc(t.w)}</span><button class="st${t.s}" data-a="flip:${i}" aria-label="${esc(t.w)}: ${LABEL[t.s]}، تغییر نتیجه">${LABEL[t.s]}</button></li>`).join('')}</ul>
+<div class="bar" ${team(cur())}><span>${esc(G.names[cur()])} در این نوبت</span><span class="big">${sgn(turnScore())}</span></div>
+<button class="main bigbtn" data-a="commit">ثبت امتیاز</button></main>`},
+
+board(){const o=G.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]),over=G.done,w=o.filter(x=>x[0]===o[0][0]);
+return `<main ${over?'class="over"':''}>${over?`<div class="winner">${still('win')}</div>`:''}
+<h2 ${over?'style="text-align:center"':''}>${over?(w.length>1?'مساوی شدید!':`${esc(G.names[w[0][1]])} برد!`):'جدول امتیازها'}</h2>
+<div class="board">${o.map(([s,i])=>`<div class="bar" ${team(i)}><span>${esc(G.names[i])}</span><span class="big">${sgn(s)}</span></div>`).join('')}</div>
+<div class="row">${over?`<button class="main bigbtn" data-a="again">یک بازی دیگر</button><button data-a="quit">صفحه‌ی اول</button>`
+:`<button class="main bigbtn" data-a="go:ready">نوبت ${esc(G.names[cur()])}</button><button data-a="finish">پایان بازی</button>`}</div></main>`},
+
+mine(){return `<main>${head('کارت‌های من')}<p>شوخی‌های خانوادگی، اسم فامیل‌ها، خاطره‌ها؛ هر چه بنویسید قاطی کارت‌ها می‌شود. این کارت‌ها فقط در همین مرورگر می‌ماند.</p>
+<form id="add" class="board"><label>کلمه<input type="text" id="mw" maxlength="30" autocomplete="off" placeholder="مثلاً: ویلای عمو"></label>
+<label>کلمه‌های ممنوع، با ویرگول جدا کنید<input type="text" id="mf" maxlength="160" autocomplete="off" placeholder="شمال، دریا، کباب، تابستان، جاده"></label>
+<p class="err" id="merr" role="alert"></p><button class="main">افزودن کارت</button></form>
+${mine.length?`<ul class="list">${mine.map((m,i)=>`<li><span>${esc(m.w)}<small>${m.f.map(esc).join('، ')}</small></span><button class="st3" data-a="del:${i}" aria-label="حذف ${esc(m.w)}">حذف</button></li>`).join('')}</ul>`:''}</main>`}
+};
+const head=t=>`<div class="top"><h2>${t}</h2><button data-a="go:home">بازگشت</button></div>`;
+
+/* A second tap this soon after the screen changed belongs to the old screen */
+let shown=0,deep=!!history.state?.in;
+const bounce=t=>performance.now()-t<350;
+function show(v,keep){
+  if(v)view=v;
+  const y=scrollY,on=keep&&document.activeElement?.dataset?.a;
+  document.body.className=view+(view==='play'&&left<=10?' low':'');
+  if(!keep)shown=performance.now();
+  document.body.style.setProperty('--team',G?TEAMS[cur()][1]:'');
+  app.innerHTML=V[view]();
+  scrollTo(0,keep?y:0);
+  if(on)$(`[data-a="${on}"]`)?.focus({preventScroll:true});
+  if(view!=='home'&&!deep)try{history.pushState({in:1},'');deep=true}catch{}
+  tune();
+}
+/* The phone's back button returns to the home screen; the running game is saved */
+addEventListener('popstate',()=>{
+  const was=deep;deep=!!history.state?.in;if(deep||!was)return;
+  ov?.drop();if(view==='home'){history.back();return}
+  pause();show('home');
+});
+/* One slow clock redraws whichever character is on screen: that is the stop-motion look */
+let fr=0,react=null;
+setInterval(()=>{
+  if(document.hidden||calm)return;fr++;
+  const box=view==='home'?$('main.home .mouth'):view==='ready'?$('.dude'):view==='board'&&G?.done?$('.winner'):null;
+  if(box)box.innerHTML=frame(view==='board'?'win':'idle',fr);
+  const l=view==='play'&&$('#lips');
+  if(l){if(react&&++react.f>=react.n)react=null;if(react||playing)l.innerHTML=react?frame(react.id,react.f):frame('time',fr)}
+},110);
+/* Full-screen scene; the game clock is stopped meanwhile, a tap skips it */
+let ov=null;
+function scene(id,say,n,done){
+  if(!cfg.anim){done();return}
+  const d=document.createElement('div');d.id='ov';d.setAttribute('role','status');d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;
+  document.body.append(d);let f=0;const g=d.firstChild;
+  const step=()=>{g.innerHTML=frame(id,calm?n-3:f);SFX[id]?.(f);if(id==='count')d.lastChild.textContent=fa(3-Math.floor(f/9));if(++f>=n)fin()};
+  const fin=()=>{if(ov!==d)return;d.drop();shown=performance.now();done();tune()}, born=performance.now();
+  d.drop=()=>{clearInterval(t);ov=null;d.remove()};
+  ov=d;music(null);const t=setInterval(step,110);step();d.onclick=()=>{if(!bounce(born))fin()};
+}
+function run(){
+  if(document.hidden){playing=false;show('play');return}
+  playing=true;G.phase='play';end=performance.now()+left*1000;lastBeep=99;awake(true);show('play');
+  clearInterval(tick);tick=setInterval(()=>{
+    G.left=left=Math.max(0,(end-performance.now())/1000);
+    const s=Math.ceil(left);$('#sec').textContent=fa(s);
+    document.body.classList.toggle('low',s<=10);
+    if(s<=10&&s>0&&s<lastBeep){lastBeep=s;fx((b,t)=>{DRUM.k(b,t);tone(b,t,s<=3?990:660,.09,'triangle',.2)})}
+    if(!left)timeUp();
+  },100);
+}
+function pause(){if(!playing)return;react=null;playing=false;clearInterval(tick);G.left=left;save();awake(false);show('play')}
+function timeUp(){
+  clearInterval(tick);playing=false;awake(false);
+  if(G.card)G.turn.push({...G.card,s:0});
+  G.card=null;G.phase='review';save();buzz([200,80,300]);react=null;show('review');
+  scene('samovar','وقت تمومه!',22,()=>{});
+}
+function newGame(){
+  const names=cfg.names.slice(0,cfg.n).map((x,i)=>x.trim()||TEAMS[i][0]);
+  G={n:cfg.n,names,sec:cfg.sec,pass:cfg.pass,rounds:cfg.rounds,score:names.map(()=>0),t:0,turn:[],card:null,phase:'ready',done:false};
+  save();show('ready');
+}
+let foul=Math.random()*4|0;
+const A={
+  hub(){music(null);parent.postMessage('hub','*')},
+  go(v){show(v)},
+  bite(){scene(...pick(FOUL),20,()=>{})},
+  resume(){if(G.phase==='play'){left=OK(G.left)?G.left:G.sec;playing=false;show('play')}else show(G.phase)},
+  start(){newGame()},
+  again(){newGame()},
+  begin(){if(G.phase==='play')return A.resume();G.turn=[];draw();left=G.sec;G.left=left;G.phase='play';save();
+    if(cfg.tv&&cfg.anim)scene('count','۳',27,run);else{beep(520,.12);run()}},
+  mark(s){if(!playing)return;s=+s;if(s===3&&passes()>=G.pass)return;
+    G.turn.push({...G.card,s});draw();G.left=left;save();
+    if(s===2){
+      buzz(150);if(!cfg.anim){beep(170,.3,'square',.12);show();return}
+      playing=false;clearInterval(tick);left=G.left;react=null;
+      const [id,say]=FOUL[foul++%FOUL.length];scene(id,say,20,run);return}
+    fx(s===1?GOOD[good%GOOD.length]:SKIP[skip%SKIP.length]);
+    if(cfg.anim)react={id:s===1?['dance','kebab','wink'][good%3]:['cat','shrug','shrug'][skip%3],f:0,n:s===1?13:14};
+    s===1?good++:skip++;show()},
+  undo(){const t=G.turn.pop();if(!t)return;used=used.filter(w=>w!==G.card.w);store.set('used',used);G.card={w:t.w,f:t.f};save();show()},
+  pause,unpause(){run()},
+  stop(){timeUp()},
+  flip(i){const t=G.turn[i];t.s=(t.s+1)%4;save();show(null,true)},
+  commit(){G.score[cur()]+=turnScore();G.turn=[];G.t++;G.done=isOver();G.phase=G.done?'board':'ready';
+    if(G.done){winFx();crown()}
+    save();show('board')},
+  finish(){const b=$('[data-a=finish]');if(b&&!b.dataset.sure){b.dataset.sure=1;b.textContent='مطمئنید؟ دوباره بزنید';return}
+    G.done=true;G.phase='board';save();winFx();crown();show('board')},
+  quit(){G=null;save();show('home')},
+  del(i){mine.splice(i,1);store.set('mine',mine);show(null,true)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||!b.dataset.a.startsWith('flip')&&bounce(shown))return;const [a,v]=b.dataset.a.split(':');A[a](v)});
+document.addEventListener('change',e=>{
+  const t=e.target;if(view!=='setup')return;
+  if(t.type==='radio')cfg[t.name]=/level|music/.test(t.name)?t.value:+t.value;
+  else if(t.name==='cats')cfg.cats=t.checked?[...cfg.cats,t.value]:cfg.cats.filter(c=>c!==t.value);
+  else if(t.type==='checkbox')cfg[t.id]=t.checked;
+  else return;
+  store.set('cfg',cfg);if(t.name==='music')music(null);show(null,true);document.getElementById(t.id)?.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{const m=/^name-(\d)$/.exec(e.target.id);if(m){cfg.names[m[1]]=e.target.value;store.set('cfg',cfg)}});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const w=$('#mw').value.trim(),f=[...new Set($('#mf').value.split(/[،,\n]/).map(x=>x.trim()).filter(Boolean))];
+  const err=!w?'اول کلمه را بنویسید.':all().some(c=>c.w===w)?'این کلمه از قبل در کارت‌ها هست.':f.length<3||f.length>5?'بین ۳ تا ۵ کلمه‌ی ممنوع بنویسید.':'';
+  if(err){$('#merr').textContent=err;return}
+  mine.unshift({w,f});store.set('mine',mine);if(!cfg.cats.includes('mine'))cfg.cats.push('mine');show(null,true);$('#mw').focus();
+});
+document.addEventListener('keydown',e=>{
+  if(ov){if(!e.repeat)ov.click();e.preventDefault();return}
+  if(view!=='play'||e.repeat||e.target.closest('button')&&/^(Enter| )$/.test(e.key))return;
+  const k={Enter:()=>A.mark(1),ArrowLeft:()=>A.mark(3),Backspace:()=>A.mark(2),' ':()=>playing?pause():A.unpause()}[e.key];
+  if(k){e.preventDefault();k()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+addEventListener('pagehide',pause);
+
+/* A new version of the page reloads it: carry the open screen and the running game over */
+const boot=d=>{if(d?.view){if(d.G)G=d.G;view=d.view;if(view==='play'){left=OK(G.left)?G.left:G.sec}}if(!G&&/ready|play|review|board/.test(view))view='home';show()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>{if(playing)G.left=left;return{G,view}});
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

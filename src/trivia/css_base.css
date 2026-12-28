@@ -1,0 +1,67 @@
+@font-face{font-family:Lalezar;src:url(data:font/woff2;base64,@@F1@@) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:400 800;src:url(data:font/woff2;base64,@@F2@@) format('woff2')}
+:root{color-scheme:light;--ground:#b79cf2;--ink:#35082a;--lip:#c8102e;--lip2:#94091f;--paper:#fff;--good:#00706b;--team:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.7 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400;line-height:1.2;margin:0}
+h2{font-size:38px}h3{font-size:25px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:8px 20px;cursor:pointer;background:var(--paper);font-weight:700;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.main{background:var(--ink);color:#fff}
+.bigbtn{min-height:62px;font:400 26px/1.2 Lalezar,Tahoma,sans-serif;padding:10px 30px}
+.quiet{background:none;text-decoration:underline;text-underline-offset:6px}
+#app{min-height:100%;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:720px;margin:auto;padding:22px max(18px,env(safe-area-inset-right)) 28px;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+svg{display:block;width:100%;height:auto}
+
+main.home{max-width:1160px;justify-content:center;gap:14px;text-align:center}
+main.home h1{font-size:clamp(66px,20vw,150px);line-height:1.05}
+main.home .mouth{width:min(100%,640px);margin:0 auto;background:none;padding:0;border-radius:40px}
+main.home p{font-size:20px;max-width:32em;margin:0 auto}
+main.home .row{justify-content:center}
+@media(min-width:900px){main.home{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;column-gap:50px;text-align:start}main.home .mouth{width:100%;grid-row:1/5;grid-column:1}main.home h1{align-self:end}main.home p{margin:0}main.home .row{justify-content:start;align-self:start}}
+
+fieldset{border:0;margin:0;padding:0}
+legend{font:400 25px/1.3 Lalezar,Tahoma,sans-serif;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:flex}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{min-height:46px;padding:8px 18px;border-radius:23px;background:#ddcffb;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.opts input:checked+span{background:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.setup [data-a=start]{position:sticky;bottom:10px;z-index:2}
+details fieldset{margin-top:20px}
+summary{font:400 22px/1.3 Lalezar,Tahoma,sans-serif;cursor:pointer;padding:10px 0;min-height:48px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+input[type=text]{width:100%;min-height:50px;border:0;border-radius:14px;padding:8px 16px;background:#fff;font-size:17px}
+.names input{background:var(--team);color:#fff;font-weight:700}
+.names input::selection{background:var(--ink)}
+.err{font-weight:700;color:#8d0820}
+
+.list{list-style:none;margin:0;padding:6px 18px;background:#fff;border-radius:22px}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-weight:700}
+.list li+li{border-top:2px solid #e6dcfb}
+.list button{min-width:104px;min-height:44px;padding:4px 12px}
+.list small{display:block;font-weight:400;font-size:14px;line-height:1.6}
+.rules{list-style:persian;margin:0;padding-inline-start:1.5em;display:grid;gap:12px;font-size:18px}
+main.home .mouth{width:min(100%,430px,42vh)}
+#ov{position:fixed;inset:0;z-index:9;background:var(--ground);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;cursor:pointer}
+#ov{overflow:hidden}#ov svg{overflow:visible}
+#ov div{width:min(92vw,62vh,560px)}
+#ov p{font-size:clamp(44px,11vw,96px);text-align:center;line-height:1.15}
+
+@@NEW@@
+/* Phone held sideways and mirrored to a TV: everything on one screen, as large as it goes */
+@media(orientation:landscape) and (max-height:600px){
+main{max-width:none;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+#ov{flex-direction:row;gap:4vw}#ov div{width:min(50vw,92vh)}#ov p{font-size:clamp(48px,10vw,120px);flex:0 1 auto}
+main.home{display:grid;grid-template-columns:min(42vw,88vh) 1fr;align-items:center;column-gap:4vw;row-gap:8px;text-align:start;align-content:center}
+main.home .mouth{width:100%;grid-row:1/4;grid-column:1}
+main.home h1{font-size:min(13vw,32vh);align-self:end}main.home p{margin:0;font-size:17px;line-height:1.5}main.home .row{justify-content:start;gap:8px;align-self:start}
+.home .bigbtn{min-height:52px;padding:6px 22px}main.home button:not(.mouth){font-size:clamp(15px,2vw,22px);padding-inline:16px}

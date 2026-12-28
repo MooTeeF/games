@@ -129,7 +129,7 @@ button.pl{min-height:48px}
 /* Phone held sideways and mirrored to a TV: everything on one screen, as large as it goes */
 @media(orientation:landscape) and (max-height:600px){
 main{max-width:none;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
-#ov{flex-direction:row;gap:4vw}#ov div{width:min(50vw,92vh)}#ov p{font-size:clamp(48px,10vw,120px);flex:0 1 auto}
+#ov{flex-direction:row;gap:4vw}#ov div{width:min(50vw,92vh);flex:none}#ov p{font-size:clamp(48px,10vw,120px);flex:0 1 auto}#ov p.long{font-size:min(6.4vw,20vh)}
 main.home{display:grid;grid-template-columns:min(42vw,88vh) 1fr;align-items:center;column-gap:4vw;row-gap:8px;text-align:start;align-content:center}
 main.home .mouth{width:100%;grid-row:1/4;grid-column:1}
 main.home h1{font-size:min(13vw,32vh);align-self:end}main.home p{margin:0;font-size:17px;line-height:1.5}main.home .row{justify-content:start;gap:8px;align-self:start}
@@ -1203,8 +1203,10 @@ const more={
  kiss(f){const k=f%7,p=k>3;return dude(f,{o:p?.22:.5,sq:p?1.08:.96,x:p?14:0,shut:p?1:0,brow:1,aL:p?[90,70]:REST,aR:p?[430,90]:RESTR,on:`<circle cx="70" cy="92" r="22" fill="#ff8b97" opacity=".7"/><circle cx="330" cy="92" r="22" fill="#ff8b97" opacity=".7"/>`})
    +Array.from({length:7},(_,i)=>{const t=(f*.07+i/7)%1;return heart(250+t*190*Math.cos(i*1.7),90-t*220,.5+t*.75,Math.sin(f*.5+i)*18)}).join('')},
  /* banknotes rain down at the party */
- shabash(f){const s=f%4<2?1:-1;return Array.from({length:12},(_,i)=>g((i*151)%560-80,((i*83+f*30)%600)-160,Math.sin(f*.5+i)*40,1,`<rect x="-34" y="-18" width="68" height="36" rx="5" fill="${i%2?'#7cc47f':'#fff'}"/><rect x="-27" y="-12" width="54" height="24" rx="4" fill="none" stroke="#1d6b2f" stroke-width="4"/><circle r="8" fill="#1d6b2f"/>`)).join('')
-   +dude(f,{o:.8,tilt:s*6,x:s*24,sq:f%2?.94:1.03,shut:.4,brow:1,aL:s>0?[40,-60]:[-40,60],aR:s>0?[440,60]:[360,-60],kL:s>0?24:0,kR:s<0?24:0})},
+ shabash(f){const s=f%4<2?1:-1,t=ease(at(f,2,7)),on=t===1,note=(x,y,r,k,c)=>g(x,y,r,k,`<rect x="-34" y="-18" width="68" height="36" rx="5" fill="${c}"/><rect x="-27" y="-12" width="54" height="24" rx="4" fill="none" stroke="#1d6b2f" stroke-width="4"/><circle r="8" fill="#1d6b2f"/>`);
+   return Array.from({length:12},(_,i)=>note((i*151)%560-80,((i*83+f*30)%600)-160,Math.sin(f*.5+i)*40,1,i%2?'#7cc47f':'#fff')).join('')
+   +dude(f,{o:on?.12:.8,tilt:s*6,x:s*24,sq:f%2?.94:1.03,px:0,py:on?.9:-1,shut:on&&f%8<3?1:0,brow:1.2,aL:s>0?[40,-60]:[-40,60],aR:s>0?[440,60]:[360,-60],kL:s>0?24:0,kR:s<0?24:0,
+    on:note(200+Math.sin(f)*60*(1-t),-240+t*372,(1-t)*f*50-7,1.3+t*1.1,'#7cc47f')})},
  /* sunglasses drop into place */
  cool(f){const t=ease(at(f,0,7)),y=-190+t*212;return dude(f,{o:f<8?.6:.25,px:0,py:-t,brow:f<8?.6:-1,tilt:f>8?-7:0,aL:f>8?[90,250]:REST,aR:f>8?[330,-6]:RESTR,sq:f===7||f===8?.93:1,
     on:g(200,y,f<7?f*52:0,1,`<path d="M-108 -34H-4Q-6 34 -58 36T-108 -34ZM4 -34H108Q108 34 58 36T4 -34Z" fill="#120412"/><path d="M-108 -30H108" stroke="#120412" stroke-width="14" stroke-linecap="round"/><path d="M-88 -18l22 30M-66 -20l16 22M26 -18l22 30M48 -20l16 22" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${f>7?.85:.4}"/>`)})
@@ -1388,7 +1390,7 @@ let ov=null;
 const TWICE=350; // a second tap this soon after the screen changed was meant for the old screen
 function scene(id,say,n,done=()=>{}){
   if(!cfg.anim){done();return}
-  const d=document.createElement('div');d.id='ov';d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;
+  const d=document.createElement('div');d.id='ov';d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;if(say.length>18)d.lastChild.classList.add('long');
   document.body.append(d);let f=0;const g=d.firstChild;
   const step=()=>{g.innerHTML=frame(id,calm?n-3:f);SFX[id]?.(f);if(++f>=n)fin()};
   const fin=()=>{if(ov!==d)return;clearInterval(t);ov=null;since=performance.now();d.remove();done();tune()};

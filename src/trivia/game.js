@@ -161,7 +161,7 @@ let ov=null;
 const TWICE=350; // a second tap this soon after the screen changed was meant for the old screen
 function scene(id,say,n,done=()=>{}){
   if(!cfg.anim){done();return}
-  const d=document.createElement('div');d.id='ov';d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;
+  const d=document.createElement('div');d.id='ov';d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;if(say.length>18)d.lastChild.classList.add('long');
   document.body.append(d);let f=0;const g=d.firstChild;
   const step=()=>{g.innerHTML=frame(id,calm?n-3:f);SFX[id]?.(f);if(++f>=n)fin()};
   const fin=()=>{if(ov!==d)return;clearInterval(t);ov=null;since=performance.now();d.remove();done();tune()};

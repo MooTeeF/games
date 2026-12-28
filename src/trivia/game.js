@@ -27,7 +27,7 @@ const okGame=g=>{
 let G=store.get('game'), view='home', tick=0, end=0, left=0, playing=false, lastBeep=0, sel=null, yes=0, no=0;
 let extra=false, sure=false, screen='', since=-1e4; // settings opened; end-game tapped once; what is on screen and since when
 if(!okGame(G))G=null;
-@@LIPS@@
+@@PARTS@@
 YES.push(...YAY);YES.sort(()=>Math.random()-.5);
 const save=()=>store.set('game',G);
 const pick=a=>a[Math.random()*a.length|0];
@@ -172,7 +172,7 @@ function run(){
   playing=true;end=performance.now()+left*1000;lastBeep=99;show('ask');
   clearInterval(tick);tick=setInterval(()=>{
     G.left=left=Math.max(0,(end-performance.now())/1000);
-    const s=Math.ceil(left);$('#sec').textContent=fa(s);
+    const s=Math.ceil(left);const sec=$('#sec');if(sec)sec.textContent=fa(s);
     document.body.classList.toggle('low',s<=5);
     if(s<=5&&s>0&&s<lastBeep){lastBeep=s;fx((b,t)=>{DRUM.k(b,t);tone(b,t,s<=2?990:660,.09,'triangle',.2)})}
     if(!left)timeUp();

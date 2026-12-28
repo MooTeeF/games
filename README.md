@@ -25,7 +25,9 @@ Four party games for one phone, in Persian and English, made by Summer Kabiri. P
 
 - `src/word/cards.txt`, `src/mime/cards.txt` and `src/trivia/q.txt` hold the cards and questions. In them `!` marks a harder one.
 - `src/en/` holds the English cards and questions, written for English and not translated, and `strings.tsv`, the words on the buttons and pages.
-- `src/` also holds each game's page. After a change, run `python3 build.py` (Python 3, nothing to install). `src/band.js` is the music, `src/body.js` draws the character and smooths its motion, and `src/moves.js` holds its shared gags and sounds. After changing either of those two, run `python3 sync-zoom.py` before the build so the zoom game gets them too.
+- `src/` also holds each game's page. After a change, run `python3 build.py` (Python 3, nothing to install).
+- Shared by all the games: `src/band.js` is the music, `src/body.js` draws the character (mouth, eyes, hands, shoes), smooths its motion and makes it look at your finger, and `src/moves.js` holds its gags and their sounds. After changing `body.js` or `moves.js`, run `python3 sync-zoom.py` before the build, so the zoom game gets them too.
+- `fonts/` holds the only copies of the fonts. `src/hub/frames.cjs` redraws the characters on the menu and `src/hub/icon.cjs` the icons; both need Node with Playwright and are only run when the character changes.
 - The `.html` files, `en/`, `fonts/` and `packs/` beside this file are the finished site that GitHub Pages serves. Commit them with your change.
 - `zoom.html`, `en/zoom.html` and `packs/` are finished files; `build.py` does not make them.
 

@@ -7,6 +7,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="../fonts/lalezar-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#a5d65a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Lalezar;src:url(../fonts/lalezar-latin.woff2) format('woff2')}
 @font-face{font-family:Vazirmatn;font-weight:400 800;src:url(../fonts/vazirmatn-latin.woff2) format('woff2')}
@@ -849,6 +854,17 @@ if(!store.get('seven')){store.set('seven',true);if(cfg.cats.includes('nature')&&
 let used=store.get('used')||[];
 let G=store.get('game'), view='home', sub='run', tick=0, end=0, left=0, playing=false, from=0, lastBeep=0, good=0, meh=0, foul=Math.random()*4|0;
 
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* The character: the mouth with eyes, arms, legs. Every scene is a function of a frame number. */
+const INK='#35082a', G1='#f0a500', G2='#b87400';
+const jit=(f,k,a)=>(((Math.sin((f+1)*12.9898+k*78.233)*43758.5453)%1+1)%1-.5)*2*a;
+const g=(x,y,r,s,body)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
+/* How body.js dresses the character in this game */
+const SKIN=['#f5c9b0','#e8b094'], SHOE=['#0e7a9c','#075a75'], HAT=()=>'', GLOVE='', CUFF='#c8102e', HELD=p=>held?loupe(p):'';
+/* The character's body, shared by the games: it takes a pose and draws it. The number of shapes is the same for every pose,
+   so that act() below can draw the steps between two frames by moving every number part of the way.
+   A game sets SKIN, SHOE, HAT, GLOVE, CUFF and HELD before this. mood: 1 smiles, -1 frowns; gL, gR: 1 closes that hand around something, 2 points the finger beside the thumb (never the middle one). */
 /* The mouth: o=1 is wide open, o=0 is biting its lip */
 function lips(o,mood=0){
   const ut=62-34*o, dip=ut+15, ui=122-26*o, li=126+94*o, lo=li+58-6*o, c=128-30*mood;
@@ -865,17 +881,6 @@ ${teeth}
 <path d="M200 ${dip}C210 ${dip} 218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C320 ${ui-6} 270 ${ut+34} 236 ${ut+28}C216 ${ut+25} 208 ${dip+16} 200 ${dip+14}Z" fill="#94091f"/>
 <path d="M106 ${ut+30}Q132 ${ut+13} 158 ${ut+13}" fill="none" stroke="#ff8b97" stroke-width="8" stroke-linecap="round"/>`;
 }
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-/* The character: the mouth with eyes, arms, legs. Every scene is a function of a frame number. */
-const INK='#35082a', G1='#f0a500', G2='#b87400';
-const jit=(f,k,a)=>(((Math.sin((f+1)*12.9898+k*78.233)*43758.5453)%1+1)%1-.5)*2*a;
-const g=(x,y,r,s,body)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
-/* How body.js dresses the character in this game */
-const SKIN=['#f5c9b0','#e8b094'], SHOE=['#0e7a9c','#075a75'], HAT=()=>'', GLOVE='', CUFF='#c8102e', HELD=p=>held?loupe(p):'';
-/* The character's body, shared by the games: it takes a pose and draws it. The number of shapes is the same for every pose,
-   so that act() below can draw the steps between two frames by moving every number part of the way.
-   A game sets SKIN, SHOE, HAT, GLOVE, CUFF and HELD before this. mood: 1 smiles, -1 frowns; gL, gR: 1 closes that hand around something, 2 points the finger beside the thumb (never the middle one). */
 const R1=v=>Math.round(v*10)/10, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 /* One eye. Its lids are drawn, not clipped: s=1 is shut, tip leans the lid (angry or sad), bend<0 makes the happy ^ shape */
 const eyeball=(cx,s,px,py,tip,bend,wide)=>{
@@ -896,6 +901,7 @@ const hand=(x,y,a,open,hold,m)=>{
   `<path d="M${m*12} 4L${R1(m*(20+open*7*(1-grip)))} ${R1(-3-open*7+grip*4)}" stroke="${c2}" stroke-width="11" stroke-linecap="round"/><ellipse rx="19" ry="18" fill="${c}"/><path d="M-9 9Q0 15 10 8" fill="none" stroke="${c2}" stroke-width="5" stroke-linecap="round"/></g>`;
 };
 function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],aR=[420,230],kL=0,kR=0,hat=HAT(),on='',must=0,mad=0,mood=clamp(mad?-.7:brow*.7+(o>.6&&brow>-.5?.35:0),-1,1),gL=0,gR=0}={}){
+  if(gaze&&!shut){px=gaze[0];py=gaze[1]}
   const d=(1-o)*88, wide=clamp(o-.7,0,.3)*3*(brow>=0?1:.4), blink=!shut&&f%43===29?1:0;
   /* brow: above 0 is lifted and glad, below 0 is worried; mad pulls the inner ends down */
   const lean=mad*1.5+clamp(brow,-1.7,0), lift=Math.max(0,brow)*9+wide*7;
@@ -923,10 +929,18 @@ function between(a,b,t){
   const n=b.match(NUM);let i=0;
   return a.replace(NUM,m=>{const k=n[i++];if(k===m||m[0]==='#')return m;const d=k-m;return Math.abs(d)>170?m:String(R1((+m+d*t)*10)/10)});
 }
+/* While it waits it looks at your finger: gaze is where the last touch was, as seen from the character's own face */
+let gaze=null, touch=null;
+for(const on of ['pointerdown','pointermove'])addEventListener(on,e=>{touch=[e.clientX,e.clientY,performance.now()]},{passive:true});
+const WATCHES=new Set(['idle','win']);
 /* Draws frame f now and two steps on the way to the next one, before the 110 ms clock comes round again */
 function act(box,id,f){
-  const a=frame(id,f);box.innerHTML=a;const now=box.firstChild;if(calm||!F[id])return;
-  let b;for(const [ms,t] of [[37,.36],[74,.72]])setTimeout(()=>{if(box.firstChild!==now||!box.isConnected)return;b??=frame(id,f+1);const s=between(a,b,t);if(s!==a)now.innerHTML=s.slice(s.indexOf('>')+1,-6)},ms);
+  let look=null;
+  if(WATCHES.has(id)&&touch&&performance.now()-touch[2]<2400){const r=box.getBoundingClientRect();
+    if(r.width)look=[clamp((touch[0]-r.left-r.width/2)/(r.width*.7),-1.15,1.15),clamp((touch[1]-r.top-r.height*.32)/(r.height*.7),-1,1)]}
+  const draw=k=>{gaze=look;try{return frame(id,k)}finally{gaze=null}};
+  const a=draw(f);box.innerHTML=a;const now=box.firstChild;if(calm||!F[id])return;
+  let b;for(const [ms,t] of [[37,.36],[74,.72]])setTimeout(()=>{if(box.firstChild!==now||!box.isConnected)return;b??=draw(f+1);const s=between(a,b,t);if(s!==a)now.innerHTML=s.slice(s.indexOf('>')+1,-6)},ms);
 }
 /* The magnifier while it is only carried, not looked through: a gag from moves.js drawn with held=1 keeps it in the right hand */
 let held=0;
@@ -940,7 +954,9 @@ const P={
  skewer:`<path d="M-150 0H150" stroke="#8d8790" stroke-width="7"/><path d="M-112 -20q14 -9 28 0t28 0t28 0t28 0t28 0t28 0v38q-14 9 -28 0t-28 0t-28 0t-28 0t-28 0t-28 0z" fill="#7a3413"/><path d="M-100 -14q14 -8 26 0m30 0q14 -8 26 0m30 0q14 -8 26 0" stroke="#b9622f" stroke-width="7" fill="none" stroke-linecap="round"/>`,
  star:`<path d="M0 -24L7 -8L24 -7L11 5L15 22L0 13L-15 22L-11 5L-24 -7L-7 -8Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`
 };
-const lens=(f,px=0,py=0,shut=0)=>`<path d="M302 74L356 138" stroke="${G2}" stroke-width="22" stroke-linecap="round"/><circle cx="254" cy="20" r="70" fill="#eafaff"/>`+(shut?`<path d="M206 24Q254 62 302 24" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>`:`<circle cx="${254+px*20}" cy="${22+py*18}" r="38" fill="#0e7a9c"/><circle cx="${254+px*20}" cy="${22+py*18}" r="21" fill="${INK}"/><circle cx="${264+px*20}" cy="${10+py*18}" r="9" fill="#fff"/>`)+`<path d="M210 -8Q222 -34 248 -36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="254" cy="20" r="70" fill="none" stroke="${G1}" stroke-width="15"/>`;
+/* the eye behind the glass follows a finger too */
+const lens=(f,px=0,py=0,shut=0)=>gaze&&!shut?lens0(f,gaze[0]*.7,gaze[1]*.7,0):lens0(f,px,py,shut);
+const lens0=(f,px=0,py=0,shut=0)=>`<path d="M302 74L356 138" stroke="${G2}" stroke-width="22" stroke-linecap="round"/><circle cx="254" cy="20" r="70" fill="#eafaff"/>`+(shut?`<path d="M206 24Q254 62 302 24" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>`:`<circle cx="${254+px*20}" cy="${22+py*18}" r="38" fill="#0e7a9c"/><circle cx="${254+px*20}" cy="${22+py*18}" r="21" fill="${INK}"/><circle cx="${264+px*20}" cy="${10+py*18}" r="9" fill="#fff"/>`)+`<path d="M210 -8Q222 -34 248 -36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="254" cy="20" r="70" fill="none" stroke="${G1}" stroke-width="15"/>`;
 const seeds=(f,n=16)=>Array.from({length:n},(_,i)=>g((i*137)%520-60,((i*89+f*(26+i%5*5))%560)-120,i*40+f*20,1,`<path d="M0 -12Q14 6 0 12Q-14 6 0 -12Z" fill="${i%3?'#c8102e':i%2?'#00706b':'#fff'}"/>`)).join('');
 const steam=(x,y,f,n=4)=>Array.from({length:n},(_,i)=>{const t=(f*.09+i/n)%1;return `<circle cx="${x+Math.sin(t*7+i)*20}" cy="${y-t*150}" r="${10+t*26}" fill="#fff" opacity="${.85-t*.8}"/>`}).join('');
 const cat=(f,x)=>{const w=f%2?14:-14;return g(x,330,jit(f,5,2),1,`<path d="M88 -30C130 -40 116 -96 140 -${104+f%2*12}" fill="none" stroke="#e07b18" stroke-width="16" stroke-linecap="round"/><path d="M-50 20l${-w} 42M-26 24l${w} 38M52 24l${-w} 38M76 18l${w} 44" stroke="#c4650d" stroke-width="16" stroke-linecap="round"/><ellipse cx="14" cy="-8" rx="86" ry="38" fill="#e07b18"/><path d="M-6 -44q8 20 0 34M24 -46q8 20 0 34M54 -40q8 18 0 30" stroke="#a84f05" stroke-width="9" fill="none"/><path d="M-116 -92l12 34l30 -10zM-46 -92l-6 32l-30 -10z" fill="#c4650d"/><circle cx="-80" cy="-44" r="40" fill="#e07b18"/><circle cx="-94" cy="-52" r="7" fill="${INK}"/><circle cx="-66" cy="-52" r="7" fill="${INK}"/><path d="M-120 -38h-26M-120 -28h-24" stroke="${INK}" stroke-width="4"/><g transform="rotate(${-8+f%2*7} -96 -24)"><rect x="-152" y="-26" width="84" height="66" rx="9" fill="#fff" stroke="${INK}" stroke-width="5"/><rect x="-150" y="-24" width="80" height="25" rx="6" fill="#c8102e"/><path d="M-134 14h48M-134 26h48" stroke="${INK}" stroke-width="5"/></g>`)};

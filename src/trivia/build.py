@@ -1,10 +1,10 @@
-# Assembles index.html from css_base.css + new.css + land.css, game.js + lips.js + scenes.js + music.js, q.txt and the fonts
+# Assembles index.html from css_base.css + new.css + land.css, game.js + device.js (sounds, buzz, screen lock) + scenes.js + the shared body, band and moves + music.js, q.txt and the fonts
 import base64
 r=lambda f:open(f,encoding='utf8').read()
 b=lambda f:base64.b64encode(open(f,'rb').read()).decode()
 css=r('css_base.css').replace('@@NEW@@',r('new.css'))+r('land.css')
-css=css.replace('@@F1@@',b('font1.woff2')).replace('@@F2@@',b('font2.woff2'))
-js=r('game.js').replace('@@LIPS@@',r('lips.js')+r('scenes.js')+r('../body.js')+r('../band.js')+r('music.js')+r('../moves.js'))
+css=css.replace('@@F1@@',b('../../fonts/lalezar.woff2')).replace('@@F2@@',b('../../fonts/vazirmatn.woff2'))
+js=r('game.js').replace('@@PARTS@@',r('device.js')+r('scenes.js')+r('../body.js')+r('../band.js')+r('music.js')+r('../moves.js'))
 n=sum('|' in l for l in r('q.txt').split('\n'))
 s=f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">

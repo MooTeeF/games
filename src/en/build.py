@@ -19,8 +19,8 @@ def page(name):
     d,old,new,deck,desc=G[name];s=open(f'{R}/{d}/index.html',encoding='utf8').read()
     s=s.replace('lang="fa" dir="rtl"','lang="en" dir="ltr"')
     s=re.sub(r'(<meta name="claude:search" content=")[^"]*','\\g<1>'+desc,s)
-    for f,e in (('font1.woff2','lalezar.woff2'),('font2.woff2','vazir.woff2')):
-        o=b(f'{R}/{d}/{f}');assert o in s,(name,f);s=s.replace(o,b(e))
+    for f,e in (('lalezar','lalezar-latin'),('vazirmatn','vazirmatn-latin')):
+        o=b(f'../../fonts/{f}.woff2');assert o in s,(name,f);s=s.replace(o,b(f'../../fonts/{e}.woff2'))
     s=s.replace("'fa-IR'","'en-US'").replace(f"'{old}'",f"'{new}'") if old!=new else s.replace("'fa-IR'","'en-US'")
     if deck: s=re.sub(r'(<script type="text/plain" id="deck">\n).*?(\n</script>)',lambda m:m[1]+'\0'+m[2],s,flags=re.S)
     s=PAT.sub(lambda m:T[m[0]],s).replace('«','“').replace('»','”')

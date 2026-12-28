@@ -57,6 +57,8 @@ input[type=text]{width:100%;min-height:50px;border:0;border-radius:14px;padding:
 .ready .bigbtn{background:var(--ground);color:var(--ink)}
 .ready :focus-visible{outline-color:#fff}
 .ready .quiet{color:#fff}
+/* a disc of the game's own colour behind the character, so red lips never stand on a red team's page */
+.ready .dude{border-radius:50%;background:radial-gradient(closest-side,var(--ground) 0 96%,transparent 97%)}
 
 .play main{gap:14px;padding-top:14px;justify-content:center}
 .clock{display:grid;grid-template-columns:1fr minmax(100px,150px) 1fr;align-items:center;gap:12px}
@@ -89,6 +91,15 @@ input[type=text]{width:100%;min-height:50px;border:0;border-radius:14px;padding:
 .rules{list-style:persian;margin:0;padding-inline-start:1.5em;display:grid;gap:12px;font-size:18px}
 .delta{font-size:24px}
 @media(max-height:700px){.word{min-height:104px;padding-block:14px 28px}.no{font-size:20px}.no li{padding:5px 0}.acts button{min-height:60px}}
+/* A phone held upright: the turn fits one screen whatever its height, so nobody scrolls for a button while the clock runs */
+@media(orientation:portrait){
+.play main{gap:min(14px,1.6vh);padding-block:min(14px,1.6vh) min(28px,1.6vh)}
+.play .clock{grid-template-columns:1fr min(150px,18vh) 1fr}.clock .big{font-size:min(58px,8vh)}
+.word{min-height:min(148px,15vh);padding-block:min(26px,2vh) min(34px,4vh);font-size:clamp(28px,min(12vw,7vh),74px)}.word.long{font-size:clamp(22px,min(8.5vw,5.2vh),54px)}
+.no{font-size:min(23px,2.8vh);padding-bottom:min(18px,1.4vh)}.no li{padding:min(8px,.7vh) 0}
+.acts{margin-top:0}.acts button{min-height:min(72px,8.6vh)}.under button{min-height:40px}
+.ready main{gap:min(24px,2.2vh)}.ready .dude{width:min(56vw,230px,25vh)}.ready h2{font-size:clamp(40px,min(14vw,9vh),92px)}.ready .say{gap:min(20px,1.8vh)}
+}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .22s ease-out}@keyframes in{from{transform:translateY(16px) rotate(-1.5deg)}}}
 main.home .mouth{width:min(100%,430px)}
 .dude{width:min(56vw,230px)}
@@ -192,22 +203,6 @@ const sane=g=>g&&[2,3,4].includes(g.n)&&[g.names,g.score,g.turn].every(Array.isA
   &&g.turn.every(t=>card(t)&&[0,1,2,3].includes(t.s))&&(g.phase==='play'?card(g.card):/^(ready|review|board)$/.test(g.phase))?g:null;
 let G=sane(store.get('game')), view='home', tick=0, end=0, left=0, playing=false, lastBeep=0;
 
-/* The mouth: o=1 is wide open, o=0 is biting its lip */
-function lips(o,mood=0){
-  const ut=62-34*o, dip=ut+15, ui=122-26*o, li=126+94*o, lo=li+58-6*o, c=128-30*mood;
-  const xs=[[104,24],[132,30],[166,33],[201,33],[235,30],[265,24]];
-  const teeth=xs.map(([x,w],i)=>{const h=[24,32,41,41,32,24][i],k=Math.abs(x+w/2-201)/200,y=ui+k*k*22-10;
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${i<3?'#fff':'#f3e6e4'}"/>`}).join('');
-  return `<path d="M28 ${c}C90 ${ui-8} 140 ${ui-8} 200 ${ui-8}S310 ${ui-8} 372 ${c}C320 ${li+14} 260 ${li+14} 200 ${li+14}S80 ${li+14} 28 ${c}Z" fill="#35082a" stroke="#35082a" stroke-width="7" stroke-linejoin="round"/>
-<path d="M${200-86*o} ${li+10}C${200-70*o} ${li-52*o} ${200-14*o} ${li-46*o} 200 ${li-32*o}C${200+14*o} ${li-46*o} ${200+70*o} ${li-52*o} ${200+86*o} ${li+10}Z" fill="#ef5b74"/>
-<path d="M22 ${c}C90 ${li+4} 140 ${li} 200 ${li}S310 ${li+4} 378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}S70 ${lo-6} 22 ${c}Z" fill="#c8102e"/>
-<path d="M378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}C185 ${lo+16} 172 ${lo+16} 160 ${lo+14}C180 ${lo+8} 195 ${lo+2} 215 ${lo-3}C290 ${lo-8} 335 ${lo-40} 378 ${c}Z" fill="#94091f"/>
-<path d="M126 ${li+22}Q165 ${li+31} 208 ${li+29}" fill="none" stroke="#ff8b97" stroke-width="9" stroke-linecap="round"/>
-${teeth}
-<path d="M22 ${c}C84 ${ut+34} 124 ${ut} 162 ${ut}C182 ${ut} 190 ${dip} 200 ${dip}S218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C310 ${ui} 255 ${ui} 200 ${ui}S90 ${ui} 22 ${c}Z" fill="#c8102e"/>
-<path d="M200 ${dip}C210 ${dip} 218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C320 ${ui-6} 270 ${ut+34} 236 ${ut+28}C216 ${ut+25} 208 ${dip+16} 200 ${dip+14}Z" fill="#94091f"/>
-<path d="M106 ${ut+30}Q132 ${ut+13} 158 ${ut+13}" fill="none" stroke="#ff8b97" stroke-width="8" stroke-linecap="round"/>`;
-}
 @@JS@@
 @@MUSIC@@
 
@@ -359,7 +354,7 @@ function run(){
   playing=true;G.phase='play';end=performance.now()+left*1000;lastBeep=99;awake(true);show('play');
   clearInterval(tick);tick=setInterval(()=>{
     G.left=left=Math.max(0,(end-performance.now())/1000);
-    const s=Math.ceil(left);$('#sec').textContent=fa(s);
+    const s=Math.ceil(left);const sec=$('#sec');if(sec)sec.textContent=fa(s);
     document.body.classList.toggle('low',s<=10);
     if(s<=10&&s>0&&s<lastBeep){lastBeep=s;fx((b,t)=>{DRUM.k(b,t);tone(b,t,s<=3?990:660,.09,'triangle',.2)})}
     if(!left)timeUp();

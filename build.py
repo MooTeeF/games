@@ -20,3 +20,17 @@ def once(a,b):
 s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s)
 once('<style>',HEAD+'<style>')
 open('docs/index.html','w',encoding='utf8').write(s)
+
+# Every game embeds the same two fonts so that it also works as a single file. On the site they are shared files instead,
+# so a phone downloads them once and not five times.
+import base64,glob
+os.makedirs('docs/fonts',exist_ok=True)
+FONTS={'lalezar':'font1.woff2','vazirmatn':'font2.woff2'}
+for k,f in FONTS.items(): shutil.copy(f'src/hub/{f}',f'docs/fonts/{k}.woff2')
+for p in glob.glob('docs/*.html'):
+    s=t=open(p,encoding='utf8').read()
+    for k,f in FONTS.items():
+        s=s.replace('data:font/woff2;base64,'+base64.b64encode(open(f'src/hub/{f}','rb').read()).decode(),f'fonts/{k}.woff2')
+    if s!=t:
+        s=s.replace('<style>',''.join(f'<link rel="preload" href="fonts/{k}.woff2" as="font" type="font/woff2" crossorigin>\n' for k in FONTS)+'<style>',1)
+        open(p,'w',encoding='utf8').write(s)

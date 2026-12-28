@@ -102,6 +102,8 @@ function show(){
   wait.hidden=false;wait.lastChild.onclick=()=>{location.hash='games';show()};
   late=setTimeout(()=>{if(!wait.hidden)wait.querySelector('p').textContent='اینترنت کمی کند است، هنوز دارد می‌آید…'},8000);
 }
+// a finger on a panel already starts its page, so it is on its way before the tap ends
+nav.addEventListener('pointerdown',e=>{const g=GAMES.find(g=>g.id===e.target.closest('button')?.dataset.id);if(g&&!g.soon&&!warm.has(g.id)&&!nav.classList.contains('spin'))page(g)});
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(nav.classList.contains('spin'))return;if(b&&!b.disabled){location.hash=b.dataset.id;show()}});
 addEventListener('hashchange',show);
 addEventListener('message',e=>{

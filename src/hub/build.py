@@ -2,9 +2,9 @@
 import base64,os,json
 r=lambda f:open(f,encoding='utf8').read()
 b=lambda f:base64.b64encode(open(f,'rb').read()).decode()
-LINK='https://www.linkedin.com/in/mooteef/'  # the maker's profile address; empty shows the name without a link
-NAME='Summer Kabiri'
-BY='<bdi lang="en" dir="ltr">made by '+(f'<a href="{LINK}" target="_blank" rel="noopener">{NAME}</a>' if LINK else NAME)+' <span aria-hidden="true">❤️</span></bdi>'
+NAME='Summer Kabiri'  # the maker's name, always in English letters, with where to find them and the code
+LINKS=(('LinkedIn','https://www.linkedin.com/in/mooteef/'),('GitHub','https://github.com/MooTeeF/games'))
+BY='<bdi lang="en" dir="ltr">made by '+NAME+' <span aria-hidden="true">❤️</span> '+' '.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in LINKS)+'</bdi>'
 ZOOM=os.path.exists('zoom.html')
 G=[dict(id='word',name='لب‌گزه',say='کلمه‌ی ممنوع را نگو!',c='#ffbe1a'),dict(id='mime',name='ادا اطوار',say='پانتومیم، بدون یک کلمه حرف',c='#63cfd0'),
  dict(id='trivia',name='حاضرجواب',say='سؤال و جواب با جدول امتیاز',c='#b79cf2'),dict(id='zoom',name='ذره‌بین',say='از خیلی نزدیک ببین، حدس بزن چیه!' if ZOOM else 'به‌زودی',c='#a5d65a',soon=not ZOOM)]

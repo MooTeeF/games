@@ -57,3 +57,36 @@ for p in glob.glob('*.html')+glob.glob('en/*.html'):
     head=f'<meta name="theme-color" content="{m[1] if m else "#35082a"}">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="{up}icon-180.png">\n<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">\n'
     if 'rel="icon"' not in s:head+=f'<link rel="icon" href="{up}icon.svg" type="image/svg+xml">\n'
     write(p,s.replace('<style>',head+'<style>',1))
+
+# What search engines and link previews read on each game's own page, the list of pages for search engines,
+# and a description of the site as a set of games.
+import json
+SAY={'word':('لب‌گزه، بازی کلمه‌های ممنوع','بازی دورهمی فارسی با یک گوشی: کلمه را برای هم‌تیمی‌ات توضیح بده، بدون گفتن پنج کلمه‌ی ممنوع. رایگان، بدون نصب و ثبت‌نام.',
+  'Bite Your Tongue, a forbidden-words party game','Describe the word to your team without saying the five forbidden words. A free party game for one phone, with nothing to install.'),
+ 'mime':('ادا اطوار، پانتومیم فارسی','پانتومیم دورهمی با صدها کارت فارسی، از فیلم و شغل تا ضرب‌المثل. با یک گوشی، رایگان و بدون نصب.',
+  'All Hands, a charades party game','Charades with hundreds of cards for one phone: read the card, act it out, and your team guesses against the clock. Free, nothing to install.'),
+ 'trivia':('حاضرجواب، مسابقه‌ی سؤال و جواب','مسابقه‌ی اطلاعات عمومی فارسی با جدول امتیاز، گروهی یا تک‌نفره: تاریخ، ادبیات، سینما، غذا و ایران. رایگان و بدون نصب.',
+  'Quick Wit, a quiz board party game','A quiz board for teams or one player: pick a category and a value, answer first, and lose points when you are wrong. Free, in the browser.'),
+ 'zoom':('ذره‌بین، حدس زدن عکس از خیلی نزدیک','عکس از خیلی خیلی نزدیک شروع می‌شود و کم‌کم عقب می‌رود؛ هر کس زودتر بگوید چیست برنده است. بازی دورهمی رایگان با یک گوشی.',
+  'Close Up, guess the zoomed-in photo','A photo starts extremely close and slowly pulls back. Name it first to win. A free party game for one phone, in the browser.')}
+for g,(ft,fd,et,ed) in SAY.items():
+    for p,at,t,d,name in ((f'{g}.html','',ft,fd,'شب‌نشینی'),(f'en/{g}.html','en/',et,ed,'Game Night')):
+        s=read(p)
+        if 'name="description"' in s:continue
+        u=f'{URL}{at}{g}.html'
+        write(p,s.replace('<style>',f'''<meta name="description" content="{d}">
+<link rel="canonical" href="{u}">
+<link rel="alternate" hreflang="fa" href="{URL}{g}.html"><link rel="alternate" hreflang="en" href="{URL}en/{g}.html">
+<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:type" content="website"><meta property="og:url" content="{u}"><meta property="og:image" content="{URL}{at}share.jpg"><meta property="og:site_name" content="{name}"><meta name="twitter:card" content="summary_large_image">
+<style>''',1))
+for p,at,name,d,lang in (('index.html','','شب‌نشینی','چهار بازی دورهمی با یک گوشی: لب‌گزه، ادا اطوار، حاضرجواب و ذره‌بین.','fa'),('en/index.html','en/','Game Night','Four party games for one phone: forbidden words, charades, a quiz board and zoomed-in photos.','en')):
+    s=read(p)
+    if 'application/ld+json' in s:continue
+    ld={'@context':'https://schema.org','@type':'VideoGame','name':name,'description':d,'url':URL+at,'image':f'{URL}{at}share.jpg','inLanguage':lang,
+        'genre':['Party game','Word game','Trivia'],'gamePlatform':'Web browser','applicationCategory':'Game','operatingSystem':'Any','isAccessibleForFree':True,
+        'numberOfPlayers':{'@type':'QuantitativeValue','minValue':1,'maxValue':13},'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},
+        'author':{'@type':'Person','name':'Summer Kabiri'},'license':'https://opensource.org/license/mit','codeRepository':'https://github.com/MooTeeF/games'}
+    write(p,s.replace('<style>','<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n<style>',1))
+pages=['']+[f'{g}.html' for g in SAY]
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(
+    f'<url><loc>{URL}{at}{g}</loc><xhtml:link rel="alternate" hreflang="fa" href="{URL}{g}"/><xhtml:link rel="alternate" hreflang="en" href="{URL}en/{g}"/></url>\n' for at in ('','en/') for g in pages)+'</urlset>\n')

@@ -51,7 +51,7 @@ iframe.warm{visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
-<main><header><h1>شب‌نشینی</h1><div class="tools"><button class="go" id="pick-open">چی بازی کنیم؟</button><button id="help-open">بار اولتونه؟</button><button id="won-open" hidden>تاج‌های امشب</button></div></header>
+<main><header><h1>شب‌نشینی</h1><div class="tools"><button class="go" id="pick-open">چی بازی کنیم؟</button><button id="help-open">بار اولتونه؟</button><button id="share">برای دوستان بفرست</button><button id="won-open" hidden>تاج‌های امشب</button></div></header>
 <nav id="nav" aria-label="بازی‌ها"></nav>
 <footer>@@BY@@</footer></main>
 <div id="wait" role="status" hidden></div>
@@ -127,6 +127,10 @@ $('#won-open').onclick=()=>{
   $('#won').showModal();
 };
 tools();
+/* Players pass the link on themselves: the phone's own share sheet, or the link on the clipboard */
+$('#share').onclick=async()=>{const b=$('#share'),url=$('link[rel=canonical]')?.href||location.href.split('#')[0];
+  try{if(navigator.share)await navigator.share({title:document.title,text:'شب‌نشینی: چهار بازی دورهمی با یک گوشی',url});
+    else{await navigator.clipboard.writeText(url);const t=b.textContent;b.textContent='لینک کپی شد';setTimeout(()=>b.textContent=t,1800)}}catch{}};
 
 /* "What shall we play?": asks how many people, then the panels light up in turn and one is chosen */
 const FEW=['trivia','zoom'],WHY={word:'یکی حدس می‌زند، بقیه خودشان را می‌کشند تا توضیح بدهند.',mime:'وقتش است یکی آبرویش را بگذارد وسط.',trivia:'ببینیم کی واقعاً حاضرجواب است.',zoom:'چشم‌ها را تیز کنید.'};

@@ -1,0 +1,666 @@
+#food Food and Drink
+What is the main ingredient of guacamole?|Avocado|Cucumber|Peas|Kiwi
+Which country does pizza come from?|Italy|Greece|France|Spain
+What do bees make?|Honey|Syrup|Jam|Milk
+Which fruit is dried to make raisins?|Grapes|Plums|Figs|Dates
+What color is an egg yolk?|Yellow|White|Green|Blue
+Which drink is made from roasted beans?|Coffee|Tea|Beer|Cola
+!Which nut is used to make marzipan?|Almond|Cashew|Peanut|Pistachio
+!What is hummus made from?|Chickpeas|Lentils|White beans|Fava beans
+!Tofu is made from which bean?|Soybean|Kidney bean|Black bean|Coffee bean
+!Which country invented sushi as we know it?|Japan|China|Korea|Thailand
+!What is the most expensive spice by weight?|Saffron|Vanilla|Cardamom|Cinnamon
+!What fruit is in a traditional tarte Tatin?|Apple|Pear|Cherry|Lemon
+!Which pasta is shaped like little ears?|Orecchiette|Penne|Farfalle|Fusilli
+!Paella comes from which country?|Spain|Mexico|Portugal|Italy
+!!What is the main vegetable in tzatziki?|Cucumber|Eggplant|Spinach|Celery
+!!Which cheese is used in a classic tiramisu?|Mascarpone|Ricotta|Feta|Gouda
+!!Kimchi is usually made from which vegetable?|Napa cabbage|Carrot|Turnip leaves|Leek
+!!What is the green paste served with sushi?|Wasabi|Matcha|Pesto|Miso
+!!Which animal gives true buffalo mozzarella its milk?|Water buffalo|Bison|Goat|Sheep
+!!What is ghee?|Clarified butter|Rice flour|Yogurt drink|Palm sugar
+!!Borscht gets its red color from what?|Beetroot|Tomato|Red pepper|Cherry
+!!Which grain is traditional sake made from?|Rice|Barley|Wheat|Corn
+!!!What does “al dente” literally mean?|To the tooth|Half cooked|With salt|In water
+!!!Which smelly fruit is called the king of fruits?|Durian|Mango|Jackfruit|Papaya
+!!!What spice is the inner bark of a tree?|Cinnamon|Nutmeg|Clove|Turmeric
+!!!Vanilla comes from what kind of plant?|Orchid|Lily|Palm|Rose
+!!!Which country does feta legally come from in the EU?|Greece|Bulgaria|Turkey|Cyprus
+!!!What is the main ingredient of baba ghanoush?|Eggplant|Zucchini|Chickpeas|Red pepper
+!!!Which fish is usually used for lox?|Salmon|Tuna|Trout|Cod
+!!!What makes tonic water bitter?|Quinine|Caffeine|Lemon peel|Tannin
+!!!!Which vitamin prevents scurvy?|Vitamin C|Vitamin D|Vitamin A|Vitamin K
+!!!!What unit measures the heat of chili peppers?|Scoville|Kelvin|Richter|Baumé
+!!!!Couscous is made from which grain?|Wheat|Rice|Millet|Corn
+!!!!What is squid called on an Italian menu?|Calamari|Vongole|Gamberi|Cozze
+!!!!Capers are which part of a plant?|Flower buds|Seeds|Roots|Leaves
+!!!!What is the fifth taste, after sweet, sour, salty, bitter?|Umami|Spicy|Metallic|Fatty
+#film Movies and TV
+What kind of fish is Nemo?|Clownfish|Goldfish|Angelfish|Tuna
+What color is Shrek?|Green|Blue|Yellow|Purple
+Which ship sinks in the 1997 James Cameron film?|Titanic|Poseidon|Lusitania|Bounty
+Who is Batman’s sidekick?|Robin|Watson|Falcon|Alfred
+What does Dorothy click together to go home?|Her heels|Her fingers|Two spoons|Two stones
+What is the snowman in Frozen called?|Olaf|Sven|Kristoff|Hans
+!Who directed Jurassic Park and E.T.?|Steven Spielberg|George Lucas|James Cameron|Tim Burton
+!Which film has the line “I’ll be back”?|The Terminator|Rambo|Die Hard|RoboCop
+!Which actor plays Jack Sparrow?|Johnny Depp|Orlando Bloom|Brad Pitt|Tom Cruise
+!In The Matrix, which pill does Neo take?|Red|Blue|Green|White
+!What is the coffee shop in Friends called?|Central Perk|Café Nervosa|The Peach Pit|Monk’s
+!Which Pixar film stars a rat who cooks?|Ratatouille|Cars|Up|Brave
+!What is the name of the lion cub in The Lion King?|Simba|Mufasa|Scar|Nala
+!In which film does a boy defend his home from burglars?|Home Alone|Elf|Matilda|Big
+!!Who directed Psycho and The Birds?|Alfred Hitchcock|Orson Welles|Billy Wilder|Fritz Lang
+!!What is Walter White’s job at the start of Breaking Bad?|Chemistry teacher|Pharmacist|Lawyer|Doctor
+!!Which film won 11 Oscars in 2004?|The Return of the King|Gladiator|Chicago|Mystic River
+!!Which country is the film Parasite from?|South Korea|Japan|China|Taiwan
+!!What kind of car is the time machine in Back to the Future?|DeLorean|Mustang|Corvette|Cadillac
+!!Who voiced the Genie in the 1992 Aladdin?|Robin Williams|Will Smith|Jim Carrey|Eddie Murphy
+!!In Forrest Gump, life is like a box of what?|Chocolates|Matches|Crayons|Toys
+!!What is the name of Tom Hanks’s volleyball in Cast Away?|Wilson|Spalding|Friday|Buddy
+!!!Who directed Pulp Fiction?|Quentin Tarantino|Martin Scorsese|David Fincher|Guy Ritchie
+!!!Which film was the first full-length computer-animated one?|Toy Story|Shrek|Antz|Tron
+!!!Which actress sings “Moon River” in Breakfast at Tiffany’s?|Audrey Hepburn|Grace Kelly|Doris Day|Sophia Loren
+!!!What hotel is The Shining set in?|The Overlook|The Bates|The Plaza|The Bellagio
+!!!Which Iranian film won an Oscar in 2012?|A Separation|Taste of Cherry|The Cow|Persepolis
+!!!Who composed the music for Star Wars?|John Williams|Hans Zimmer|Ennio Morricone|Danny Elfman
+!!!In Casablanca, what is the name of the bar owner?|Rick|Sam|Victor|Louis
+!!!Which studio made Spirited Away?|Studio Ghibli|Toei|Pixar|Madhouse
+!!!!Who directed Seven Samurai?|Akira Kurosawa|Yasujiro Ozu|Hayao Miyazaki|Takeshi Kitano
+!!!!What is the last word of Citizen Kane’s hero?|Rosebud|Mother|Xanadu|Snow
+!!!!Which country’s cinema is nicknamed Nollywood?|Nigeria|Netherlands|Nepal|Norway
+!!!!Who plays the Joker in The Dark Knight?|Heath Ledger|Jared Leto|Joaquin Phoenix|Jack Nicholson
+!!!!Which Charlie Chaplin film mocks Hitler?|The Great Dictator|Modern Times|City Lights|The Kid
+!!!!Which film won the very first Best Picture Oscar?|Wings|Metropolis|The Jazz Singer|Sunrise
+#music Music
+How many strings does a standard guitar have?|6|4|5|8
+Which band sang “Hey Jude”?|The Beatles|Queen|ABBA|U2
+Which singer was called the King of Pop?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
+Which instrument has black and white keys?|Piano|Violin|Flute|Drums
+Who sang “Shake It Off”?|Taylor Swift|Katy Perry|Adele|Rihanna
+Which instrument does a drummer hit?|Drums|Harp|Trumpet|Cello
+!Which band sang “Bohemian Rhapsody”?|Queen|Led Zeppelin|The Who|Genesis
+!Which country is ABBA from?|Sweden|Norway|Denmark|Finland
+!Who sang “Rolling in the Deep”?|Adele|Beyoncé|Amy Winehouse|Pink
+!How many strings does a violin have?|4|5|6|3
+!Which singer was known as the King of Rock and Roll?|Elvis Presley|Chuck Berry|Buddy Holly|Johnny Cash
+!Which composer went deaf but kept writing?|Beethoven|Mozart|Bach|Chopin
+!Bob Marley is linked to which music style?|Reggae|Jazz|Salsa|Blues
+!What does a conductor hold?|A baton|A bow|A reed|A mallet
+!!Which country does flamenco come from?|Spain|Argentina|Cuba|Brazil
+!!Who wrote The Four Seasons?|Vivaldi|Handel|Haydn|Verdi
+!!Which K-pop group sang “Dynamite”?|BTS|EXO|BIGBANG|Stray Kids
+!!Who sang “Purple Rain”?|Prince|David Bowie|Lionel Richie|George Michael
+!!What is the lowest male singing voice?|Bass|Tenor|Baritone|Alto
+!!Freddie Mercury was the singer of which band?|Queen|Pink Floyd|The Police|Dire Straits
+!!Which family of instruments is the trumpet in?|Brass|Woodwind|Strings|Percussion
+!!Who composed the ballet Swan Lake?|Tchaikovsky|Stravinsky|Ravel|Debussy
+!!!How many keys does a full-size piano have?|88|76|96|64
+!!!Which singer’s real name is Stefani Germanotta?|Lady Gaga|Madonna|Sia|Cher
+!!!Which album has a prism on its cover?|Dark Side of the Moon|Abbey Road|Nevermind|The Wall
+!!!In which city was Mozart born?|Salzburg|Vienna|Prague|Munich
+!!!What does “piano” mean as a musical instruction?|Soft|Fast|Loud|Slow
+!!!Who was the lead singer of Nirvana?|Kurt Cobain|Eddie Vedder|Chris Cornell|Dave Grohl
+!!!Which instrument did Louis Armstrong play?|Trumpet|Saxophone|Clarinet|Trombone
+!!!Which opera is the “Toreador Song” from?|Carmen|Tosca|Aida|La Bohème
+!!!!Which Persian instrument’s name means “three strings”?|Setar|Santur|Tombak|Ney
+!!!!Who composed the opera The Magic Flute?|Mozart|Rossini|Wagner|Puccini
+!!!!Which musician won the 2016 Nobel Prize in Literature?|Bob Dylan|Leonard Cohen|Paul Simon|Neil Young
+!!!!What is the Italian word for “gradually louder”?|Crescendo|Staccato|Legato|Vibrato
+!!!!Which country is the sitar from?|India|Greece|Egypt|Indonesia
+!!!!Who composed Boléro?|Ravel|Bizet|Satie|Debussy
+#sport Sport
+How many players are on a soccer team on the field?|11|9|10|12
+In which sport do you use a racket and a net?|Tennis|Golf|Rugby|Boxing
+How many rings are on the Olympic flag?|5|4|6|7
+What color is the card that sends a player off?|Red|Yellow|Blue|Black
+In bowling, what is knocking down all pins at once?|A strike|A spare|A goal|A slam
+Which sport uses a puck?|Ice hockey|Baseball|Cricket|Squash
+!Which country won the 2022 men’s World Cup?|Argentina|France|Brazil|Croatia
+!How often are the Summer Olympics held?|Every 4 years|Every 2 years|Every 3 years|Every 5 years
+!Which sport did Michael Jordan make famous?|Basketball|Baseball|Boxing|Golf
+!Which sport is played at Wimbledon?|Tennis|Cricket|Golf|Rugby
+!How long is a marathon, in kilometers?|About 42|About 21|About 50|About 35
+!Usain Bolt is from which country?|Jamaica|Bahamas|USA|Cuba
+!In which sport do you score a touchdown?|American football|Rugby|Lacrosse|Handball
+!What was Muhammad Ali’s sport?|Boxing|Wrestling|Judo|Running
+!!Which country hosted the 2016 Summer Olympics?|Brazil|China|Japan|Greece
+!!What is the national sport of Japan?|Sumo|Judo|Karate|Baseball
+!!How many points is a free throw in basketball?|1|2|3|4
+!!In which city is the Camp Nou stadium?|Barcelona|Madrid|Lisbon|Milan
+!!Which race do cyclists finish in Paris?|Tour de France|Giro d’Italia|La Vuelta|Milan–San Remo
+!!What color jersey does the Tour de France leader wear?|Yellow|Green|Pink|White
+!!What is three goals by one player called?|A hat-trick|A triple play|A trifecta|A grand slam
+!!Which swimmer won 8 golds in Beijing 2008?|Michael Phelps|Ian Thorpe|Mark Spitz|Ryan Lochte
+!!!Where were the first modern Olympics held in 1896?|Athens|Paris|London|Rome
+!!!Which martial art’s name means “gentle way”?|Judo|Karate|Aikido|Taekwondo
+!!!How many holes is a full round of golf?|18|9|12|24
+!!!Which sport uses a shuttlecock?|Badminton|Squash|Pickleball|Croquet
+!!!Which sport is known in Iran as “koshti”?|Wrestling|Polo|Archery|Weightlifting
+!!!Which country do the All Blacks play for?|New Zealand|Australia|South Africa|Wales
+!!!What is zero called in tennis?|Love|Nil|Duck|Blank
+!!!In which sport is the Stanley Cup won?|Ice hockey|Baseball|Basketball|Curling
+!!!!Which sport is played on horseback with mallets?|Polo|Jousting|Croquet|Buzkashi
+!!!!How many squares are on a chessboard?|64|81|72|100
+!!!!Which country invented taekwondo?|Korea|China|Japan|Thailand
+!!!!What does a black-and-white checkered flag mean?|The race is over|Danger|Slow down|Last lap
+!!!!Which sport has a scrum?|Rugby|Hockey|Water polo|Handball
+!!!!In darts, what is the highest score with one dart?|60|50|40|100
+#past History
+Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn
+Which country built the pyramids of Giza?|Egypt|Mexico|Greece|Iraq
+Which English king had six wives?|Henry VIII|Richard III|Charles I|George V
+Which wall fell in 1989?|Berlin Wall|Great Wall|Hadrian’s Wall|Wall Street
+Which ship hit an iceberg in 1912?|Titanic|Mayflower|Bismarck|Santa Maria
+In what year did World War II end?|1945|1918|1939|1950
+!Who was the first president of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+!Which empire did Augustus rule?|Roman|Ottoman|Persian|Mongol
+!Which French queen lost her head in 1793?|Marie Antoinette|Joséphine|Joan of Arc|Catherine
+!Which city was buried by Mount Vesuvius?|Pompeii|Carthage|Troy|Sparta
+!Who led India’s nonviolent fight for independence?|Mahatma Gandhi|Nehru|Mandela|Tagore
+!Which country gave the Statue of Liberty to the USA?|France|Britain|Italy|Spain
+!Nelson Mandela was president of which country?|South Africa|Kenya|Ghana|Zimbabwe
+!Who sailed to the Americas in 1492?|Columbus|Magellan|Vasco da Gama|Drake
+!!Which island was Napoleon’s last exile?|Saint Helena|Elba|Corsica|Malta
+!!Which queen of Egypt loved Mark Antony?|Cleopatra|Nefertiti|Hatshepsut|Nefertari
+!!In which year did World War I begin?|1914|1912|1916|1918
+!!Who founded the Mongol Empire?|Genghis Khan|Kublai Khan|Attila|Tamerlane
+!!Which Persian king freed the captives of Babylon?|Cyrus the Great|Darius|Xerxes|Shapur
+!!Which country had a revolution led by Lenin?|Russia|China|Cuba|Poland
+!!Who gave the “I Have a Dream” speech?|Martin Luther King Jr.|Malcolm X|John F. Kennedy|Barack Obama
+!!Which war was fought between the North and South of the USA?|The Civil War|War of 1812|Vietnam War|Seven Years’ War
+!!!Which city was once called Constantinople?|Istanbul|Athens|Cairo|Izmir
+!!!Who was the first woman to win a Nobel Prize?|Marie Curie|Mother Teresa|Ada Lovelace|Bertha von Suttner
+!!!Which ancient road linked China and the Mediterranean?|Silk Road|Spice Way|Amber Road|Royal Road
+!!!The Magna Carta was sealed in which country?|England|France|Italy|Germany
+!!!Who conquered Persia in 330 BC?|Alexander the Great|Julius Caesar|Hannibal|Attila
+!!!Which wonder stood in the city of Rhodes?|The Colossus|The Lighthouse|Hanging Gardens|Temple of Artemis
+!!!Which disease was called the Black Death?|Plague|Cholera|Smallpox|Typhus
+!!!Who was the British leader for most of World War II?|Winston Churchill|Chamberlain|Attlee|Thatcher
+!!!!Which Persian palace city did Alexander burn?|Persepolis|Babylon|Isfahan|Tabriz
+!!!!Which civilization built Machu Picchu?|Inca|Maya|Aztec|Olmec
+!!!!Who was the first person in space?|Yuri Gagarin|Alan Shepard|Neil Armstrong|Valentina Tereshkova
+!!!!The Rosetta Stone helped us read what?|Hieroglyphs|Cuneiform|Runes|Linear A
+!!!!Which treaty officially ended World War I with Germany?|Versailles|Vienna|Paris 1763|Westphalia
+!!!!Who was emperor when Rome burned in AD 64?|Nero|Augustus|Caligula|Trajan
+#geo World Map
+What is the capital of France?|Paris|Lyon|Rome|Nice
+Which is the largest ocean?|Pacific|Atlantic|Indian|Arctic
+Which country is shaped like a boot?|Italy|Greece|Portugal|Japan
+Which continent is Egypt in?|Africa|Asia|Europe|South America
+In which country is the Taj Mahal?|India|Pakistan|Iran|Turkey
+Which country has a red maple leaf on its flag?|Canada|Lebanon|Peru|Austria
+!What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth
+!Which is the longest river in South America?|Amazon|Paraná|Orinoco|Nile
+!Which country has the most people?|India|China|USA|Indonesia
+!What is the tallest mountain above sea level?|Everest|K2|Kilimanjaro|Denali
+!Which desert covers much of North Africa?|Sahara|Gobi|Kalahari|Atacama
+!In which city is the Colosseum?|Rome|Athens|Naples|Paris
+!What is the capital of Turkey?|Ankara|Istanbul|Izmir|Antalya
+!Which country is home to Machu Picchu?|Peru|Chile|Bolivia|Mexico
+!!What is the capital of Canada?|Ottawa|Toronto|Montreal|Vancouver
+!!Which is the smallest country in the world?|Vatican City|Monaco|San Marino|Malta
+!!Which river runs through London?|Thames|Seine|Danube|Avon
+!!Which country has the city of Marrakesh?|Morocco|Tunisia|Egypt|Algeria
+!!Which sea lies north of Iran?|Caspian Sea|Black Sea|Red Sea|Aral Sea
+!!What is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo|Salvador
+!!Mount Fuji is in which country?|Japan|China|South Korea|Philippines
+!!Which two continents does Istanbul sit on?|Europe and Asia|Asia and Africa|Europe and Africa|Asia and Oceania
+!!!What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Hamilton
+!!!Which is the largest island in the world?|Greenland|Borneo|Madagascar|Iceland
+!!!Which country has the longest coastline?|Canada|Russia|Australia|Indonesia
+!!!Which is the deepest lake in the world?|Baikal|Superior|Victoria|Tanganyika
+!!!Petra, the rose-red city, is in which country?|Jordan|Egypt|Syria|Lebanon
+!!!Addis Ababa is the capital of which country?|Ethiopia|Kenya|Ghana|Senegal
+!!!What is the highest mountain in Iran?|Damavand|Alvand|Sabalan|Dena
+!!!Which city is called the City of Canals in Italy?|Venice|Genoa|Turin|Verona
+!!!!What is the capital of Kazakhstan?|Astana|Almaty|Tashkent|Bishkek
+!!!!Which country has the most time zones, with territories?|France|Russia|USA|China
+!!!!Which strait separates Iran and Oman?|Hormuz|Gibraltar|Bosphorus|Malacca
+!!!!What is the driest non-polar desert?|Atacama|Sahara|Gobi|Namib
+!!!!Which river passes through ten countries in Europe?|Danube|Rhine|Volga|Elbe
+!!!!What is the only country that borders Portugal?|Spain|France|Morocco|Andorra
+#animal Animals
+What is a baby cat called?|Kitten|Puppy|Cub|Calf
+Which animal has a trunk?|Elephant|Giraffe|Lion|Camel
+How many legs does a spider have?|8|6|10|12
+Which bird can’t fly but swims very well?|Penguin|Eagle|Parrot|Sparrow
+What is the fastest land animal?|Cheetah|Lion|Horse|Ostrich
+Which animal carries its baby in a pouch?|Kangaroo|Zebra|Monkey|Bear
+!What do pandas mostly eat?|Bamboo|Fish|Berries|Honey
+!What is the largest animal on Earth?|Blue whale|Elephant|Giant squid|Whale shark
+!What is a group of wolves called?|A pack|A herd|A school|A flock
+!Which animal is known for building dams?|Beaver|Otter|Badger|Duck
+!Which bird is a symbol of peace?|Dove|Owl|Swan|Crow
+!How many humps does a Bactrian camel have?|2|1|3|0
+!What is a female horse called?|Mare|Ewe|Doe|Sow
+!Which insect turns from a caterpillar?|Butterfly|Beetle|Dragonfly|Bee
+!!How many hearts does an octopus have?|3|1|2|8
+!!Which mammal can truly fly?|Bat|Flying squirrel|Sugar glider|Lemur
+!!What is the tallest animal?|Giraffe|Elephant|Ostrich|Moose
+!!Which striped animal lives in herds on the savanna?|Zebra|Panda|Skunk|Badger
+!!What do you call a group of lions?|A pride|A pack|A gang|A troop
+!!Which bird lays the largest egg?|Ostrich|Emu|Eagle|Albatross
+!!Koalas eat the leaves of which tree?|Eucalyptus|Bamboo|Acacia|Oak
+!!Which fish can puff itself into a ball?|Pufferfish|Clownfish|Seahorse|Eel
+!!!Among seahorses, who carries the babies?|The male|The female|Both|Neither
+!!!Which bird can fly backward?|Hummingbird|Swallow|Kingfisher|Falcon
+!!!What color is a polar bear’s skin?|Black|White|Pink|Grey
+!!!What is the fastest bird in a dive?|Peregrine falcon|Golden eagle|Swift|Osprey
+!!!Which big cat survives in Iran in tiny numbers?|Asiatic cheetah|Jaguar|Snow lion|Puma
+!!!What is a baby kangaroo called?|Joey|Kit|Pup|Fawn
+!!!Which animal’s fingerprints look very like ours?|Koala|Raccoon|Sloth|Panda
+!!!What do you call a group of crows?|A murder|A gossip|A storm|A choir
+!!!!Which mammals lay eggs?|Platypus and echidna|Bat and mole|Otter and beaver|Sloth and anteater
+!!!!How many stomach chambers does a cow have?|4|2|3|1
+!!!!Which animal has the longest pregnancy on land?|Elephant|Giraffe|Rhino|Camel
+!!!!What color is an octopus’s blood?|Blue|Red|Green|Clear
+!!!!Which bird shares its name with a fruit?|Kiwi|Finch|Robin|Heron
+!!!!What do you call animals active at dawn and dusk?|Crepuscular|Nocturnal|Diurnal|Dormant
+#science Science
+What do plants need from the sun?|Light|Sound|Salt|Wind
+What is frozen water called?|Ice|Steam|Fog|Dew
+Which force pulls things to the ground?|Gravity|Magnetism|Friction|Wind
+What do we breathe in to stay alive?|Oxygen|Helium|Neon|Smoke
+What does a thermometer measure?|Temperature|Weight|Speed|Distance
+Which metal is attracted to a magnet?|Iron|Gold|Copper|Silver
+!What is the chemical formula of water?|H₂O|CO₂|O₂|NaCl
+!At what °C does water boil at sea level?|100|90|120|80
+!Who came up with the theory of relativity?|Albert Einstein|Isaac Newton|Galileo|Nikola Tesla
+!Which gas do plants take in from the air?|Carbon dioxide|Oxygen|Hydrogen|Helium
+!What is the hardest natural material?|Diamond|Iron|Quartz|Marble
+!Which scientist is linked to a falling apple?|Isaac Newton|Darwin|Einstein|Pasteur
+!What is the center of an atom called?|Nucleus|Electron|Core|Shell
+!Which metal is liquid at room temperature?|Mercury|Lead|Tin|Zinc
+!!What is the chemical symbol for gold?|Au|Ag|Go|Gd
+!!Who wrote On the Origin of Species?|Charles Darwin|Gregor Mendel|Louis Pasteur|Carl Linnaeus
+!!Which is the lightest element?|Hydrogen|Helium|Oxygen|Carbon
+!!What do we call animals without a backbone?|Invertebrates|Mammals|Reptiles|Amphibians
+!!Which travels faster?|Light|Sound|A bullet|A jet plane
+!!What is table salt’s chemical name?|Sodium chloride|Calcium oxide|Potassium iodide|Sulfur
+!!What does DNA carry?|Genetic information|Oxygen|Electricity|Heat
+!!Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Marie Curie|Robert Koch
+!!!What gas makes up most of the air?|Nitrogen|Oxygen|Carbon dioxide|Argon
+!!!What is the pH of pure water?|7|0|5|14
+!!!Who arranged the first widely used periodic table?|Mendeleev|Bohr|Curie|Lavoisier
+!!!What unit measures electrical resistance?|Ohm|Volt|Watt|Ampere
+!!!What is the study of fossils called?|Paleontology|Archaeology|Geology|Zoology
+!!!Which colour of visible light has the longest wavelength?|Red|Blue|Green|Violet
+!!!What is the powerhouse of the cell?|Mitochondrion|Nucleus|Ribosome|Membrane
+!!!What is absolute zero in °C?|About −273|About −100|About −500|0
+!!!!Which element has the symbol K?|Potassium|Krypton|Calcium|Phosphorus
+!!!!What is the most abundant element in the universe?|Hydrogen|Oxygen|Carbon|Iron
+!!!!Which two elements did Marie Curie discover?|Polonium and radium|Gold and lead|Neon and argon|Uranium and iron
+!!!!What do you call a solid turning straight into gas?|Sublimation|Melting|Condensation|Evaporation
+!!!!Who drew up the three laws of planetary motion?|Kepler|Copernicus|Halley|Hubble
+!!!!Whose book gave algebra its name?|Al-Khwarizmi|Avicenna|Omar Khayyam|Al-Biruni
+#space Space
+Which planet do we live on?|Earth|Mars|Venus|Saturn
+What does the Earth go around?|The Sun|The Moon|Mars|Jupiter
+Which planet is called the Red Planet?|Mars|Venus|Mercury|Neptune
+Which planet is famous for its rings?|Saturn|Mars|Earth|Venus
+What is the Sun?|A star|A planet|A moon|A comet
+What do astronauts wear outside their ship?|A spacesuit|A raincoat|A wetsuit|Armor
+!Which is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth
+!Which planet is closest to the Sun?|Mercury|Venus|Mars|Earth
+!What is our galaxy called?|The Milky Way|Andromeda|Orion|The Big Dipper
+!How long does the Earth take to go around the Sun?|About 365 days|About 30 days|24 hours|About 100 days
+!What was the first animal to orbit the Earth?|A dog|A monkey|A cat|A mouse
+!Who followed Neil Armstrong onto the Moon?|Buzz Aldrin|Michael Collins|Yuri Gagarin|John Glenn
+!What causes the tides, more than anything else?|The Moon|The wind|Mars|Whales
+!How many planets are in the solar system?|8|9|7|10
+!!Which planet is the hottest?|Venus|Mercury|Mars|Jupiter
+!!Which dwarf planet lost its planet title in 2006?|Pluto|Ceres|Eris|Haumea
+!!What is a shooting star?|A meteor|A dying star|A satellite|A comet’s tail
+!!What do we call it when the Moon hides the Sun?|Solar eclipse|Lunar eclipse|Equinox|New year
+!!Which space telescope was launched in 1990?|Hubble|Kepler|James Webb|Spitzer
+!!Which mission put the first people on the Moon?|Apollo 11|Apollo 13|Gemini 4|Sputnik 1
+!!What pulls in even light?|A black hole|A comet|A nebula|A moon
+!!Which planet spins almost on its side?|Uranus|Neptune|Mars|Saturn
+!!!How long does sunlight take to reach the Earth?|About 8 minutes|About 8 seconds|About 1 hour|About 1 day
+!!!Which is the largest volcano in the solar system?|Olympus Mons|Mauna Loa|Vesuvius|Maxwell Montes
+!!!Which planet is named after the Roman god of the sea?|Neptune|Mercury|Mars|Jupiter
+!!!What was the first artificial satellite?|Sputnik 1|Explorer 1|Vostok 1|Telstar
+!!!What is the nearest large galaxy to ours?|Andromeda|Sombrero|Whirlpool|Pinwheel
+!!!Which rover landed on Mars in 2021?|Perseverance|Curiosity|Opportunity|Spirit
+!!!Which constellation is known as the Hunter?|Orion|Leo|Cygnus|Lyra
+!!!What was the name of the first dog in orbit?|Laika|Belka|Strelka|Rex
+!!!!Who was the first woman in space?|Valentina Tereshkova|Sally Ride|Mae Jemison|Svetlana Savitskaya
+!!!!Which moon of Saturn has a thick atmosphere?|Titan|Europa|Io|Mimas
+!!!!Which probe is the farthest from the Earth?|Voyager 1|Pioneer 10|Cassini|New Horizons
+!!!!On which planet is a day longer than its year?|Venus|Mars|Jupiter|Neptune
+!!!!Who first pointed a telescope at Jupiter’s four big moons?|Galileo|Newton|Copernicus|Herschel
+!!!!What is the edge of a black hole called?|Event horizon|Corona|Umbra|Zenith
+#books Books
+Who wrote Romeo and Juliet?|Shakespeare|Dickens|Tolstoy|Homer
+What school does Harry Potter go to?|Hogwarts|Narnia|Rivendell|Neverland
+Which girl falls down a rabbit hole?|Alice|Dorothy|Wendy|Heidi
+Which detective lives at 221B Baker Street?|Sherlock Holmes|Hercule Poirot|Miss Marple|Columbo
+Which bear loves honey and lives in a wood?|Winnie-the-Pooh|Paddington|Baloo|Yogi
+Who is Peter Pan’s enemy?|Captain Hook|Long John Silver|Scar|Sauron
+!Who wrote the Harry Potter books?|J.K. Rowling|Roald Dahl|Enid Blyton|C.S. Lewis
+!Which book has a prince from a tiny planet?|The Little Prince|Dune|Momo|Peter Pan
+!Who created Hercule Poirot?|Agatha Christie|Arthur Conan Doyle|Dan Brown|Stephen King
+!Who wrote The Lord of the Rings?|J.R.R. Tolkien|C.S. Lewis|George R.R. Martin|Terry Pratchett
+!What is the captain hunting in Moby-Dick?|A white whale|A shark|A giant squid|A pirate
+!Which monster was made by Victor in Mary Shelley’s book?|Frankenstein’s creature|Dracula|The Mummy|Mr. Hyde
+!Who wrote Oliver Twist?|Charles Dickens|Mark Twain|Oscar Wilde|Jane Austen
+!How many musketeers are in the title of Dumas’s book?|3|4|5|7
+!!Who wrote Pride and Prejudice?|Jane Austen|Emily Brontë|Virginia Woolf|George Eliot
+!!Who wrote 1984?|George Orwell|Aldous Huxley|Ray Bradbury|H.G. Wells
+!!Which Spanish hero attacks windmills?|Don Quixote|Zorro|El Cid|Don Juan
+!!Who tells the tales in One Thousand and One Nights?|Scheherazade|Aladdin|Sinbad|Jasmine
+!!Who wrote War and Peace?|Leo Tolstoy|Dostoevsky|Chekhov|Pushkin
+!!Who wrote The Old Man and the Sea?|Ernest Hemingway|John Steinbeck|Jack London|F. Scott Fitzgerald
+!!Which book by Exupéry says the essential is invisible?|The Little Prince|Night Flight|Candide|Emile
+!!Whose servant is Passepartout?|Phileas Fogg|Captain Nemo|Sherlock Holmes|Ivanhoe
+!!!Who wrote One Hundred Years of Solitude?|Gabriel García Márquez|Isabel Allende|Borges|Pablo Neruda
+!!!Which poet wrote the Divine Comedy?|Dante|Petrarch|Virgil|Boccaccio
+!!!Who wrote The Metamorphosis, about a man turned insect?|Franz Kafka|Albert Camus|Thomas Mann|Hermann Hesse
+!!!Which Persian poet is a bestseller in English today?|Rumi|Attar|Nezami|Rudaki
+!!!Who wrote The Picture of Dorian Gray?|Oscar Wilde|Henry James|Bram Stoker|H.G. Wells
+!!!Who wrote Crime and Punishment?|Dostoevsky|Tolstoy|Gogol|Turgenev
+!!!In which language did Homer write?|Greek|Latin|Persian|Hebrew
+!!!Which Khayyam work did FitzGerald make famous?|The Rubaiyat|The Masnavi|The Gulistan|The Divan
+!!!!Who wrote the Shahnameh, the Persian Book of Kings?|Ferdowsi|Saadi|Hafez|Rumi
+!!!!Which novel opens with “Call me Ishmael”?|Moby-Dick|Robinson Crusoe|Treasure Island|Lord Jim
+!!!!Who wrote Persepolis, the graphic memoir?|Marjane Satrapi|Azar Nafisi|Zadie Smith|Shirin Ebadi
+!!!!Who wrote Things Fall Apart?|Chinua Achebe|Wole Soyinka|Ben Okri|Teju Cole
+!!!!In which Shakespeare play is “To be, or not to be”?|Hamlet|Macbeth|Othello|King Lear
+!!!!What was George Eliot’s real first name?|Mary Ann|George|Charlotte|Anne
+#art Art
+Who painted the Mona Lisa?|Leonardo da Vinci|Picasso|Van Gogh|Monet
+What do you get if you mix blue and yellow?|Green|Purple|Orange|Brown
+What do you get if you mix red and white?|Pink|Orange|Purple|Grey
+Which painter cut his own ear?|Van Gogh|Picasso|Monet|Dalí
+In which city is the Louvre?|Paris|London|Rome|Madrid
+What is folding paper into shapes called?|Origami|Collage|Mosaic|Graffiti
+!Who painted The Starry Night?|Van Gogh|Cézanne|Monet|Munch
+!Who painted the ceiling of the Sistine Chapel?|Michelangelo|Raphael|Leonardo|Botticelli
+!Which Mexican painter is known for self-portraits?|Frida Kahlo|Diego Rivera|Georgia O’Keeffe|Tamara de Lempicka
+!Who painted melting clocks?|Salvador Dalí|René Magritte|Joan Miró|Pablo Picasso
+!What was Pablo Picasso’s home country?|Spain|Italy|Portugal|Mexico
+!Which colors are the primary colors of paint?|Red, yellow, blue|Green, blue, red|Black, white, red|Orange, green, pink
+!Which artist made soup cans famous?|Andy Warhol|Jackson Pollock|Keith Haring|Banksy
+!What is a picture made of tiny tiles called?|A mosaic|A fresco|A sketch|A mural
+!!Who painted The Scream?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+!!Who is famous for painting water lilies?|Claude Monet|Renoir|Degas|Manet
+!!Which street artist shredded a picture at auction?|Banksy|Basquiat|Obey|Invader
+!!Who carved the statue of David in Florence?|Michelangelo|Donatello|Bernini|Rodin
+!!Who painted Girl with a Pearl Earring?|Vermeer|Rembrandt|Rubens|Van Eyck
+!!Which architect designed the Sagrada Família?|Antoni Gaudí|Le Corbusier|Frank Gehry|Renzo Piano
+!!Which city has the Uffizi Gallery?|Florence|Venice|Rome|Milan
+!!Who made the sculpture The Thinker?|Auguste Rodin|Henry Moore|Giacometti|Brancusi
+!!!Who painted Guernica?|Pablo Picasso|Joan Miró|Goya|Velázquez
+!!!Which art movement did Monet help start?|Impressionism|Cubism|Surrealism|Baroque
+!!!What is painting on wet plaster called?|Fresco|Tempera|Gouache|Batik
+!!!Who painted The Birth of Venus?|Botticelli|Titian|Raphael|Caravaggio
+!!!Who made The Great Wave off Kanagawa?|Hokusai|Hiroshige|Utamaro|Kurosawa
+!!!Who painted The Kiss, covered in gold?|Gustav Klimt|Marc Chagall|Matisse|Modigliani
+!!!Which museum is in Saint Petersburg?|The Hermitage|The Prado|The Met|The Tate
+!!!Which painter is known for drips and splashes?|Jackson Pollock|Mark Rothko|Mondrian|Kandinsky
+!!!!Who painted The Night Watch?|Rembrandt|Vermeer|Frans Hals|Rubens
+!!!!Who designed the glass pyramid at the Louvre?|I. M. Pei|Zaha Hadid|Norman Foster|Jean Nouvel
+!!!!Which German school of design opened in 1919?|Bauhaus|Art Nouveau|De Stijl|Memphis
+!!!!Who painted Las Meninas?|Velázquez|Goya|El Greco|Murillo
+!!!!Which city is home to blue-tiled Naqsh-e Jahan Square?|Isfahan|Shiraz|Samarkand|Istanbul
+!!!!What does “chiaroscuro” play with?|Light and dark|Hot and cold|Old and new|Big and small
+#tales Myths
+Who loses a glass slipper?|Cinderella|Snow White|Rapunzel|Belle
+How many dwarfs live with Snow White?|7|5|6|8
+Whose nose grows when he lies?|Pinocchio|Peter Pan|Aladdin|Shrek
+What does Aladdin rub to call the genie?|A lamp|A ring|A stone|A bell
+Who climbs a beanstalk?|Jack|Hansel|Tom Thumb|Robin
+What does Red Riding Hood meet in the forest?|A wolf|A bear|A fox|A dragon
+!Who is the king of the Greek gods?|Zeus|Hades|Apollo|Ares
+!Which creature turns to stone in sunlight?|A troll|A fairy|A mermaid|A unicorn
+!What grows long enough to climb in Rapunzel’s tower?|Her hair|A vine|Her dress|A ladder
+!What did the Greeks hide in at Troy?|A wooden horse|A big ship|A cave|A tower
+!Which god carries a hammer?|Thor|Loki|Odin|Mars
+!What kind of house does the wolf fail to blow down?|Brick|Straw|Sticks|Paper
+!Who stole from the rich to give to the poor?|Robin Hood|King Arthur|Zorro|William Tell
+!What hair did Medusa have?|Snakes|Feathers|Fire|Seaweed
+!!Whose heel was his weak spot?|Achilles|Hector|Hercules|Odysseus
+!!What was King Arthur’s sword called?|Excalibur|Durendal|Sting|Mjölnir
+!!Everything King Midas touched turned to what?|Gold|Stone|Ice|Dust
+!!Who opened the box that let out all evils?|Pandora|Helen|Athena|Circe
+!!Who flew too close to the Sun?|Icarus|Perseus|Orpheus|Theseus
+!!Which half-man, half-bull lived in a maze?|Minotaur|Centaur|Cyclops|Griffin
+!!Who is the Greek goddess of love?|Aphrodite|Hera|Athena|Artemis
+!!Which bird rises from its own ashes?|Phoenix|Griffin|Roc|Harpy
+!!!Which wise bird of Persian myth raised Zal?|Simurgh|Phoenix|Garuda|Roc
+!!!Who is the Egyptian god with a jackal’s head?|Anubis|Horus|Ra|Osiris
+!!!Which wizard advised King Arthur?|Merlin|Gandalf|Prospero|Saruman
+!!!Who tricks the Cyclops in the Odyssey?|Odysseus|Achilles|Ajax|Jason
+!!!Who held up the sky in Greek myth?|Atlas|Prometheus|Cronus|Poseidon
+!!!Who gave fire to humans in Greek myth?|Prometheus|Hermes|Hephaestus|Apollo
+!!!Who wrote The Ugly Duckling?|Hans Christian Andersen|The Brothers Grimm|Charles Perrault|Aesop
+!!!Who was raised by a wolf with his twin, Remus?|Romulus|Aeneas|Mowgli|Tarquin
+!!!!Which hero of the Shahnameh kills his own son?|Rostam|Siavash|Esfandiar|Kaveh
+!!!!What is Thor’s hammer called?|Mjölnir|Gungnir|Gram|Bifröst
+!!!!What is the name of the three-headed dog of the underworld?|Cerberus|Fenrir|Argos|Charon
+!!!!Who guards the Greek river of the dead with a boat?|Charon|Hades|Morpheus|Triton
+!!!!Which elephant-headed god is worshipped in India?|Ganesha|Vishnu|Shiva|Hanuman
+!!!!What did Jason and the Argonauts look for?|The Golden Fleece|The Holy Grail|Atlantis|El Dorado
+#body Human Body
+How many fingers are on two hands?|10|8|12|5
+What pumps blood around the body?|The heart|The lungs|The liver|The stomach
+Which part of the body do you smell with?|The nose|The ear|The tongue|The chin
+What covers the whole body?|Skin|Hair|Nails|Muscle
+Where is your kneecap?|In the leg|In the arm|In the neck|In the back
+What do we lose first as children?|Baby teeth|Hair|Nails|Eyebrows
+!What is the largest organ of the body?|The skin|The liver|The brain|The heart
+!Which organ do we think with?|The brain|The kidney|The spleen|The heart
+!How many teeth does a full adult mouth have?|32|28|30|36
+!Which organs clean the blood and make urine?|Kidneys|Lungs|Tonsils|Eyes
+!What carries oxygen in the blood?|Red cells|White cells|Platelets|Plasma
+!Which part of the eye has its color?|Iris|Pupil|Lens|Retina
+!What do bones need plenty of?|Calcium|Iron|Sugar|Salt
+!What is the usual body temperature in °C?|About 37|About 35|About 40|About 30
+!!How many bones does an adult have?|206|180|250|312
+!!Where is the smallest bone in the body?|In the ear|In the hand|In the nose|In the foot
+!!Which is the longest bone?|Thigh bone|Shin bone|Upper arm|Spine
+!!Which blood type can be given to nearly everyone?|O negative|AB positive|A positive|B negative
+!!What makes a sneeze useful?|Clears the nose|Warms the lungs|Rests the heart|Cools the brain
+!!Which vitamin does skin make in sunlight?|Vitamin D|Vitamin C|Vitamin A|Vitamin B12
+!!What connects muscles to bones?|Tendons|Nerves|Veins|Cartilage
+!!Where are the biceps?|In the upper arm|In the thigh|In the back|In the calf
+!!!Which organ makes insulin?|Pancreas|Liver|Kidney|Spleen
+!!!How many chambers does the heart have?|4|2|3|6
+!!!What is the medical name for the collarbone?|Clavicle|Scapula|Sternum|Femur
+!!!What gives skin its color?|Melanin|Keratin|Insulin|Collagen
+!!!What are nails and hair made of?|Keratin|Calcium|Collagen|Enamel
+!!!What is the hardest substance in the body?|Tooth enamel|Bone|Nail|Cartilage
+!!!Which part of the brain helps with balance?|Cerebellum|Frontal lobe|Hippocampus|Amygdala
+!!!What is a hiccup caused by?|The diaphragm|The heart|The tongue|The liver
+!!!!Which is the largest artery?|Aorta|Carotid|Jugular|Femoral
+!!!!How many bones are babies born with, roughly?|About 300|About 206|About 100|About 500
+!!!!What is the voice box called?|Larynx|Pharynx|Trachea|Uvula
+!!!!Which bone is not joined to any other bone?|Hyoid|Patella|Sternum|Coccyx
+!!!!What is the study of the heart called?|Cardiology|Neurology|Oncology|Nephrology
+!!!!Which Persian doctor wrote The Canon of Medicine?|Avicenna|Al-Khwarizmi|Rumi|Omar Khayyam
+#tech Tech and Games
+Which company makes the iPhone?|Apple|Samsung|Nokia|Sony
+What do you click to go to another web page?|A link|A battery|A cable|A speaker
+Which fruit is the logo of a phone company?|Apple|Orange slice|Pear|Banana
+Which plumber wears a red cap in video games?|Mario|Luigi|Sonic|Link
+What animal gives its name to a computer pointer tool?|Mouse|Cat|Rat|Snake
+Which bird was on the old Twitter logo?|A blue bird|An owl|A parrot|A crow
+!Who co-founded Microsoft?|Bill Gates|Steve Jobs|Elon Musk|Jeff Bezos
+!What color is Pac-Man?|Yellow|Red|Blue|Green
+!In which game do you mine blocks and avoid Creepers?|Minecraft|Tetris|Roblox|Fortnite
+!Which game drops falling blocks to fill rows?|Tetris|Pong|Snake|Doom
+!What does “www” stand for?|World Wide Web|World Web Work|Wide World Web|Web With Words
+!Which hedgehog is Sega’s hero?|Sonic|Tails|Knuckles|Crash
+!Who started Facebook?|Mark Zuckerberg|Jack Dorsey|Larry Page|Tim Cook
+!Which company makes the PlayStation?|Sony|Nintendo|Microsoft|Sega
+!!Who invented the World Wide Web?|Tim Berners-Lee|Bill Gates|Alan Turing|Steve Wozniak
+!!What does USB carry between devices?|Data and power|Only sound|Only light|Radio waves
+!!What does CPU stand for?|Central Processing Unit|Core Power Unit|Computer Print Unit|Central Page Unit
+!!Which company owns YouTube?|Google|Meta|Amazon|Apple
+!!In which country was Nintendo founded?|Japan|South Korea|USA|China
+!!What is the princess in the Mario games called?|Peach|Zelda|Daphne|Aurora
+!!In Pokémon, what type is Pikachu?|Electric|Fire|Water|Grass
+!!How many bits are in a byte?|8|4|16|10
+!!!Who is called the first computer programmer?|Ada Lovelace|Grace Hopper|Alan Turing|Charles Babbage
+!!!Which code-breaking machine did Turing help defeat?|Enigma|Colossus|ENIAC|Deep Blue
+!!!What is the hero of The Legend of Zelda called?|Link|Zelda|Ganon|Epona
+!!!Which country was Tetris made in?|Soviet Union|Japan|USA|Poland
+!!!Which computer beat Kasparov at chess in 1997?|Deep Blue|AlphaGo|Watson|HAL 9000
+!!!What was the first product sold on Amazon?|Books|Shoes|Toys|Music players
+!!!What does Wi-Fi use to send data?|Radio waves|Sound waves|X-rays|Wires
+!!!Which year did the first iPhone go on sale?|2007|2005|2009|2003
+!!!!What does HTML describe?|Web pages|Hard drives|Phone calls|Batteries
+!!!!Which early video game was digital table tennis?|Pong|Breakout|Asteroids|Space Invaders
+!!!!What animal is the Linux mascot?|Penguin|Fox|Elephant|Gnu
+!!!!What is 1010 in binary equal to?|10|5|12|8
+!!!!Which program beat Go champion Lee Sedol in 2016?|AlphaGo|Stockfish|Deep Blue|Siri
+!!!!Bluetooth is named after a king of which land?|Denmark|Scotland|Poland|France
+#words Words
+What is the opposite of “ancient”?|Modern|Old|Heavy|Quiet
+What is a word that means the same as another?|Synonym|Antonym|Vowel|Rhyme
+How many letters are in the English alphabet?|26|24|28|30
+What do you call a baby sheep?|Lamb|Kid|Calf|Foal
+Which word rhymes with “moon”?|Spoon|Man|Star|Mean
+What is the plural of “mouse”?|Mice|Mouses|Meese|Mousies
+!Which language does “ciao” come from?|Italian|Spanish|French|Greek
+!If you “spill the beans”, what do you do?|Tell a secret|Make a mess|Lose money|Cook dinner
+!What do you call a word that reads the same backward?|Palindrome|Anagram|Acronym|Idiom
+!If something is “a piece of cake”, it is what?|Easy|Sweet|Late|Expensive
+!Which language does “karaoke” come from?|Japanese|Korean|Hawaiian|Chinese
+!What does “RSVP” ask you to do?|Reply|Bring food|Arrive early|Dress up
+!What does a “cold feet” person feel?|Nervous|Sleepy|Angry|Hungry
+!“Kindergarten” comes from which language?|German|Dutch|Danish|Swedish
+!!The words “pajamas” and “bazaar” come from which language?|Persian|Turkish|Arabic|Greek
+!!What does “déjà vu” literally mean?|Already seen|Good view|Once more|Bad dream
+!!What is the fear of spiders called?|Arachnophobia|Claustrophobia|Acrophobia|Hydrophobia
+!!If you are “under the weather”, how are you?|Ill|Wet|Lost|Happy
+!!What does “hakuna matata” mean?|No worries|Good morning|Be strong|Let’s eat
+!!Which word means fear of small spaces?|Claustrophobia|Agoraphobia|Acrophobia|Xenophobia
+!!What does “bon appétit” wish you?|Enjoy your meal|Good night|Good luck|Safe travels
+!!Which language gave English the word “robot”?|Czech|Russian|German|Polish
+!!!What does “carpe diem” mean?|Seize the day|Time flies|Know yourself|Love wins
+!!!Which Persian word is behind “checkmate”?|Shah|Vizier|Rook|Sultan
+!!!What does the prefix “tele-” mean?|Far|Fast|Sound|Wire
+!!!“Paradise” goes back to an old Persian word for what?|A walled garden|A river|A palace|A mountain
+!!!What is a word for loving books?|Bibliophile|Philatelist|Audiophile|Oenophile
+!!!What do you call a phrase like “deafening silence”?|Oxymoron|Simile|Pun|Cliché
+!!!“Safari” means what in Swahili?|Journey|Lion|Hunt|Camp
+!!!Which language has the most native speakers?|Mandarin Chinese|English|Spanish|Hindi
+!!!!What is a word made from initials, like NASA?|Acronym|Synonym|Homonym|Eponym
+!!!!What does “schadenfreude” mean?|Joy at others’ bad luck|Homesickness|Love of nature|Fear of failure
+!!!!What does an etymologist study?|Word origins|Insects|Maps|Handwriting
+!!!!“Sandwich” is named after what?|An earl|A baker|A beach|A bread
+!!!!What does the Greek word “philosophy” mean?|Love of wisdom|Search for God|Hard thinking|Long talk
+!!!!Which vowel is the most used letter in English?|E|A|I|O
+#iran Taste of Iran
+What is the capital of Iran?|Tehran|Shiraz|Isfahan|Tabriz
+Which language do most Iranians speak?|Persian|Arabic|Turkish|Urdu
+Which pet is named after Persia?|A cat|A dog|A hamster|A rabbit
+What are Persian artisans famous for weaving?|Carpets|Baskets|Kimonos|Kilts
+Which season does Persian New Year begin?|Spring|Summer|Autumn|Winter
+Which grain is at the heart of a Persian lunch?|Rice|Corn|Oats|Rye
+!What is Persian New Year called?|Nowruz|Yalda|Eid|Diwali
+!What do people jump over before Persian New Year?|Fire|A river|A table|A rope
+!What is the golden crispy crust of Persian rice called?|Tahdig|Kashk|Lavash|Halva
+!Which sea lies south of Iran?|Persian Gulf|Red Sea|Black Sea|Mediterranean
+!Which red spice grows in Iran’s Khorasan?|Saffron|Paprika|Sumac|Chili
+!Iran is the world’s old home of which green nut?|Pistachio|Cashew|Pecan|Macadamia
+!What was Iran called in the West until 1935?|Persia|Babylon|Parthia|Media
+!Kebab koobideh is made from what?|Ground meat|Whole fish|Cheese|Eggplant
+!!Which night do Iranians stay up for with pomegranates?|Yalda|Nowruz|Sizdah Bedar|Mehregan
+!!Which fruit gives fesenjan stew its tang?|Pomegranate|Lemon|Plum|Barberry
+!!What is the unit of money in Iran?|Rial|Dinar|Lira|Rupee
+!!How many “S” items sit on the Nowruz table?|7|5|9|12
+!!Which city has the tomb of the poet Hafez?|Shiraz|Mashhad|Yazd|Qom
+!!What do Iranians do on the 13th day of the new year?|Picnic outdoors|Fast|Paint eggs|Stay silent
+!!Persian is written in which direction?|Right to left|Left to right|Top to bottom|In circles
+!!Which herb stew is often called Iran’s national dish?|Ghormeh sabzi|Fesenjan|Ash reshteh|Dizi
+!!!What is “taarof”?|Polite back-and-forth|A folk dance|A soup|A carpet knot
+!!!Which desert city is famous for its wind towers?|Yazd|Rasht|Tabriz|Ahvaz
+!!!Which hero is the strongman of the Shahnameh?|Rostam|Sohrab|Zahhak|Fereydun
+!!!What is a “samovar” used for?|Making tea|Baking bread|Playing music|Weaving
+!!!How many arches does Isfahan’s Si-o-se-pol bridge have?|33|21|40|50
+!!!Which director made Close-Up and Taste of Cherry?|Abbas Kiarostami|Asghar Farhadi|Jafar Panahi|Majid Majidi
+!!!Which old religion of Iran keeps a sacred fire?|Zoroastrianism|Buddhism|Manichaeism|Mithraism
+!!!Which ancient board game has Persian roots with 24 points?|Backgammon|Go|Checkers|Ludo
+!!!!Who was the first woman to win the Fields Medal?|Maryam Mirzakhani|Emmy Noether|Shirin Ebadi|Maryna Viazovska
+!!!!Whose cylinder of clay is in the British Museum?|Cyrus the Great|Darius|Hammurabi|Xerxes
+!!!!What is the great salt lake in northwest Iran?|Lake Urmia|Lake Van|Lake Hamun|Lake Sevan
+!!!!What is an underground Persian water channel called?|Qanat|Badgir|Caravanserai|Iwan
+!!!!Who won the 2003 Nobel Peace Prize?|Shirin Ebadi|Narges Mohammadi|Malala Yousafzai|Wangari Maathai
+!!!!What does “khoda hafez” mean?|Goodbye|Thank you|Welcome|Cheers
+#nature Nature
+What falls from trees in autumn?|Leaves|Roots|Bark|Branches
+Which flower follows the sun and has tasty seeds?|Sunflower|Tulip|Rose|Lily
+What do you call frozen rain that falls in hard balls?|Hail|Fog|Dew|Mist
+What comes out of a volcano?|Lava|Sand|Oil|Snow
+How many colors do we usually say a rainbow has?|7|5|6|9
+Which plant stores water and has spines?|Cactus|Fern|Ivy|Moss
+!What is the tallest kind of tree?|Coast redwood|Oak|Palm|Pine
+!Which country is famous for tulips and windmills?|Netherlands|Belgium|Denmark|Austria
+!What scale measured earthquakes for decades?|Richter|Beaufort|Celsius|Scoville
+!What do you call a scientist who studies weather?|Meteorologist|Geologist|Botanist|Astronomer
+!What do bees collect from flowers?|Nectar|Dew|Sap|Seeds
+!What is a very long time without rain?|Drought|Flood|Monsoon|Frost
+!Which tree gives acorns?|Oak|Maple|Birch|Willow
+!What is a piece of land with water all around?|Island|Delta|Cape|Valley
+!!What is molten rock under the ground called?|Magma|Lava|Basalt|Ash
+!!What do you call the northern lights in Latin?|Aurora borealis|Aurora australis|Terra nova|Lux aeterna
+!!Which plant catches and eats flies?|Venus flytrap|Orchid|Aloe vera|Lotus
+!!What is a giant sea wave from an earthquake?|Tsunami|Typhoon|Tornado|Tide
+!!Which gem is red and made of corundum?|Ruby|Emerald|Topaz|Amethyst
+!!What does a tree’s ring count tell you?|Its age|Its height|Its kind|Its weight
+!!Which rainforest is called the lungs of the Earth?|Amazon|Congo|Daintree|Borneo
+!!Spring begins with which event?|Equinox|Solstice|Eclipse|Full moon
+!!!Which cloud type brings thunderstorms?|Cumulonimbus|Cirrus|Stratus|Altocumulus
+!!!What is the largest coral reef in the world?|Great Barrier Reef|Belize Reef|Red Sea Reef|Florida Reef
+!!!What pigment makes leaves green?|Chlorophyll|Carotene|Melanin|Hemoglobin
+!!!What hangs from the roof of a cave?|Stalactite|Stalagmite|Geode|Crater
+!!!Which grass can grow almost a meter in a day?|Bamboo|Sugarcane|Wheat|Papyrus
+!!!What fossil material is made from tree resin?|Amber|Jet|Pearl|Coral
+!!!What do we call plants that live only one year?|Annuals|Perennials|Evergreens|Biennials
+!!!What is the lowest shore on Earth’s surface?|Dead Sea|Death Valley|Caspian Sea|Lake Eyre
+!!!!What is the largest single flower in the world?|Rafflesia|Sunflower|Lotus|Hibiscus
+!!!!What is the single ancient supercontinent called?|Pangaea|Atlantis|Eurasia|Laurentia
+!!!!What is the smell of rain on dry earth called?|Petrichor|Ozone|Humus|Musk
+!!!!Which tree species survived from the dinosaur age?|Ginkgo|Oak|Maple|Apple
+!!!!What are the winds near the equator that sailors used?|Trade winds|Jet streams|Westerlies|Sea breezes
+!!!!What is the study of mushrooms called?|Mycology|Botany|Ecology|Entomology
+#life Everyday Stuff
+How many days are in a week?|7|5|6|10
+What do you use to cut paper?|Scissors|A spoon|A comb|Tape
+What color is a stop sign?|Red|Green|Blue|Yellow
+How many minutes are in an hour?|60|50|100|24
+What do you open when it rains?|An umbrella|A fan|A fridge|A tent
+Which shape has three sides?|Triangle|Square|Circle|Star
+!How many cards are in a deck, without jokers?|52|48|54|50
+!Which month has the fewest days?|February|April|June|November
+!What does a sundial use to tell time?|A shadow|Water|Sand|Wind
+!How many sides does a hexagon have?|6|5|8|7
+!What do you call twelve of something?|A dozen|A score|A pair|A gross
+!Which finger traditionally wears a wedding ring?|Ring finger|Thumb|Index finger|Little finger
+!On which side of the road do people drive in the UK?|Left|Right|Both|The middle
+!What are Levi’s famous for?|Jeans|Watches|Shoes|Hats
+!!Who is credited with the practical light bulb?|Thomas Edison|Alexander Bell|James Watt|Henry Ford
+!!What did Alexander Graham Bell patent in 1876?|The telephone|The radio|The camera|The car
+!!How many dots are on a pair of dice in all?|42|36|40|48
+!!Which brothers flew the first powered plane?|Wright|Lumière|Montgolfier|Grimm
+!!What do you call a person who collects stamps?|Philatelist|Botanist|Linguist|Cartographer
+!!Which country did IKEA come from?|Sweden|Norway|Denmark|Finland
+!!What is the birthstone of people born in April?|Diamond|Ruby|Opal|Sapphire
+!!Which toy brick company is Danish?|LEGO|Playmobil|Mattel|Hasbro
+!!!Which car company’s logo has four rings?|Audi|BMW|Toyota|Volvo
+!!!What did Johannes Gutenberg introduce to Europe?|The printing press|Glasses|The clock|Paper money
+!!!What does a cobbler mend?|Shoes|Clocks|Barrels|Hats
+!!!Opposite sides of a die always add up to what?|7|6|8|9
+!!!Which country first used paper money?|China|Egypt|Italy|India
+!!!What does a barometer measure?|Air pressure|Rain|Wind speed|Humidity
+!!!What is the traditional gift for 25 years of marriage?|Silver|Gold|Paper|Pearl
+!!!Post-it notes came from a glue that was too what?|Weak|Strong|Yellow|Expensive
+!!!!Which company was named after a Greek goddess of victory?|Nike|Hermès|Versace|Pandora
+!!!!What was Velcro’s inventor inspired by?|Burrs on his dog|A spider’s web|Gecko feet|A zipper
+!!!!What does a sommelier know best?|Wine|Cheese|Tea|Perfume
+!!!!What was bubble wrap first meant to be?|Wallpaper|A raincoat|A toy|A mattress
+!!!!How many years is a golden wedding anniversary?|50|40|60|25
+!!!!Who invented dynamite and founded famous prizes?|Alfred Nobel|Joseph Pulitzer|James Watt|Rudolf Diesel

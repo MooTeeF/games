@@ -1,0 +1,317 @@
+#film Movies and shows
+Titanic
+Jaws
+Spider-Man
+The Lion King
+Frozen
+King Kong
+Home Alone
+Finding Nemo
+Rocky
+Harry Potter
+Jurassic Park
+Superman
+Shrek
+The Little Mermaid
+Friends
+!The Godfather
+!Pirates of the Caribbean
+!Mission: Impossible
+!Edward Scissorhands
+!The Sixth Sense
+!Cast Away
+!The Hunger Games
+!Back to the Future
+!Game of Thrones
+!Singin' in the Rain
+!The Silence of the Lambs
+!Dances with Wolves
+!Breaking Bad
+!The Devil Wears Prada
+!Squid Game
+#proverb Sayings
+Break the ice
+Hit the road
+Keep an eye on it
+Sleep like a baby
+Butterflies in your stomach
+Zip your lips
+Raining cats and dogs
+Piece of cake
+!Let the cat out of the bag
+!Bite the bullet
+!Cry over spilled milk
+!Too many cooks spoil the broth
+!Kill two birds with one stone
+!Don't count your chickens
+!A penny for your thoughts
+!The early bird catches the worm
+!Skating on thin ice
+!Pull a rabbit out of a hat
+!Look before you leap
+!Actions speak louder than words
+!Cat got your tongue
+!When pigs fly
+!Walking on eggshells
+!Burning the candle at both ends
+!A needle in a haystack
+#animal Animals
+Penguin
+Elephant
+Kangaroo
+Monkey
+Snake
+Crab
+Rabbit
+Giraffe
+Chicken
+Butterfly
+Shark
+Frog
+Horse
+Cat washing itself
+Dog chasing its tail
+!Chameleon
+!Sloth
+!Ostrich hiding its head
+!Woodpecker
+!Peacock showing off
+!Hedgehog
+!Flamingo
+!Praying mantis
+!Bear waking up in spring
+!Owl
+!Mosquito at 3 a.m.
+!Octopus
+#job Jobs
+Dentist
+Hairdresser
+Pilot
+Firefighter
+Boxer
+Waiter
+Magician
+Painter
+Baker
+Traffic police
+Photographer
+Surgeon
+Window cleaner
+DJ
+!Referee
+!Astronaut
+!Orchestra conductor
+!Tightrope walker
+!Lion tamer
+!Flight attendant
+!Sculptor
+!Beekeeper
+!Lifeguard
+!Weather presenter
+!Tailor
+!Puppeteer
+!Bomb disposal expert
+#daily Everyday things
+Brushing your teeth
+Making a sandwich
+Ironing a shirt
+Peeling an onion
+Tying your shoelaces
+Taking a selfie
+Vacuuming
+Making the bed
+Washing the dishes
+Putting on socks
+Threading a needle
+Hanging up laundry
+Changing a light bulb
+Looking for your keys
+Frying an egg
+!Parallel parking
+!Opening a stubborn jar
+!Assembling flat-pack furniture
+!Untangling headphones
+!Putting on tight jeans
+!Changing a diaper
+!Folding a fitted sheet
+!Parking ticket
+!Waiting on hold
+!Getting out of a warm bed
+!Plucking your eyebrows
+#party Parties and family
+Blowing out candles
+Dancing at a wedding
+Opening a present
+Pillow fight
+Musical chairs
+Throwing the bouquet
+Taking a group photo
+Clinking glasses
+Baby's first steps
+!Surprise party
+!Fighting over the bill
+!A gift you hate
+!Pinning the tail on the donkey
+!Best man's speech
+!Uncle dancing after dinner
+!Goodbye at the door that lasts an hour
+!Sneaking away from a party
+!Holding in a laugh
+!Forgetting someone's name
+!Three-legged race
+!Wrapping a bicycle
+!Eating one more plate to be polite
+#feel Feelings and states
+Angry
+In love
+Bored
+Scared
+Proud
+Sleepy
+Jealous
+Itchy
+Freezing cold
+Sunburned
+Seasick
+Shy
+!Homesick
+!Embarrassed
+!Guilty
+!Suspicious
+!Hangry
+!Déjà vu
+!Brain freeze
+!Pins and needles in your leg
+!Stage fright
+!Hiccups at a funeral
+!Trying not to cry
+!Second thoughts
+#sport Sport and games
+Boxing
+Swimming
+Tennis
+Weightlifting
+Skiing
+Bowling
+Basketball
+Archery
+Golf
+Rowing
+Surfing
+Chess
+Darts
+Skipping rope
+!Fencing
+!Curling
+!Pole vault
+!Tug of war
+!Sumo wrestling
+!Bobsleigh
+!Synchronised swimming
+!Penalty kick
+!Photo finish
+!Arm wrestling
+!Hula hoop
+!Poker face
+!Table football
+#place Places and travel
+Beach
+Airport security
+Elevator
+Library
+Haunted house
+Roller coaster
+Dentist's waiting room
+Gym
+Car wash
+Escalator
+!Lost luggage
+!Middle seat on a plane
+!Hitchhiking
+!Crossing the desert
+!Rowing a gondola
+!Climbing Everest
+!Stuck in traffic
+!Leaning Tower of Pisa
+!Jet lag
+!Pitching a tent
+!Haggling in a bazaar
+!Reading a map upside down
+!Crossing a rope bridge
+!Border control
+#thing Things
+Umbrella
+Guitar
+Washing machine
+Bicycle
+Toaster
+Mirror
+Vacuum cleaner
+Balloon
+Scissors
+Alarm clock
+Yo-yo
+Lipstick
+Candle
+Swing
+!Blender
+!Remote control
+!Bagpipes
+!Parachute
+!Typewriter
+!Revolving door
+!Popcorn machine
+!Metal detector
+!Bubble wrap
+!Mousetrap
+!Accordion
+!Contact lenses
+!Vending machine that ate your coin
+#tale Fairy tales and legends
+Cinderella
+Pinocchio
+Mermaid
+Vampire
+Zombie
+Mummy
+Robin Hood
+Ghost
+Dragon
+Aladdin
+!Sleeping Beauty
+!Little Red Riding Hood
+!Medusa
+!The Three Little Pigs
+!Peter Pan
+!The Pied Piper
+!The Princess and the Pea
+!Goldilocks
+!Jack and the Beanstalk
+!Humpty Dumpty
+!Trojan horse
+!Rapunzel
+!Snow White biting the apple
+#funny Funny situations
+Slipping on a banana peel
+Stepping on Lego
+Walking into a glass door
+Bird poop on your head
+Chewing gum in your hair
+A fly in your soup
+Spilling coffee on your shirt
+!Talking to a baby on video call
+!Waving back at someone who wasn't waving at you
+!Sneezing with your mouth full
+!Pretending to understand
+!Phone falling on your face in bed
+!Dancing until someone walks in
+!Toilet paper stuck to your shoe
+!Pulling a door that says push
+!Chasing a bus
+!Ice cream falling off the cone
+!A wasp in the car
+!Laughing at the wrong moment
+!Shoe stuck in an escalator
+!Falling asleep in a meeting
+!Smelling the milk to check it
+!Your zipper has been open all day

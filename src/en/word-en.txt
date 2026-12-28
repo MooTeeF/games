@@ -1,0 +1,322 @@
+#food Food and drink
+Pizza|Italy,cheese,slice,delivery,topping
+Pancake|syrup,breakfast,flip,batter,flat
+Popcorn|cinema,butter,kernel,snack,microwave
+Sushi|Japan,rice,fish,raw,roll
+Barbecue|grill,meat,summer,charcoal,garden
+Watermelon|green,seeds,summer,juicy,fruit
+Chocolate|cocoa,sweet,brown,bar,milk
+Avocado|toast,guacamole,green,pit,millennials
+Garlic|vampire,smell,clove,onion,breath
+Spaghetti|pasta,sauce,meatball,long,fork
+Ice cream|cone,cold,scoop,summer,vanilla
+Omelette|eggs,breakfast,pan,fold,fry
+Honey|bee,sweet,sticky,jar,bear
+Saffron|expensive,spice,yellow,flower,rice
+Kebab|skewer,meat,grill,lamb,wrap
+Tea|cup,hot,leaf,drink,British
+Pomegranate|seeds,red,fruit,juice,peel
+Maple syrup|Canada,tree,pancake,sticky,sweet
+!Leftovers|fridge,yesterday,dinner,reheat,eat
+!Buffet|all you can eat,plate,restaurant,hotel,serve
+!Hangover|drunk,headache,morning,alcohol,party
+!Food poisoning|sick,stomach,vomit,bad,toilet
+!Secret recipe|grandma,ingredient,cook,hidden,family
+!Appetizer|starter,before,meal,small,main
+!Expiry date|milk,bad,use by,old,label
+!Potluck|bring,dish,party,share,guests
+!Doggy bag|restaurant,home,eat,rest,box
+!Sweet tooth|candy,sugar,dessert,like,cake
+!Aftertaste|mouth,food,remain,tongue,flavour
+#home At home
+Pillow|bed,head,sleep,soft,feather
+Remote control|TV,button,channel,couch,battery
+Doorbell|ring,visitor,house,press,front
+Fridge|cold,food,kitchen,milk,freezer
+Vacuum cleaner|dust,floor,noise,carpet,suck
+Toothbrush|mouth,morning,paste,clean,bristles
+Balcony|apartment,outside,plants,railing,view
+Umbrella|rain,wet,open,handle,cover
+Mirror|reflection,face,look,glass,bathroom
+Alarm clock|wake,morning,ring,time,snooze
+Ladder|climb,steps,high,lean,wall
+Candle|wax,flame,birthday,light,wick
+Lawn mower|grass,cut,garden,machine,Saturday
+Washing machine|clothes,laundry,spin,socks,detergent
+Curtain|window,close,fabric,theatre,light
+!Junk drawer|kitchen,batteries,stuff,mess,random
+!Spring cleaning|dust,house,tidy,season,yearly
+!Mortgage|bank,house,loan,pay,years
+!Housewarming|party,new,move,gift,guests
+!Leaky tap|water,drip,plumber,sink,fix
+!Spare key|lock,door,under,mat,extra
+!Mood lighting|lamp,dim,romantic,bulb,atmosphere
+!Attic|roof,boxes,top,storage,stairs
+!Guest room|visitor,bed,sleep,house,stay
+!Flat-pack furniture|IKEA,assemble,screws,instructions,Swedish
+!Odd sock|pair,missing,laundry,foot,one
+!House plant|water,pot,green,leaves,die
+#people People and jobs
+Dentist|teeth,drill,chair,pain,mouth
+Pilot|plane,fly,airport,captain,cockpit
+Firefighter|truck,hose,ladder,red,flames
+Magician|rabbit,hat,trick,wand,cards
+Babysitter|kids,parents,night,watch,teenager
+Hairdresser|scissors,cut,salon,shampoo,style
+Lawyer|court,judge,sue,suit,client
+Twin|two,same,brother,sister,born
+Bride|wedding,dress,white,groom,marry
+Neighbour|next door,house,live,fence,noise
+Santa Claus|Christmas,presents,beard,red,chimney
+Pirate|ship,treasure,eye patch,parrot,sea
+Vampire|blood,teeth,Dracula,night,garlic
+Detective|crime,clues,Sherlock,solve,police
+Clown|circus,nose,funny,scary,makeup
+!Mother-in-law|wife,husband,married,family,jokes
+!Know-it-all|smart,everything,annoying,always,right
+!Drama queen|exaggerate,scene,overreact,cry,attention
+!Couch potato|lazy,TV,sit,sofa,watch
+!Third wheel|couple,date,extra,two,awkward
+!Night owl|late,awake,sleep,bird,morning
+!Gold digger|money,rich,marry,love,old
+!Backseat driver|car,passenger,tell,annoying,road
+!Early bird|worm,morning,wake,catch,sunrise
+!Imaginary friend|child,real,invisible,play,pretend
+!Copycat|imitate,same,do,animal,repeat
+!Black sheep|family,different,white,wool,odd
+!Understudy|actor,theatre,replace,role,sick
+!Whistleblower|secret,report,company,truth,leak
+!Tour guide|umbrella,group,follow,museum,city
+#places Places and travel
+Airport|plane,fly,luggage,security,gate
+Beach|sand,sea,sun,towel,swim
+Museum|art,old,history,paintings,visit
+Library|books,quiet,borrow,read,shelf
+Desert|sand,camel,hot,dry,Sahara
+Elevator|floor,button,up,stairs,building
+Zoo|animals,cage,visit,lion,kids
+Lighthouse|sea,ship,tower,lamp,coast
+Volcano|lava,erupt,mountain,hot,ash
+Hotel|room,stay,reception,holiday,bed
+Passport|travel,country,photo,border,stamp
+Suitcase|pack,wheels,travel,clothes,handle
+Las Vegas|casino,Nevada,gamble,wedding,lights
+Niagara Falls|water,Canada,barrel,boat,wet
+!Jet lag|time,tired,flight,sleep,zone
+!Road trip|car,drive,highway,friends,playlist
+!Tourist trap|expensive,visit,souvenir,crowd,avoid
+!Layover|airport,wait,flight,between,connect
+!Traffic jam|cars,stuck,slow,rush hour,road
+!Ghost town|empty,abandoned,people,western,nobody
+!Bermuda Triangle|disappear,ship,plane,ocean,mystery
+!Dead end|road,street,turn around,stop,no exit
+!Souvenir|magnet,buy,trip,shop,memory
+!Middle seat|plane,window,aisle,armrest,between
+!Window shopping|store,buy,look,mall,glass
+!Customs|declare,airport,officer,border,bag
+!Overbooked|flight,seats,hotel,too many,full
+!Red carpet|celebrity,Oscars,dress,cameras,walk
+#nature Animals and nature
+Penguin|ice,black,white,bird,Antarctica
+Elephant|trunk,big,grey,Africa,memory
+Butterfly|wings,caterpillar,colourful,insect,cocoon
+Shark|teeth,sea,fin,Jaws,attack
+Mosquito|bite,itch,blood,summer,buzz
+Chameleon|colour,change,lizard,tongue,hide
+Giraffe|neck,tall,spots,Africa,leaves
+Snowman|carrot,winter,build,hat,melt
+Rainbow|colours,sky,storm,seven,gold
+Earthquake|shake,ground,tremor,building,Richter
+Hedgehog|spikes,ball,Sonic,small,roll
+Octopus|eight,arms,ink,sea,legs
+Kangaroo|Australia,jump,pouch,baby,box
+Sunflower|yellow,tall,seeds,Van Gogh,field
+Thunder|lightning,storm,loud,cloud,rain
+!Hibernate|bear,winter,sleep,cave,months
+!Camouflage|hide,army,green,see,pattern
+!Northern Lights|sky,green,aurora,Arctic,night
+!Quicksand|sink,stuck,desert,slow,movie
+!Eclipse|moon,sun,dark,cover,shadow
+!Migration|birds,fly,south,move,season
+!Fossil|dinosaur,old,bone,rock,dig
+!Sixth sense|psychic,feel,Bruce Willis,ghost,dead
+!Extinct|dinosaur,dodo,species,gone,last
+!Heat wave|summer,hot,weather,days,temperature
+!Birdsong|morning,sing,tweet,tree,melody
+!Food chain|eat,top,lion,grass,predator
+!Full moon|werewolf,night,round,sky,month
+#today Modern life
+Password|secret,login,forget,computer,type
+Selfie|phone,photo,yourself,stick,camera
+Emoji|face,text,smile,phone,symbol
+Podcast|listen,episode,talk,radio,headphones
+Wi-Fi|internet,router,connect,signal,wireless
+Headphones|music,ears,listen,noise,wear
+Robot|machine,metal,human,future,beep
+Video call|Zoom,camera,screen,mute,meeting
+Influencer|Instagram,followers,famous,post,sponsor
+Online shopping|Amazon,buy,cart,deliver,click
+Gym|muscles,exercise,weights,membership,January
+Battery|phone,charge,power,energy,low
+Meme|funny,internet,picture,share,viral
+Bitcoin|money,digital,crypto,invest,mine
+!Autocorrect|phone,spell,text,mistake,duck
+!Spoiler alert|movie,ending,tell,ruin,series
+!Binge-watch|series,Netflix,episodes,night,season
+!Ghosting|date,reply,disappear,text,ignore
+!Reply all|email,office,everyone,mistake,send
+!Terms and conditions|read,agree,accept,legal,scroll
+!Voicemail|phone,message,beep,leave,call
+!Side hustle|job,extra,money,second,work
+!Screen time|phone,hours,kids,limit,addicted
+!Digital detox|phone,off,break,internet,away
+!Clickbait|headline,article,believe,link,shocking
+!Dark mode|screen,black,eyes,white,phone
+!Group chat|messages,friends,mute,WhatsApp,people
+!Deepfake|video,face,AI,real,celebrity
+#film Stories and screen
+Cinderella|shoe,prince,midnight,pumpkin,stepsisters
+Titanic|ship,iceberg,sink,Leonardo,Jack
+Harry Potter|wizard,scar,Hogwarts,glasses,wand
+Superman|cape,fly,Clark,hero,kryptonite
+Dinosaur|Jurassic,extinct,T. rex,big,bones
+Shrek|green,ogre,donkey,swamp,Fiona
+James Bond|spy,007,martini,agent,villain
+Aladdin|lamp,genie,carpet,wishes,Jasmine
+Mermaid|fish,tail,Ariel,sea,half
+Batman|Robin,Gotham,cape,Joker,mask
+Pinocchio|nose,wood,lie,puppet,Geppetto
+Zombie|dead,brains,walk,apocalypse,bite
+Romeo and Juliet|love,Shakespeare,balcony,poison,Verona
+Sleeping Beauty|kiss,prince,spindle,wake,princess
+Star Wars|Jedi,space,Luke,lightsaber,force
+!Happy ending|story,sad,final,fairy tale,ever after
+!Cliffhanger|episode,next,suspense,end,series
+!Plot twist|surprise,story,movie,expect,ending
+!Stunt double|actor,danger,replace,fall,action
+!Stage fright|nervous,audience,theatre,speak,fear
+!Soundtrack|movie,music,songs,album,score
+!Once upon a time|story,begin,fairy tale,long ago,start
+!Bucket list|die,do,before,wishes,travel
+!Love triangle|three,two,jealous,couple,affair
+!Time machine|past,future,travel,DeLorean,clock
+!Villain|bad,hero,evil,movie,enemy
+!One-hit wonder|song,singer,famous,radio,single
+!Remake|movie,old,again,version,new
+!Blockbuster|movie,popular,cinema,big,summer
+#sport Sport and games
+Football|goal,kick,team,World Cup,stadium
+Chess|king,queen,board,checkmate,pawn
+Tennis|racket,net,ball,Wimbledon,serve
+Marathon|run,long,42,race,Boston
+Skateboard|wheels,Tony Hawk,trick,ramp,stand
+Hide and seek|count,find,children,game,behind
+Monopoly|board,money,property,jail,game
+Goalkeeper|gloves,save,net,ball,stop
+Olympics|gold,medal,rings,four years,athletes
+Trampoline|jump,bounce,garden,kids,spring
+Bowling|pins,strike,shoes,ball,lane
+Surfing|wave,board,sea,Hawaii,stand
+Karaoke|sing,microphone,bar,words,screen
+Yoga|stretch,mat,pose,breathe,relax
+Ice skating|blades,rink,winter,slip,figure
+!Own goal|football,wrong,score,team,accident
+!Photo finish|race,close,winner,camera,line
+!Penalty shoot-out|football,goalkeeper,kick,five,tie
+!Personal trainer|gym,exercise,muscle,coach,fit
+!Poker face|cards,emotion,Lady Gaga,bluff,hide
+!Beginner's luck|first,win,new,game,chance
+!Sore loser|bad,angry,game,win,upset
+!Home advantage|team,stadium,fans,play,away
+!Warm-up|stretch,before,exercise,muscles,start
+!Second wind|tired,energy,run,again,breath
+!Referee|whistle,cards,football,rules,foul
+!Trophy|win,cup,gold,shelf,prize
+!Tug of war|rope,pull,teams,strong,mud
+#feel Feelings and moments
+Birthday|cake,candles,born,party,age
+Nightmare|dream,sleep,scary,bad,wake
+Sneeze|nose,tissue,bless you,cold,achoo
+Tickle|laugh,feet,feather,touch,fingers
+Hiccup|breath,scare,water,drink,sound
+Jealousy|envy,green,want,partner,other
+Yawn|tired,mouth,sleep,contagious,bored
+First kiss|lips,date,nervous,love,teenager
+Snoring|sleep,noise,loud,night,nose
+Honeymoon|wedding,trip,couple,after,bees
+Surprise party|birthday,hide,shout,secret,guests
+Traffic light|red,green,stop,yellow,car
+!Déjà vu|again,before,feeling,happened,French
+!Awkward silence|quiet,talk,conversation,nobody,elevator
+!Midlife crisis|sports car,forty,age,motorcycle,old
+!Goosebumps|cold,skin,scared,hair,chicken
+!Butterflies|stomach,nervous,love,wings,insect
+!Cold feet|wedding,nervous,socks,change,mind
+!Homesick|miss,away,family,country,sad
+!White lie|truth,small,harmless,tell,colour
+!Procrastinate|later,tomorrow,delay,work,postpone
+!Guilty pleasure|enjoy,secret,like,embarrassed,TV
+!Karma|bad,good,back,happen,deserve
+!Blind date|meet,stranger,romantic,friend,first
+!Comfort zone|leave,new,safe,try,outside
+!Pet peeve|annoying,hate,little,bother,animal
+!Tongue twister|say,fast,Peter Piper,seashells,hard
+!Small talk|weather,conversation,chat,polite,party
+!Nostalgia|past,remember,childhood,old,miss
+!Peer pressure|friends,force,school,everyone,do
+#sayings Sayings
+Piece of cake|easy,simple,slice,eat,hard
+Break a leg|luck,actor,theatre,bone,good
+Spill the beans|secret,tell,reveal,coffee,drop
+Under the weather|sick,ill,rain,feel,cold
+Raining cats and dogs|weather,heavy,wet,pets,umbrella
+Hit the road|leave,go,travel,car,Jack
+Costs an arm and a leg|expensive,price,money,body,pay
+Let the cat out of the bag|secret,reveal,animal,tell,surprise
+!When pigs fly|never,impossible,wings,animal,happen
+!Elephant in the room|obvious,talk,big,ignore,animal
+!Bite the bullet|teeth,gun,brave,do,pain
+!Break the ice|cold,start,conversation,meet,party
+!Pull someone's leg|joke,tease,body,kid,trick
+!Barking up the wrong tree|dog,mistake,cat,branch,look
+!Kill two birds with one stone|both,once,throw,time,animal
+!Beat around the bush|direct,point,avoid,talk,plant
+!Skeleton in the closet|secret,bones,past,hide,clothes
+!The last straw|camel,enough,back,patience,drink
+!Burn the midnight oil|late,work,study,awake,lamp
+!Cry over spilled milk|glass,past,regret,cow,sad
+!Third time's a charm|two,try,again,lucky,number
+!Bull in a china shop|clumsy,break,plates,animal,careful
+!Cherry on top|cake,extra,fruit,ice cream,final
+!Storm in a teacup|fuss,small,weather,drink,nothing
+!Wild goose chase|bird,search,useless,run,find
+!Monkey see, monkey do|copy,animal,imitate,banana,repeat
+!Steal someone's thunder|lightning,attention,credit,rob,storm
+!Rome wasn't built in a day|Italy,time,patience,city,slow
+!Cat got your tongue|quiet,silent,speak,animal,mouth
+!Bigger fish to fry|important,sea,other,pan,small
+#party Persian table
+Persian rug|carpet,floor,Iran,pattern,flying
+Pistachio|nut,green,shell,ice cream,salty
+Turquoise|blue,stone,colour,green,jewel
+Bazaar|market,shop,crowd,sell,Istanbul
+Rose water|flower,smell,pink,dessert,perfume
+Backgammon|dice,board,black,white,checkers
+Belly laugh|stomach,funny,loud,joke,hard
+Hookah|smoke,water,pipe,flavour,café
+Flying carpet|Aladdin,rug,magic,genie,air
+Lamb|sheep,baby,meat,wool,Mary
+!Crispy rice|bottom,pot,crunchy,Persian,golden
+!New Year|January,midnight,resolution,fireworks,countdown
+!Fighting over the bill|pay,restaurant,insist,wallet,treat
+!Long goodbye|door,leave,hours,guests,talk
+!Too much food|full,eat,host,plate,more
+!Matchmaker|couple,love,marry,introduce,single
+!Cousin|uncle,aunt,family,related,second
+!Evil eye|blue,bead,bad luck,look,protect
+!Jumping over fire|flames,festival,Iran,leap,hot
+!Haggle|price,market,lower,bargain,seller
+!House guest|visit,stay,sleep,host,sofa
+!Fortune teller|future,crystal ball,cards,palm,predict
+!Picnic|blanket,basket,park,outside,sandwich
+!Lucky charm|rabbit,four-leaf,horseshoe,good,carry

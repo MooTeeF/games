@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Bite Your Lip</title>
+<meta name="claude:search" content="A forbidden-word party game in English for two to four teams sharing one phone. Describe the word without saying five forbidden ones while a cartoon mouth slowly closes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="../fonts/lalezar-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-latin.woff2) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:400 800;src:url(../fonts/vazirmatn-latin.woff2) format('woff2')}
+:root{color-scheme:light;--ground:#ffbe1a;--ink:#35082a;--lip:#c8102e;--lip2:#94091f;--paper:#fff;--good:#00706b;--team:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.7 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400;line-height:1.2;margin:0}
+h2{font-size:38px}h3{font-size:25px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:8px 20px;cursor:pointer;background:var(--paper);font-weight:700;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.main{background:var(--ink);color:#fff}
+.bigbtn{min-height:62px;font:400 26px/1.2 Lalezar,Tahoma,sans-serif;padding:10px 30px}
+.quiet{background:none;text-decoration:underline;text-underline-offset:6px}
+#app{min-height:100%;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:720px;margin:auto;padding:22px max(18px,env(safe-area-inset-right)) 28px;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+svg{display:block;width:100%;height:auto}
+
+main.home{max-width:1160px;justify-content:center;gap:14px;text-align:center}
+main.home h1{font-size:clamp(84px,24vw,190px);line-height:1}
+main.home .mouth{width:min(100%,640px);margin:0 auto;background:none;padding:0;border-radius:40px}
+main.home p{font-size:20px;max-width:32em;margin:0 auto}
+main.home .row{justify-content:center}
+@media(min-width:900px){main.home{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;column-gap:50px;text-align:start}main.home .mouth{width:100%;grid-row:1/5;grid-column:1}main.home h1{align-self:end}main.home p{margin:0}main.home .row{justify-content:start;align-self:start}}
+
+fieldset{border:0;margin:0;padding:0}
+legend{font:400 25px/1.3 Lalezar,Tahoma,sans-serif;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:flex}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{min-height:46px;padding:8px 18px;border-radius:23px;background:#ffdf85;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.opts input:checked+span{background:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+input[type=text]{width:100%;min-height:50px;border:0;border-radius:14px;padding:8px 16px;background:#fff;font-size:17px}
+.names input{background:var(--team);color:#fff;font-weight:700}
+.names input::selection{background:var(--ink)}
+.note{font-size:15px}
+.err{font-weight:700;color:#8d0820}
+
+.ready{background:var(--team);color:#fff}
+.ready main{justify-content:center;text-align:center;align-items:center;gap:24px}
+.ready h2{font-size:clamp(50px,14vw,92px)}
+.ready p{font-size:20px;max-width:28em}
+.ready .bigbtn{background:var(--ground);color:var(--ink)}
+.ready :focus-visible{outline-color:#fff}
+.ready .quiet{color:#fff}
+
+.play main{gap:14px;padding-top:14px;justify-content:center}
+.clock{display:grid;grid-template-columns:1fr minmax(100px,150px) 1fr;align-items:center;gap:12px}
+.clock .big{font-size:58px;line-height:1;font-variant-numeric:tabular-nums}
+.clock .who{text-align:end;font-weight:700;line-height:1.5}
+.low .big{color:var(--lip2)}
+.card{border-radius:26px;overflow:hidden;background:#fff;text-align:center;box-shadow:0 7px 0 var(--ink)}
+.word{background:var(--lip);color:#fff;padding:26px 16px 34px;font:400 clamp(42px,12vw,74px)/1.2 Lalezar,Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;min-height:148px;text-wrap:balance}
+.word.long{font-size:clamp(32px,8.5vw,54px)}
+.teeth{display:flex;margin-top:-18px;gap:2px;padding:0 6px}
+.teeth i{flex:1;height:26px;background:#fff;border-radius:12px 12px 0 0}
+.no{list-style:none;margin:0;padding:4px 16px 18px;font-size:23px;font-weight:700;line-height:1.3}
+.no li{padding:8px 0}
+.no li+li{border-top:2px solid #ffe9ae}
+.acts{margin-top:8px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.acts button{min-height:72px;font:400 24px/1.15 Lalezar,Tahoma,sans-serif;padding:6px}
+.acts small{display:block;font:600 13px/1.4 Vazirmatn,Tahoma,sans-serif}
+.good{background:var(--good);color:#fff}.bad{background:var(--lip);color:#fff}
+.paused{padding:60px 20px;text-align:center;background:#fff;border-radius:26px;display:grid;gap:18px;justify-items:center}
+
+.list{list-style:none;margin:0;padding:6px 18px;background:#fff;border-radius:22px}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-weight:700}
+.list li+li{border-top:2px solid #ffe9ae}
+.list button{min-width:104px;min-height:44px;padding:4px 12px}
+.list small{display:block;font-weight:400;font-size:14px;line-height:1.6}
+.st0{background:#ece4ea}.st1{background:var(--good);color:#fff}.st2{background:var(--lip);color:#fff}.st3{background:#ffdf85}
+.board .board,form.board{display:grid;gap:12px}
+.bar{background:var(--team);color:#fff;border-radius:18px;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:20px}
+.bar .big{font-size:46px;line-height:1;direction:ltr}
+.rules{list-style:persian;margin:0;padding-inline-start:1.5em;display:grid;gap:12px;font-size:18px}
+.delta{font-size:24px}
+@media(max-height:700px){.word{min-height:104px;padding-block:14px 28px}.no{font-size:20px}.no li{padding:5px 0}.acts button{min-height:60px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .22s ease-out}@keyframes in{from{transform:translateY(16px) rotate(-1.5deg)}}}
+main.home .mouth{width:min(100%,430px)}
+.dude{width:min(56vw,230px)}
+.say{display:flex;flex-direction:column;align-items:center;gap:20px}
+.winner{width:min(100%,360px);margin:0 auto}
+.under{justify-content:space-between}
+.mini{display:none;list-style:none;margin:0;padding:0}
+.clock{grid-template-columns:1fr minmax(120px,170px) 1fr}
+#ov{position:fixed;inset:0;z-index:9;background:var(--ground);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;cursor:pointer}
+#ov{overflow:hidden}#ov svg{overflow:visible}
+#ov div{width:min(92vw,62vh,560px)}
+#ov p{font-size:clamp(44px,11vw,96px);text-align:center;line-height:1.15}
+.hub{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;font-size:15px!important;padding:4px 16px!important;min-height:44px;color:var(--ink)}
+/* Phone held sideways and mirrored to a TV: everything on one screen, as large as it goes */
+@media(orientation:landscape) and (max-height:600px){
+main{max-width:none;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+#ov{flex-direction:row;gap:4vw}#ov div{width:min(50vw,92vh)}#ov p{font-size:clamp(48px,10vw,120px);flex:0 1 auto}
+main.home{display:grid;grid-template-columns:min(42vw,88vh) 1fr;align-items:center;column-gap:4vw;row-gap:8px;text-align:start;align-content:center}
+main.home .mouth{width:100%;grid-row:1/4;grid-column:1}
+main.home h1{font-size:min(17vw,34vh);align-self:end}main.home p{margin:0;font-size:17px;line-height:1.5}main.home .row{justify-content:start;gap:8px;align-self:start}
+.home .bigbtn{min-height:52px;padding:6px 22px}main.home button:not(.mouth){font-size:clamp(15px,2vw,22px);padding-inline:16px}
+.ready main{flex:none;flex-direction:row;gap:5vw;height:100vh;height:100dvh}.dude{width:min(32vw,80vh);flex:none}.say{gap:8px;max-width:54vw}.ready h2{font-size:min(11vw,20vh)}.say .row{gap:4px 12px}.ready p{font-size:clamp(14px,4.7vh,20px);line-height:1.45}.ready .bigbtn{min-height:48px;padding-block:4px}
+.play main{display:grid;grid-template-columns:minmax(140px,23vw) 1fr minmax(96px,14vw);grid-template-rows:minmax(0,1fr) auto;gap:4px 14px;flex:none;height:100vh;height:100dvh}
+.clock{display:flex;flex-direction:column;gap:4px;grid-column:1;grid-row:1;min-height:0;justify-content:center}
+.clock .big{font-size:min(9vw,21vh)}#lips{width:min(100%,36vh);flex:0 1 auto}
+.clock:has(.mini li:nth-child(3)){display:grid;grid-template-columns:1fr 1.25fr;align-content:center;gap:10px 4px}.clock:has(.mini li:nth-child(3)) .mini{grid-column:1/3}
+.play main{overflow:clip}
+.clock .who{display:none}.mini{display:grid;gap:4px;width:100%}
+.mini li{display:flex;justify-content:space-between;gap:6px;background:var(--team);color:#fff;border-radius:9px;padding:1px 10px;font-size:clamp(13px,1.6vw,20px);font-weight:700}
+.mini li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini li.on{outline:3px solid var(--ink)}
+.card{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1.15fr 1fr;margin-bottom:7px}
+.word,.word.long{min-height:0;padding:12px 26px 12px 34px;font-size:min(7.6vw,23vh)}.word.long{font-size:min(5.2vw,16vh)}.word.xl{font-size:min(4.3vw,14vh)}
+.teeth{display:none}.no{display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 14px;font-size:min(3.7vw,8.4vh);position:relative}
+.no::before{content:"";position:absolute;inset-block:3px;right:-17px;width:26px;background:radial-gradient(ellipse at 100% 50%,transparent 0,transparent 0),repeating-linear-gradient(#fff 0 calc(12.5% - 3px),transparent 0 12.5%);border-radius:10px}
+.card{min-height:0}.no li{padding:0}.no li+li{padding-top:1vh}
+.acts{grid-column:3;grid-row:1/3;grid-template-columns:1fr;grid-template-rows:2fr 1.2fr 1.2fr;margin:0 0 7px}.acts button{min-height:52px;font-size:clamp(22px,3.4vw,40px)}
+.under{grid-column:1;grid-row:2;gap:4px;flex-wrap:nowrap}.under button{padding:2px 4px;min-height:44px;font-size:14px}
+.paused{grid-column:2/4;grid-row:1/3;padding:14px;align-content:center;gap:10px}
+.review .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}.review .list li+li{border:0}.review main{gap:10px}
+.review h2,.board h2{font-size:32px}
+.board main{gap:12px;justify-content:center}.board .board{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.board .bar{flex-direction:column;gap:4px;font-size:22px}.board .bar .big{font-size:min(10vw,20vh)}
+.board main.over{display:grid;grid-template-columns:min(34vw,76vh) 1fr;align-content:center;column-gap:3vw}.over .winner{width:100%;grid-row:1/4}.board main.over{gap:6px 3vw}.over .bar{line-height:1.3;font-size:19px!important}.over .bar .big{font-size:min(9vw,16vh)!important}.over h2{font-size:min(7vw,15vh);text-align:start!important}.over .bar{padding:8px 10px}
+}
+
+/* English: names and words run longer than the Persian ones */
+main.home h1{font-size:clamp(48px,15vw,120px)}
+@media(orientation:landscape) and (max-height:560px){main.home h1{font-size:min(9.5vw,23vh);line-height:1.05}.ready h2{font-size:min(9vw,18vh)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/plain" id="deck">
+#food Food and drink
+Pizza|Italy,cheese,slice,delivery,topping
+Pancake|syrup,breakfast,flip,batter,flat
+Popcorn|cinema,butter,kernel,snack,microwave
+Sushi|Japan,rice,fish,raw,roll
+Barbecue|grill,meat,summer,charcoal,garden
+Watermelon|green,seeds,summer,juicy,fruit
+Chocolate|cocoa,sweet,brown,bar,milk
+Avocado|toast,guacamole,green,pit,millennials
+Garlic|vampire,smell,clove,onion,breath
+Spaghetti|pasta,sauce,meatball,long,fork
+Ice cream|cone,cold,scoop,summer,vanilla
+Omelette|eggs,breakfast,pan,fold,fry
+Honey|bee,sweet,sticky,jar,bear
+Saffron|expensive,spice,yellow,flower,rice
+Kebab|skewer,meat,grill,lamb,wrap
+Tea|cup,hot,leaf,drink,British
+Pomegranate|seeds,red,fruit,juice,peel
+Maple syrup|Canada,tree,pancake,sticky,sweet
+!Leftovers|fridge,yesterday,dinner,reheat,eat
+!Buffet|all you can eat,plate,restaurant,hotel,serve
+!Hangover|drunk,headache,morning,alcohol,party
+!Food poisoning|sick,stomach,vomit,bad,toilet
+!Secret recipe|grandma,ingredient,cook,hidden,family
+!Appetizer|starter,before,meal,small,main
+!Expiry date|milk,bad,use by,old,label
+!Potluck|bring,dish,party,share,guests
+!Doggy bag|restaurant,home,eat,rest,box
+!Sweet tooth|candy,sugar,dessert,like,cake
+!Aftertaste|mouth,food,remain,tongue,flavour
+#home At home
+Pillow|bed,head,sleep,soft,feather
+Remote control|TV,button,channel,couch,battery
+Doorbell|ring,visitor,house,press,front
+Fridge|cold,food,kitchen,milk,freezer
+Vacuum cleaner|dust,floor,noise,carpet,suck
+Toothbrush|mouth,morning,paste,clean,bristles
+Balcony|apartment,outside,plants,railing,view
+Umbrella|rain,wet,open,handle,cover
+Mirror|reflection,face,look,glass,bathroom
+Alarm clock|wake,morning,ring,time,snooze
+Ladder|climb,steps,high,lean,wall
+Candle|wax,flame,birthday,light,wick
+Lawn mower|grass,cut,garden,machine,Saturday
+Washing machine|clothes,laundry,spin,socks,detergent
+Curtain|window,close,fabric,theatre,light
+!Junk drawer|kitchen,batteries,stuff,mess,random
+!Spring cleaning|dust,house,tidy,season,yearly
+!Mortgage|bank,house,loan,pay,years
+!Housewarming|party,new,move,gift,guests
+!Leaky tap|water,drip,plumber,sink,fix
+!Spare key|lock,door,under,mat,extra
+!Mood lighting|lamp,dim,romantic,bulb,atmosphere
+!Attic|roof,boxes,top,storage,stairs
+!Guest room|visitor,bed,sleep,house,stay
+!Flat-pack furniture|IKEA,assemble,screws,instructions,Swedish
+!Odd sock|pair,missing,laundry,foot,one
+!House plant|water,pot,green,leaves,die
+#people People and jobs
+Dentist|teeth,drill,chair,pain,mouth
+Pilot|plane,fly,airport,captain,cockpit
+Firefighter|truck,hose,ladder,red,flames
+Magician|rabbit,hat,trick,wand,cards
+Babysitter|kids,parents,night,watch,teenager
+Hairdresser|scissors,cut,salon,shampoo,style
+Lawyer|court,judge,sue,suit,client
+Twin|two,same,brother,sister,born
+Bride|wedding,dress,white,groom,marry
+Neighbour|next door,house,live,fence,noise
+Santa Claus|Christmas,presents,beard,red,chimney
+Pirate|ship,treasure,eye patch,parrot,sea
+Vampire|blood,teeth,Dracula,night,garlic
+Detective|crime,clues,Sherlock,solve,police
+Clown|circus,nose,funny,scary,makeup
+!Mother-in-law|wife,husband,married,family,jokes
+!Know-it-all|smart,everything,annoying,always,right
+!Drama queen|exaggerate,scene,overreact,cry,attention
+!Couch potato|lazy,TV,sit,sofa,watch
+!Third wheel|couple,date,extra,two,awkward
+!Night owl|late,awake,sleep,bird,morning
+!Gold digger|money,rich,marry,love,old
+!Backseat driver|car,passenger,tell,annoying,road
+!Early bird|worm,morning,wake,catch,sunrise
+!Imaginary friend|child,real,invisible,play,pretend
+!Copycat|imitate,same,do,animal,repeat
+!Black sheep|family,different,white,wool,odd
+!Understudy|actor,theatre,replace,role,sick
+!Whistleblower|secret,report,company,truth,leak
+!Tour guide|umbrella,group,follow,museum,city
+#places Places and travel
+Airport|plane,fly,luggage,security,gate
+Beach|sand,sea,sun,towel,swim
+Museum|art,old,history,paintings,visit
+Library|books,quiet,borrow,read,shelf
+Desert|sand,camel,hot,dry,Sahara
+Elevator|floor,button,up,stairs,building
+Zoo|animals,cage,visit,lion,kids
+Lighthouse|sea,ship,tower,lamp,coast
+Volcano|lava,erupt,mountain,hot,ash
+Hotel|room,stay,reception,holiday,bed
+Passport|travel,country,photo,border,stamp
+Suitcase|pack,wheels,travel,clothes,handle
+Las Vegas|casino,Nevada,gamble,wedding,lights
+Niagara Falls|water,Canada,barrel,boat,wet
+!Jet lag|time,tired,flight,sleep,zone
+!Road trip|car,drive,highway,friends,playlist
+!Tourist trap|expensive,visit,souvenir,crowd,avoid
+!Layover|airport,wait,flight,between,connect
+!Traffic jam|cars,stuck,slow,rush hour,road
+!Ghost town|empty,abandoned,people,western,nobody
+!Bermuda Triangle|disappear,ship,plane,ocean,mystery
+!Dead end|road,street,turn around,stop,no exit
+!Souvenir|magnet,buy,trip,shop,memory
+!Middle seat|plane,window,aisle,armrest,between
+!Window shopping|store,buy,look,mall,glass
+!Customs|declare,airport,officer,border,bag
+!Overbooked|flight,seats,hotel,too many,full
+!Red carpet|celebrity,Oscars,dress,cameras,walk
+#nature Animals and nature
+Penguin|ice,black,white,bird,Antarctica
+Elephant|trunk,big,grey,Africa,memory
+Butterfly|wings,caterpillar,colourful,insect,cocoon
+Shark|teeth,sea,fin,Jaws,attack
+Mosquito|bite,itch,blood,summer,buzz
+Chameleon|colour,change,lizard,tongue,hide
+Giraffe|neck,tall,spots,Africa,leaves
+Snowman|carrot,winter,build,hat,melt
+Rainbow|colours,sky,storm,seven,gold
+Earthquake|shake,ground,tremor,building,Richter
+Hedgehog|spikes,ball,Sonic,small,roll
+Octopus|eight,arms,ink,sea,legs
+Kangaroo|Australia,jump,pouch,baby,box
+Sunflower|yellow,tall,seeds,Van Gogh,field
+Thunder|lightning,storm,loud,cloud,rain
+!Hibernate|bear,winter,sleep,cave,months
+!Camouflage|hide,army,green,see,pattern
+!Northern Lights|sky,green,aurora,Arctic,night
+!Quicksand|sink,stuck,desert,slow,movie
+!Eclipse|moon,sun,dark,cover,shadow
+!Migration|birds,fly,south,move,season
+!Fossil|dinosaur,old,bone,rock,dig
+!Sixth sense|psychic,feel,Bruce Willis,ghost,dead
+!Extinct|dinosaur,dodo,species,gone,last
+!Heat wave|summer,hot,weather,days,temperature
+!Birdsong|morning,sing,tweet,tree,melody
+!Food chain|eat,top,lion,grass,predator
+!Full moon|werewolf,night,round,sky,month
+#today Modern life
+Password|secret,login,forget,computer,type
+Selfie|phone,photo,yourself,stick,camera
+Emoji|face,text,smile,phone,symbol
+Podcast|listen,episode,talk,radio,headphones
+Wi-Fi|internet,router,connect,signal,wireless
+Headphones|music,ears,listen,noise,wear
+Robot|machine,metal,human,future,beep
+Video call|Zoom,camera,screen,mute,meeting
+Influencer|Instagram,followers,famous,post,sponsor
+Online shopping|Amazon,buy,cart,deliver,click
+Gym|muscles,exercise,weights,membership,January
+Battery|phone,charge,power,energy,low
+Meme|funny,internet,picture,share,viral
+Bitcoin|money,digital,crypto,invest,mine
+!Autocorrect|phone,spell,text,mistake,duck
+!Spoiler alert|movie,ending,tell,ruin,series
+!Binge-watch|series,Netflix,episodes,night,season
+!Ghosting|date,reply,disappear,text,ignore
+!Reply all|email,office,everyone,mistake,send
+!Terms and conditions|read,agree,accept,legal,scroll
+!Voicemail|phone,message,beep,leave,call
+!Side hustle|job,extra,money,second,work
+!Screen time|phone,hours,kids,limit,addicted
+!Digital detox|phone,off,break,internet,away
+!Clickbait|headline,article,believe,link,shocking
+!Dark mode|screen,black,eyes,white,phone
+!Group chat|messages,friends,mute,WhatsApp,people
+!Deepfake|video,face,AI,real,celebrity
+#film Stories and screen
+Cinderella|shoe,prince,midnight,pumpkin,stepsisters
+Titanic|ship,iceberg,sink,Leonardo,Jack
+Harry Potter|wizard,scar,Hogwarts,glasses,wand
+Superman|cape,fly,Clark,hero,kryptonite
+Dinosaur|Jurassic,extinct,T. rex,big,bones
+Shrek|green,ogre,donkey,swamp,Fiona
+James Bond|spy,007,martini,agent,villain
+Aladdin|lamp,genie,carpet,wishes,Jasmine
+Mermaid|fish,tail,Ariel,sea,half
+Batman|Robin,Gotham,cape,Joker,mask
+Pinocchio|nose,wood,lie,puppet,Geppetto
+Zombie|dead,brains,walk,apocalypse,bite
+Romeo and Juliet|love,Shakespeare,balcony,poison,Verona
+Sleeping Beauty|kiss,prince,spindle,wake,princess
+Star Wars|Jedi,space,Luke,lightsaber,force
+!Happy ending|story,sad,final,fairy tale,ever after
+!Cliffhanger|episode,next,suspense,end,series
+!Plot twist|surprise,story,movie,expect,ending
+!Stunt double|actor,danger,replace,fall,action
+!Stage fright|nervous,audience,theatre,speak,fear
+!Soundtrack|movie,music,songs,album,score
+!Once upon a time|story,begin,fairy tale,long ago,start
+!Bucket list|die,do,before,wishes,travel
+!Love triangle|three,two,jealous,couple,affair
+!Time machine|past,future,travel,DeLorean,clock
+!Villain|bad,hero,evil,movie,enemy
+!One-hit wonder|song,singer,famous,radio,single
+!Remake|movie,old,again,version,new
+!Blockbuster|movie,popular,cinema,big,summer
+#sport Sport and games
+Football|goal,kick,team,World Cup,stadium
+Chess|king,queen,board,checkmate,pawn
+Tennis|racket,net,ball,Wimbledon,serve
+Marathon|run,long,42,race,Boston
+Skateboard|wheels,Tony Hawk,trick,ramp,stand
+Hide and seek|count,find,children,game,behind
+Monopoly|board,money,property,jail,game
+Goalkeeper|gloves,save,net,ball,stop
+Olympics|gold,medal,rings,four years,athletes
+Trampoline|jump,bounce,garden,kids,spring
+Bowling|pins,strike,shoes,ball,lane
+Surfing|wave,board,sea,Hawaii,stand
+Karaoke|sing,microphone,bar,words,screen
+Yoga|stretch,mat,pose,breathe,relax
+Ice skating|blades,rink,winter,slip,figure
+!Own goal|football,wrong,score,team,accident
+!Photo finish|race,close,winner,camera,line
+!Penalty shoot-out|football,goalkeeper,kick,five,tie
+!Personal trainer|gym,exercise,muscle,coach,fit
+!Poker face|cards,emotion,Lady Gaga,bluff,hide
+!Beginner's luck|first,win,new,game,chance
+!Sore loser|bad,angry,game,win,upset
+!Home advantage|team,stadium,fans,play,away
+!Warm-up|stretch,before,exercise,muscles,start
+!Second wind|tired,energy,run,again,breath
+!Referee|whistle,cards,football,rules,foul
+!Trophy|win,cup,gold,shelf,prize
+!Tug of war|rope,pull,teams,strong,mud
+#feel Feelings and moments
+Birthday|cake,candles,born,party,age
+Nightmare|dream,sleep,scary,bad,wake
+Sneeze|nose,tissue,bless you,cold,achoo
+Tickle|laugh,feet,feather,touch,fingers
+Hiccup|breath,scare,water,drink,sound
+Jealousy|envy,green,want,partner,other
+Yawn|tired,mouth,sleep,contagious,bored
+First kiss|lips,date,nervous,love,teenager
+Snoring|sleep,noise,loud,night,nose
+Honeymoon|wedding,trip,couple,after,bees
+Surprise party|birthday,hide,shout,secret,guests
+Traffic light|red,green,stop,yellow,car
+!Déjà vu|again,before,feeling,happened,French
+!Awkward silence|quiet,talk,conversation,nobody,elevator
+!Midlife crisis|sports car,forty,age,motorcycle,old
+!Goosebumps|cold,skin,scared,hair,chicken
+!Butterflies|stomach,nervous,love,wings,insect
+!Cold feet|wedding,nervous,socks,change,mind
+!Homesick|miss,away,family,country,sad
+!White lie|truth,small,harmless,tell,colour
+!Procrastinate|later,tomorrow,delay,work,postpone
+!Guilty pleasure|enjoy,secret,like,embarrassed,TV
+!Karma|bad,good,back,happen,deserve
+!Blind date|meet,stranger,romantic,friend,first
+!Comfort zone|leave,new,safe,try,outside
+!Pet peeve|annoying,hate,little,bother,animal
+!Tongue twister|say,fast,Peter Piper,seashells,hard
+!Small talk|weather,conversation,chat,polite,party
+!Nostalgia|past,remember,childhood,old,miss
+!Peer pressure|friends,force,school,everyone,do
+#sayings Sayings
+Piece of cake|easy,simple,slice,eat,hard
+Break a leg|luck,actor,theatre,bone,good
+Spill the beans|secret,tell,reveal,coffee,drop
+Under the weather|sick,ill,rain,feel,cold
+Raining cats and dogs|weather,heavy,wet,pets,umbrella
+Hit the road|leave,go,travel,car,Jack
+Costs an arm and a leg|expensive,price,money,body,pay
+Let the cat out of the bag|secret,reveal,animal,tell,surprise
+!When pigs fly|never,impossible,wings,animal,happen
+!Elephant in the room|obvious,talk,big,ignore,animal
+!Bite the bullet|teeth,gun,brave,do,pain
+!Break the ice|cold,start,conversation,meet,party
+!Pull someone's leg|joke,tease,body,kid,trick
+!Barking up the wrong tree|dog,mistake,cat,branch,look
+!Kill two birds with one stone|both,once,throw,time,animal
+!Beat around the bush|direct,point,avoid,talk,plant
+!Skeleton in the closet|secret,bones,past,hide,clothes
+!The last straw|camel,enough,back,patience,drink
+!Burn the midnight oil|late,work,study,awake,lamp
+!Cry over spilled milk|glass,past,regret,cow,sad
+!Third time's a charm|two,try,again,lucky,number
+!Bull in a china shop|clumsy,break,plates,animal,careful
+!Cherry on top|cake,extra,fruit,ice cream,final
+!Storm in a teacup|fuss,small,weather,drink,nothing
+!Wild goose chase|bird,search,useless,run,find
+!Monkey see, monkey do|copy,animal,imitate,banana,repeat
+!Steal someone's thunder|lightning,attention,credit,rob,storm
+!Rome wasn't built in a day|Italy,time,patience,city,slow
+!Cat got your tongue|quiet,silent,speak,animal,mouth
+!Bigger fish to fry|important,sea,other,pan,small
+#party Persian table
+Persian rug|carpet,floor,Iran,pattern,flying
+Pistachio|nut,green,shell,ice cream,salty
+Turquoise|blue,stone,colour,green,jewel
+Bazaar|market,shop,crowd,sell,Istanbul
+Rose water|flower,smell,pink,dessert,perfume
+Backgammon|dice,board,black,white,checkers
+Belly laugh|stomach,funny,loud,joke,hard
+Hookah|smoke,water,pipe,flavour,café
+Flying carpet|Aladdin,rug,magic,genie,air
+Lamb|sheep,baby,meat,wool,Mary
+!Crispy rice|bottom,pot,crunchy,Persian,golden
+!New Year|January,midnight,resolution,fireworks,countdown
+!Fighting over the bill|pay,restaurant,insist,wallet,treat
+!Long goodbye|door,leave,hours,guests,talk
+!Too much food|full,eat,host,plate,more
+!Matchmaker|couple,love,marry,introduce,single
+!Cousin|uncle,aunt,family,related,second
+!Evil eye|blue,bead,bad luck,look,protect
+!Jumping over fire|flames,festival,Iran,leap,hot
+!Haggle|price,market,lower,bargain,seller
+!House guest|visit,stay,sleep,host,sofa
+!Fortune teller|future,crystal ball,cards,palm,predict
+!Picnic|blanket,basket,park,outside,sandwich
+!Lucky charm|rabbit,four-leaf,horseshoe,good,carry
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const fa=n=>Number(n).toLocaleString('en-US',{useGrouping:false});
+const sgn=n=>(n<0?'−':'')+fa(Math.abs(n));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem('bitelip.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('bitelip.'+k,JSON.stringify(v))}catch{}}};
+
+/* Deck: "#id title" opens a category, "!" marks a hard card, then word|five forbidden words */
+const cats=[], deck=[];
+for(const raw of $('#deck').textContent.trim().split('\n')){
+  const l=raw.trim(); if(!l)continue;
+  if(l[0]==='#'){const i=l.indexOf(' ');cats.push({id:l.slice(1,i),name:l.slice(i+1)});continue}
+  const hard=l[0]==='!',[w,f]=l.replace(/^!/,'').split('|');
+  deck.push({w,f:f.split(','),hard,c:cats.at(-1).id});
+}
+const TEAMS=[['Cherry','#c8102e'],['Mint','#00706b'],['Plum','#55309c'],['Walnut','#6b3a17']];
+/* Long words, and phrases with a long unbroken part, are set smaller */
+const size=w=>{const m=Math.max(...w.split(' ').map(x=>x.length));return m>11?'long xl':w.length>11||m>7?'long':''};
+const LABEL=['Unfinished','Got it','Oops','Skip'], POINT=[0,1,-1,0];
+const DEF={n:2,names:TEAMS.map(t=>t[0]),sec:60,pass:3,rounds:5,level:'mix',anim:true,tv:true,sound:true,music:'low',cats:[...cats.map(c=>c.id),'mine']}, OK=Number.isFinite, list=k=>{const v=store.get(k);return Array.isArray(v)?v:[]};
+const cfg={...DEF,...store.get('cfg')};
+/* Damaged settings fall back to the defaults, one by one */
+if(![2,3,4].includes(cfg.n))cfg.n=2;
+if(!(OK(cfg.sec)&&cfg.sec>0))cfg.sec=DEF.sec;
+for(const k of ['pass','rounds'])if(!(OK(cfg[k])&&cfg[k]>=0))cfg[k]=DEF[k];
+if(!/^(easy|mix|hard)$/.test(cfg.level))cfg.level=DEF.level;
+if(!/^(off|low|high)$/.test(cfg.music))cfg.music=DEF.music;
+if(!Array.isArray(cfg.cats))cfg.cats=DEF.cats;
+cfg.names=DEF.names.map((x,i)=>typeof cfg.names?.[i]==='string'?cfg.names[i]:x);
+/* Settings saved before the new categories existed: switch those categories on */
+if(cfg.known!==cats.length){cfg.cats=[...new Set([...cfg.cats,...cats.slice(cfg.known||9).map(c=>c.id)])];cfg.known=cats.length}
+let mine=list('mine').filter(m=>typeof m?.w==='string'&&Array.isArray(m.f)), used=list('used');
+let good=0,skip=0;
+const card=c=>typeof c?.w==='string'&&Array.isArray(c.f);
+const sane=g=>g&&[2,3,4].includes(g.n)&&[g.names,g.score,g.turn].every(Array.isArray)&&g.names.length===g.n&&g.score.length===g.n&&g.score.every(OK)&&OK(g.t)&&g.t>=0&&OK(g.sec)&&g.sec>0&&OK(g.pass)
+  &&g.turn.every(t=>card(t)&&[0,1,2,3].includes(t.s))&&(g.phase==='play'?card(g.card):/^(ready|review|board)$/.test(g.phase))?g:null;
+let G=sane(store.get('game')), view='home', tick=0, end=0, left=0, playing=false, lastBeep=0;
+
+/* The mouth: o=1 is wide open, o=0 is biting its lip */
+function lips(o){
+  const ut=62-34*o, dip=ut+15, ui=122-26*o, li=126+94*o, lo=li+58-6*o, c=128;
+  const xs=[[104,24],[132,30],[166,33],[201,33],[235,30],[265,24]];
+  const teeth=xs.map(([x,w],i)=>{const h=[24,32,41,41,32,24][i],k=Math.abs(x+w/2-201)/200,y=ui+k*k*22-10;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${i<3?'#fff':'#f3e6e4'}"/>`}).join('');
+  return `<path d="M28 ${c}C90 ${ui-8} 140 ${ui-8} 200 ${ui-8}S310 ${ui-8} 372 ${c}C320 ${li+14} 260 ${li+14} 200 ${li+14}S80 ${li+14} 28 ${c}Z" fill="#35082a"/>
+<path d="M${200-86*o} ${li+10}C${200-70*o} ${li-52*o} ${200-14*o} ${li-46*o} 200 ${li-32*o}C${200+14*o} ${li-46*o} ${200+70*o} ${li-52*o} ${200+86*o} ${li+10}Z" fill="#ef5b74"/>
+<path d="M22 ${c}C90 ${li+4} 140 ${li} 200 ${li}S310 ${li+4} 378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}S70 ${lo-6} 22 ${c}Z" fill="#c8102e"/>
+<path d="M378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}C185 ${lo+16} 172 ${lo+16} 160 ${lo+14}C180 ${lo+8} 195 ${lo+2} 215 ${lo-3}C290 ${lo-8} 335 ${lo-40} 378 ${c}Z" fill="#94091f"/>
+<path d="M126 ${li+22}Q165 ${li+31} 208 ${li+29}" fill="none" stroke="#ff8b97" stroke-width="9" stroke-linecap="round"/>
+${teeth}
+<path d="M22 ${c}C84 ${ut+34} 124 ${ut} 162 ${ut}C182 ${ut} 190 ${dip} 200 ${dip}S218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C310 ${ui} 255 ${ui} 200 ${ui}S90 ${ui} 22 ${c}Z" fill="#c8102e"/>
+<path d="M200 ${dip}C210 ${dip} 218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C320 ${ui-6} 270 ${ut+34} 236 ${ut+28}C216 ${ut+25} 208 ${dip+16} 200 ${dip+14}Z" fill="#94091f"/>
+<path d="M106 ${ut+30}Q132 ${ut+13} 158 ${ut+13}" fill="none" stroke="#ff8b97" stroke-width="8" stroke-linecap="round"/>`;
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* The character: the mouth with eyes, arms, legs. Every scene is a function of a frame number. */
+const INK='#35082a', G1='#f0a500', G2='#b87400';
+const jit=(f,k,a)=>(((Math.sin((f+1)*12.9898+k*78.233)*43758.5453)%1+1)%1-.5)*2*a;
+const g=(x,y,r,s,body)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
+function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],aR=[420,230],kL=0,kR=0,hat='',on='',must=0}={}){
+  const d=(1-o)*88, eye=(cx,i)=>shut>i?`<circle cx="${cx}" cy="22" r="44" fill="#f5c9b0"/><path d="M${cx-34} 28Q${cx} 52 ${cx+34} 28" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`
+    :`<circle cx="${cx}" cy="22" r="44" fill="#fff"/><path d="M${cx+10} -20a44 44 0 0 1 0 84a50 50 0 0 0 0-84" fill="#e9dcd9"/><circle cx="${cx+px*18}" cy="${26+py*16}" r="17" fill="${INK}"/><circle cx="${cx+px*18+6}" cy="${19+py*16}" r="5" fill="#fff"/>`;
+  const br=(cx,m)=>`<path d="M${cx-40} ${-34-brow*m*13}Q${cx} ${-58-Math.abs(brow)*8} ${cx+40} ${-34+brow*m*13}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`;
+  const arm=(sx,[hx,hy])=>`<path d="M${sx} 150Q${(sx+hx)/2+(sx<200?-30:30)} ${(150+hy)/2+20} ${hx} ${hy}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="19" fill="#f5c9b0"/><path d="M${hx-8} ${hy-14}v-16M${hx+3} ${hy-16}v-17M${hx+13} ${hy-11}v-13" stroke="#f5c9b0" stroke-width="9" stroke-linecap="round"/>`;
+  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#0e7a9c"/>`;
+  return `<ellipse cx="${200+x}" cy="394" rx="${150-y*-.2}" ry="11" fill="${INK}" opacity=".2"/>`+
+  `<g transform="translate(${200+x+jit(f,1,2.5)} ${392+y+jit(f,2,2)}) rotate(${tilt+jit(f,3,1.3)}) scale(${2-sq} ${sq}) translate(-200 -392)">`+
+  leg(150,kL,-1)+leg(250,kR,1)+
+  `<g transform="translate(0 ${d})">${arm(48,[aL[0],aL[1]-d*.4])}${eye(146,0)}${eye(254,.5)}${br(146,1)}${br(254,-1)}${lips(o)}${must?`<path d="M200 62C170 40 120 52 92 88C130 80 165 96 200 78C235 96 270 80 308 88C280 52 230 40 200 62Z" fill="${INK}"/>`:''}${hat}${arm(352,[aR[0],aR[1]-d*.4])}${on}</g></g>`;
+}
+const P={
+ slipper:`<path d="M-66 0C-70 -34 -30 -40 0 -30S66 -40 72 -4S40 36 4 28S-62 36 -66 0Z" fill="#075a75"/><path d="M-60 -4C-62 -32 -28 -36 0 -27S62 -36 66 -6S38 28 4 21S-58 28 -60 -4Z" fill="#1fa3c9"/><path d="M0 -34C26 -44 52 -40 62 -24L58 22C40 34 18 32 4 26Q24 -4 0 -34Z" fill="#0b7fa3"/><path d="M22 -34v60M40 -36v62" stroke="#7fd6ec" stroke-width="5"/>`,
+ melon:`<circle r="86" fill="#1d6b2f"/><path d="M-60 -60Q-30 0 -60 60M-22 -83Q6 0 -22 83M24 -83Q50 0 24 83M62 -58Q80 0 62 58" fill="none" stroke="#0d4119" stroke-width="13"/><path d="M-52 -46Q-30 -70 -4 -72" stroke="#7cc47f" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ half:`<path d="M-86 0A86 86 0 0 0 86 0Z" fill="#1d6b2f"/><path d="M-76 0A76 76 0 0 0 76 0Z" fill="#fff"/><path d="M-68 0A68 68 0 0 0 68 0Z" fill="#e8324a"/><path d="M-40 14v10M-14 30v10M14 14v10M38 24v10M0 50v8" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`,
+ aftabeh:`<path d="M52 24C104 20 92 -60 128 -78" fill="none" stroke="${G2}" stroke-width="17" stroke-linecap="round"/><path d="M-44 -34C-104 -44 -100 50 -46 42" fill="none" stroke="${G2}" stroke-width="13"/><path d="M-22 -82h44l-6 34c50 14 60 50 48 84c-8 24 -120 24 -128 0c-12 -34 -2 -70 48 -84z" fill="${G1}"/><path d="M8 -48c50 14 68 50 56 84c-4 14 -40 18 -60 18c40 -20 36 -70 4 -102z" fill="${G2}"/><ellipse cy="-84" rx="28" ry="9" fill="${G2}"/><circle cy="-98" r="9" fill="${G1}"/><path d="M-36 -8Q-46 14 -36 34" stroke="#ffe08a" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+ crown:`<path d="M130 -42L118 -118L160 -82L200 -136L240 -82L282 -118L270 -42Z" fill="${G1}"/><path d="M200 -136L240 -82L282 -118L270 -42H200Z" fill="${G2}"/><circle cx="200" cy="-66" r="11" fill="#c8102e"/><circle cx="160" cy="-62" r="8" fill="#0e7a9c"/><circle cx="240" cy="-62" r="8" fill="#0e7a9c"/>`,
+ skewer:`<path d="M-150 0H150" stroke="#8d8790" stroke-width="7"/><path d="M-112 -20q14 -9 28 0t28 0t28 0t28 0t28 0t28 0v38q-14 9 -28 0t-28 0t-28 0t-28 0t-28 0t-28 0z" fill="#7a3413"/><path d="M-100 -14q14 -8 26 0m30 0q14 -8 26 0m30 0q14 -8 26 0" stroke="#b9622f" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+ star:`<path d="M0 -24L7 -8L24 -7L11 5L15 22L0 13L-15 22L-11 5L-24 -7L-7 -8Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`
+};
+const seeds=(f,n=16)=>Array.from({length:n},(_,i)=>g((i*137)%520-60,((i*89+f*(26+i%5*5))%560)-120,i*40+f*20,1,`<path d="M0 -12Q14 6 0 12Q-14 6 0 -12Z" fill="${i%3?'#c8102e':i%2?'#00706b':'#fff'}"/>`)).join('');
+const steam=(x,y,f,n=4)=>Array.from({length:n},(_,i)=>{const t=(f*.09+i/n)%1;return `<circle cx="${x+Math.sin(t*7+i)*20}" cy="${y-t*150}" r="${10+t*26}" fill="#fff" opacity="${.85-t*.8}"/>`}).join('');
+const cat=(f,x)=>{const w=f%2?14:-14;return g(x,330,jit(f,5,2),1,`<path d="M88 -30C130 -40 116 -96 140 -${104+f%2*12}" fill="none" stroke="#e07b18" stroke-width="16" stroke-linecap="round"/><path d="M-50 20l${-w} 42M-26 24l${w} 38M52 24l${-w} 38M76 18l${w} 44" stroke="#c4650d" stroke-width="16" stroke-linecap="round"/><ellipse cx="14" cy="-8" rx="86" ry="38" fill="#e07b18"/><path d="M-6 -44q8 20 0 34M24 -46q8 20 0 34M54 -40q8 18 0 30" stroke="#a84f05" stroke-width="9" fill="none"/><path d="M-116 -92l12 34l30 -10zM-46 -92l-6 32l-30 -10z" fill="#c4650d"/><circle cx="-80" cy="-44" r="40" fill="#e07b18"/><circle cx="-94" cy="-52" r="7" fill="${INK}"/><circle cx="-66" cy="-52" r="7" fill="${INK}"/><path d="M-120 -38h-26M-120 -28h-24" stroke="${INK}" stroke-width="4"/><g transform="rotate(${-8+f%2*7} -96 -24)"><rect x="-152" y="-26" width="84" height="66" rx="9" fill="#fff" stroke="${INK}" stroke-width="5"/><rect x="-150" y="-24" width="80" height="25" rx="6" fill="#c8102e"/><path d="M-134 14h48M-134 26h48" stroke="${INK}" stroke-width="5"/></g>`)};
+const samovar=f=>{const s=f>5?jit(f,8,7):0;return g(200+s,240,s*.7,1.15,`<path d="M-62 128h124l-16 -26h-92z" fill="${G2}"/><path d="M-28 104h56v-20h-56z" fill="${G2}"/><path d="M-84 -34C-96 50 -52 88 0 88S96 50 84 -34Z" fill="${G1}"/><path d="M20 -34h64C96 50 52 88 0 88C40 60 40 10 20 -34Z" fill="${G2}"/><path d="M-92 -44h184v16h-184z" fill="${G2}"/><path d="M-84 -8c-40 -8 -40 34 -4 34M84 -8c40 -8 40 34 4 34" fill="none" stroke="${INK}" stroke-width="11"/><path d="M-44 -46h88l-14 -30h-60z" fill="${G1}"/><path d="M-34 -78h68q16 -46 -34 -50q-50 4 -34 50z" fill="#fff"/><path d="M34 -100q34 -4 30 -32" stroke="#fff" stroke-width="12" fill="none"/><circle cy="-134" r="8" fill="#c8102e"/><circle cx="-6" cy="-104" r="9" fill="#c8102e"/><path d="M-10 58h20v30h-20z" fill="${INK}"/><circle cx="-30" cy="14" r="17" fill="#fff"/><circle cx="26" cy="14" r="17" fill="#fff"/><circle cx="${-28+jit(f,6,5)}" cy="${16+jit(f,7,5)}" r="8" fill="${INK}"/><circle cx="${28+jit(f,9,5)}" cy="${16+jit(f,4,5)}" r="8" fill="${INK}"/><ellipse cx="-2" cy="44" rx="${f>5?20:8}" ry="${f>5?11:5}" fill="${INK}"/>`)+(f>4?steam(200,70,f,6)+steam(120,120,f+4,3)+steam(290,120,f+7,3):'')};
+const F={
+ idle(f){const k=f%64,b=k===20||k===21||k===50,bite=k>34&&k<42;
+  return dude(f,{o:bite?0:.72+.12*Math.sin(f/4),px:bite?0:Math.round(Math.sin(f/9)*1.4),py:bite?.6:0,shut:b?1:0,brow:bite?-1:0,aL:k>52?[-10,60+(f%2)*26]:[-14,235],aR:[414,235]})},
+ time(f){const t=left/G.sec,p=left<=10;return dude(f,{o:t,px:p?jit(f,9,1.2):-.6,py:.3,brow:p?-1.4:0,aL:p?[70,10]:[-14,235],aR:p?[330,10]:[414,235],kL:p&&f%2?20:0,kR:p&&!(f%2)?20:0,
+  on:p?`<path d="M20 ${-10+f%4*12}q12 18 0 24q-12 -6 0 -24M384 ${10+f%3*14}q12 18 0 24q-12 -6 0 -24" fill="#1fa3c9"/>`:''})},
+ count(f){const k=f%9;return dude(f,{o:.25+k*.05,sq:k<2?.84:1,shut:1,aL:[112,30],aR:[288,30],y:k===3?-16:0})},
+ dance(f){const s=f%4<2?1:-1;return seeds(f)+dude(f,{o:.95,tilt:s*9,y:f%2?-20:0,x:s*14,aL:s>0?[-30,20]:[-26,190],aR:s>0?[426,190]:[430,20],kL:s>0?36:0,kR:s<0?36:0,shut:1})},
+ kebab(f){const e=f<4?0:(f-3)*34;return dude(f,{o:f<4?.9:f%2?.55:.15,px:.2,py:f<4?.7:0,shut:f>5?1:0,aL:[-14,235],aR:[Math.max(300,430-e*.5),175],on:f<11?`<g transform="translate(${Math.max(170,400-e)} ${150}) rotate(-6)"><svg x="-${Math.max(0,20)}" y="-60" width="400" height="120" viewBox="${-150+Math.min(230,e*.8)} -60 400 120">${P.skewer}</svg></g>`:`<path d="M170 180q30 14 60 0" stroke="#7a3413" stroke-width="8" fill="none"/>`})},
+ wink(f){return dude(f,{o:.4,must:f>2,tilt:f>4?6:0,shut:f>5&&f<11?.4:0,px:.7,brow:f>4?1.2:0,aL:f>4?[60,90]:[-14,235],aR:[380,250],y:f===3?-22:0})},
+ cat(f){return dude(f,{o:.6,px:f<7?.9:-.9,py:.9,brow:-.8})+cat(f,540-f*52)},
+ shrug(f){const u=f>2&&f<12;return dude(f,{o:u?.12:.5,aL:u?[-30,70]:[-14,235],aR:u?[430,70]:[414,235],brow:u?-1.4:0,px:f%6<3?1:-1,sq:u?.95:1})},
+ slipper(f){const hit=6;return f<hit?dude(f,{o:.9,px:1,py:-.6,brow:f>2?-1.5:0,aL:[-14,235],aR:f>3?[420,40]:[414,235]})+g(620-f*66,-70+f*32,f*95,1.25,P.slipper)
+   :dude(f,{o:f<9?.05:0,sq:f<8?.55:f<10?1.12:1,tilt:f<8?-14:-5,x:f<8?-40:-14,shut:f<14?1:0,brow:-1.5,px:-.4,py:.8,aL:[70,40],aR:[330,190]})
+    +(f<9?g(255,165,-24,1.25,P.slipper):g(300+(f-8)*8,Math.min(372,200+(f-8)*60),f<12?f*50:12,1.1,P.slipper))
+    +[0,1,2,3].map(i=>g(200+Math.cos(f*.7+i*1.57)*150,20+Math.sin(f*.7+i*1.57)*34,f*20,1.1,P.star)).join('')},
+ melon(f){const hit=6;return f<hit?dude(f,{o:.8,py:-1,brow:-1.3,aL:[60,0],aR:[340,0]})+g(200,-230+f*46,f*14,1,P.melon)
+   :dude(f,{o:.05,sq:f<8?.5:f<10?1.08:.96,shut:f<13?1:0,brow:-1.2,px:f%4<2?1:-1,hat:f>7?g(200,-52,180,1.4,P.half):'',aL:[-30,120],aR:[430,120]})
+    +(f<12?seeds(f+3,12):'')+g(20-(f-6)*2,374,-14,.62,P.half)+g(400,376,12,.55,P.half)},
+ wash(f){const p=f>5&&f<16,t=Math.min(1,f/4);return dude(f,{o:p?1:f>=16?.05:.6,py:-.5,px:-.8,brow:p?-1.4:0,shut:p&&f%4<2?1:0,aL:p?[-30,110+f%2*40]:[-14,235],aR:p?[430,110+(f+1)%2*40]:[414,235]})
+    +g(-40+30*t,-20,p?34:0,1,P.aftabeh)+(p?`<path d="M132 -34Q196 ${-10+f%2*8} 200 190" fill="none" stroke="#1fa3c9" stroke-width="26" stroke-linecap="round"/><path d="M140 -30Q200 ${-6+f%2*8} 203 180" fill="none" stroke="#b8ecfa" stroke-width="8" stroke-linecap="round" stroke-dasharray="26 18" stroke-dashoffset="${-f*16}"/>`+[0,1,2,3,4,5].map(i=>g(200+jit(f,i,150),200+jit(f,i+9,60),0,1,`<circle r="${8+i}" fill="#1fa3c9"/>`)).join(''):'')},
+ esfand(f){const s=f%6<3?1:-1;return dude(f,{o:f<12?.3:0,shut:f>6?1:0,brow:-1,aL:[-14,235],aR:[330+s*26,-20],px:.8,py:-1,tilt:f>6?s*5:0,
+    on:g(330+s*34,-70,0,1,`<path d="M-50 0h100q-6 40 -50 40t-50 -40z" fill="#8d8790"/><path d="M0 0h50q-6 40 -50 40q26 -14 0 -40z" fill="#5f5963"/><circle cx="-24" cy="-4" r="9" fill="#e8462a"/><circle cx="2" cy="-8" r="10" fill="#ffbe1a"/><circle cx="24" cy="-4" r="8" fill="#e8462a"/>`)+steam(330+s*34,-84,f,5)+steam(230,-40,f+5,4)})},
+ samovar,
+ win(f){const s=f%6<3?1:-1;return seeds(f,22)+dude(f,{o:.85+.15*(f%2),tilt:s*8,x:s*18,y:f%3===1?-26:0,shut:f%24<14?1:0,px:s,aL:s>0?[-20,0]:[60,250],aR:s>0?[340,250]:[420,0],kL:s>0?40:0,kR:s<0?40:0,hat:P.crown,must:1})}
+};
+const FOUL=[['slipper','Bite your lip!'],['wash','Wash that mouth out!'],['melon','Uh-oh, you said it!'],['esfand','Jinxed!']];
+const frame=(id,f)=>`<svg viewBox="-110 -170 620 590" aria-hidden="true">${F[id](f)}</svg>`;
+const still=id=>frame(id,fr);
+
+/* The band: original dance tunes and Persian instruments, all synthesised here, no recordings. Shared by every game;
+   each game's music.js picks its tunes (BOOK) and adds its own effects.
+   A tune is bars of six (or eight) eighth-notes; numbers are scale steps (7 = an octave up), '.' lets the note ring, '-' is silence, a trailing ~ is a tremolo. */
+const SCALE={ // cents above the tonic; 150 is the Persian quarter-tone (koron)
+ shur:[0,150,300,500,700,800,1000], mahur:[0,200,400,500,700,900,1100], homayoun:[0,150,400,500,700,800,1000]};
+const TUNES={
+ home:{bpm:300,root:293.66,scale:'mahur',lead:'santur',beat:'soft',
+  a:['4 . 4 5 4 3','2 . 3 4 . .','3 . 3 4 3 2','1 . 2 3 . .','2 . 2 3 2 1','0 . 1 2 . 4','3 2 1 2 1 0','0 . . 4 . .'],
+  b:['7 . 7 8 7 6','5 . 6 7 . .','6 . 6 7 6 5','4 . 5 6 . .','5 . 5 6 5 4','3 . 4 5 . .','4 3 2 3 2 1','0 . . 0~ . .'],bass:[0,0,3,4,0,0,4,0]},
+ ready:{bpm:330,root:293.66,scale:'shur',lead:'daf',beat:'full',a:['- - - - - -','0 . . 0 1 2','- - - - - -','3 2 1 0 . .'],b:['- - - - - -','4 . . 4 3 2','- - - - - -','3 2 1 0 . .'],bass:[0,0,0,0]},
+ play1:{bpm:350,root:293.66,scale:'shur',lead:'santur',beat:'full',
+  a:['0 . 1 2 . 1','0 . 1 2 . .','2 . 3 4 . 3','2 . 1 2 . .','4 . 3 2 . 3','2 . 1 0 . 1','2 1 0 1 0 -1','0 . . 0 . .'],
+  b:['4 . 4 5 . 4','3 . 4 5 . .','4 . 4 5 4 3','2 . 3 4 . .','3 . 3 4 3 2','1 . 2 3 . .','2 1 0 1 0 -1','0 . . 0~ . .'],bass:[0,0,3,0,3,0,-1,0]},
+ play2:{bpm:380,root:261.63,scale:'mahur',lead:'neyanban',beat:'bandari',
+  a:['4 4 5 4 . 2','4 4 5 4 . .','3 3 4 3 . 1','3 3 4 3 . .','2 2 3 2 . 0','2 2 3 2 . 4','3 2 1 2 1 0','0 . 0 0 . .'],
+  b:['7 . 5 7 . 5','7 6 5 4 . .','5 . 3 5 . 3','5 4 3 2 . .','4 . 2 4 . 2','4 3 2 1 . .','1 2 3 2 1 0','0 . 0 0 . .'],bass:[0,0,3,3,0,0,4,0]},
+ play3:{bpm:340,root:293.66,scale:'homayoun',lead:'tar',beat:'full',
+  a:['0 . 0 1 . 2','3 . 2 1 . 0','0 . 0 1 . 2','3 . . 4 . .','5 . 4 3 . 4','3 . 2 1 . 2','3 2 1 2 1 0','0 . . 0 . .'],
+  b:['4 4 4 5 4 3','4 . . 4 . .','3 3 3 4 3 2','3 . . 3 . .','2 2 2 3 2 1','2 . . 2 . .','1 2 3 2 1 0','0 . . 0~ . .'],bass:[0,0,0,3,3,0,-1,0]},
+ win:{bpm:400,root:293.66,scale:'mahur',lead:'neyanban',beat:'party',
+  a:['7 . 7 8 . 7','6 . 7 8 . .','7 . 6 5 . 4','5 . 6 7 . .','5 . 5 6 . 5','4 . 5 6 . .','4 5 4 3 2 1','0 . 4 7 . .'],
+  b:['9 . 9 9 8 7','8 . 8 8 7 6','7 . 7 7 6 5','6 . 6 6 5 4','5 . 5 5 4 3','4 . 4 4 3 2','3 4 3 2 1 0','0 . 4 7 . .'],bass:[0,4,0,0,3,3,4,0]}
+};
+Object.assign(TUNES,{
+ strut:{bpm:236,root:220,scale:'shur',lead:'tar',also:'kamancheh',beat:'strut',
+  a:['0 . 2 . 3 . 4 .','4 . 5 4 3 . 2 .','3 . 4 3 2 . 1 .','2 . 3 2 1 . 0 .'],b:['4 . 4 5 7 . 5 .','4 5 4 3 4 . . .','3 . 3 4 5 . 4 .','3 2 1 2 0 . . .'],bass:[0,3,3,0]},
+ riddle:{bpm:290,root:261.63,scale:'homayoun',lead:'tar',also:'santur',beat:'soft',
+  a:['0 . 1 2 . 3','4 . 3 4 . .','5 4 3 4 3 2','3 . 2 3 . .','4 3 2 3 2 1','2 . 1 2 . .','3 2 1 2 1 0','0 . . 0~ . .'],
+  b:['4 . 4 7 . 6','5 . 4 5 . .','3 . 3 5 . 4','4 . . 4~ . .','4 . 3 2 . 3','3 . 2 1 . 2','2 1 0 1 0 -1','0 . . 0 . .'],bass:[0,0,3,3,0,0,-1,0]},
+ peer:{bpm:246,root:293.66,scale:'shur',lead:'ney',also:'santur',beat:'soft',
+  a:['0 . . 2 . 1','2 . 3 4 . .','4 . 5 4 3 2','3 . . 2 . .','2 . . 3 . 2','1 . 2 3 . .','3 2 1 2 1 0','0 . . . . .'],
+  b:['4 . . 7 . 6','5 . 4 5 . .','5 . 4 3 . 4','4 . . . . .','3 . . 4 . 3','2 . 1 2 . .','2 1 0 1 0 -1','0 . . . . .'],bass:[0,0,3,0,0,3,-1,0]},
+ play4:{bpm:360,root:261.63,scale:'shur',lead:'tar',also:'santur',beat:'full',
+  a:['4 . 4 4 3 4','5 . 4 3 . .','3 . 3 3 2 3','4 . 3 2 . .','2 3 4 3 2 1','3 . 2 1 . .','1 2 3 2 1 0','0 . . 0 . .'],
+  b:['7 . 7 6 5 6','7 . . 4 . .','6 . 6 5 4 5','6 . . 3 . .','5 . 5 4 3 4','4 3 2 1 . .','2 1 0 1 0 -1','0 . . 0~ . .'],bass:[0,0,3,3,0,0,-1,0]},
+ play5:{bpm:370,root:293.66,scale:'mahur',lead:'santur',also:'kamancheh',beat:'full',
+  a:['0 2 4 7 . 4','5 4 2 4 . .','0 2 4 5 . 4','3 2 1 2 . .','1 3 5 4 . 3','2 . 4 2 . 0','1 2 3 2 1 -1','0 . . 4 . .'],
+  b:['7 . 9 8 7 8','7 6 5 4 . .','5 . 7 6 5 6','5 4 3 2 . .','4 . 5 4 3 2','3 . 4 3 2 1','2 4 2 1 0 -1','0 . . 0 . .'],bass:[0,0,0,4,3,0,4,0]},
+ play6:{bpm:312,root:246.94,scale:'shur',lead:'neyanban',also:'tar',beat:'strut2',
+  a:['0 . 0 1 2 . 1 .','2 . 3 2 1 . 0 .','0 . 0 1 2 . 3 .','4 . 3 2 1 . . .'],b:['4 . 4 5 4 . 3 .','2 3 4 3 2 . . .','3 . 3 4 3 . 2 .','1 2 1 -1 0 . . .'],bass:[0,0,0,3]}
+});
+const ALSO={home:'tar',ready:'daf',play1:'kamancheh',play2:'santur',play3:'santur',win:'santur'}; // who joins in on the repeats
+for(const k in ALSO)TUNES[k].also=ALSO[k];
+const BEAT={ // t: tom (low), k: tak (high), c: clap, j: daf rings, . rest
+ soft:['t.k.tk','t.k.t.'],full:['t.kt.k','tkkt.k'],bandari:['t.ktkk','tkkt.k'],party:['t.ktkk','tkktkc'],strut:['t.k.tkk.','t.kkt.k.'],strut2:['t.kttkk.','t.kkt.kk']};
+const FILL={6:'tkkkkk',8:'t.k.kkkk'}; // the drummer's run at the end of a phrase
+const S={song:null,step:0,at:0,on:0,bus:null,out:null,fast:1};
+function audio(){
+  ac??=new AudioContext();
+  if(ac.state!=='running'&&!document.hidden&&!(typeof away!=='undefined'&&away))ac.resume(); // iOS also has 'interrupted'
+  if(!S.out){
+    S.out=ac.createDynamicsCompressor();S.out.threshold.value=-14;S.out.ratio.value=5;S.out.connect(ac.destination);
+    // a small room, so the instruments do not sound pasted on
+    const n=ac.sampleRate*.9|0,r=ac.createBuffer(2,n,ac.sampleRate);
+    for(let c=0;c<2;c++){const x=r.getChannelData(c);let l=0;for(let i=0;i<n;i++){l+=.45*((Math.random()*2-1)*(1-i/n)**3.2-l);x[i]=l}}
+    S.room=ac.createConvolver();S.room.buffer=r;S.room.connect(S.out);
+  }
+  return ac;
+}
+/* one enveloped oscillator: the building block of every instrument */
+function tone(to,t,f,d,type,v,{to:f2,a=.004,lp,vib}={}){
+  const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  if(vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=vib[0];lg.gain.value=vib[1];l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d+.05)}
+  e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(v,t+a);e.gain.exponentialRampToValueAtTime(.0005,t+d);
+  let n=o;if(lp){const q=ac.createBiquadFilter();q.type='lowpass';q.frequency.value=lp;o.connect(q);n=q}
+  n.connect(e).connect(to);o.start(t);o.stop(t+d+.05);
+}
+let NB;
+function hiss(to,t,d,hz,v,q=1){
+  if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+  const s=ac.createBufferSource(),b=ac.createBiquadFilter(),e=ac.createGain();s.buffer=NB;s.loop=true;b.type='bandpass';b.frequency.value=hz;b.Q.value=q;
+  e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(b).connect(e).connect(to);s.start(t,Math.random()*.8);s.stop(t+d+.02);
+}
+/* Drum hits are worked out once and replayed: a phone has better things to do than build the same thump hundreds of times */
+const HITS={ // seconds, then the sound at time t (N gives noise through a simple band: brightness 0 to 1)
+ t:[.3,(t,N)=>.62*Math.sin(2*Math.PI*(72*t+100*.055*(1-Math.exp(-t/.055))))*Math.exp(-t/.075)+.12*Math.sin(2*Math.PI*330*t)*Math.exp(-t/.02)+.3*N(.25)*Math.exp(-t/.008)],
+ k:[.12,(t,N)=>.6*N(.7)*Math.exp(-t/.011)+.17*Math.sin(2*Math.PI*560*t)*Math.exp(-t/.018)+.07*Math.sin(2*Math.PI*1180*t)*Math.exp(-t/.01)],
+ c:[.2,(t,N)=>.55*N(.45)*(t<.012?Math.exp(-t/.004):t<.026?Math.exp(-(t-.012)/.005):Math.exp(-(t-.026)/.03))],
+ j:[.16,(t,N)=>.16*N(1)*(Math.exp(-t/.02)+(t>.018?.7*Math.exp(-(t-.018)/.035):0))]
+};
+const drums={};
+function drum(k){
+  if(drums[k])return drums[k];
+  const [d,f]=HITS[k],R=ac.sampleRate,n=R*d|0,buf=ac.createBuffer(1,n,R),x=buf.getChannelData(0);let lo=0,slow=0;
+  const N=b=>{const w=Math.random()*2-1;lo+=(.12+.88*b)*(w-lo);slow+=(.02+.5*b)*(lo-slow);return lo-slow};
+  for(let i=0;i<n;i++)x[i]=f(i/R,N)*Math.min(1,i/20,(n-i)/200);
+  return drums[k]=buf;
+}
+const DRUM=Object.fromEntries(Object.keys(HITS).map(k=>[k,(b,t,v=1)=>{
+  const s=ac.createBufferSource(),e=ac.createGain();s.buffer=drum(k);s.playbackRate.value=.97+Math.random()*.06;e.gain.value=v;s.connect(e).connect(b);s.start(t);
+}]));
+/* A plucked or struck string (Karplus-Strong): a short noise that runs round a loop as long as one wave and loses its edge.
+   Each pitch is worked out once and kept. */
+const strings=new Map();
+function string(kind,f){
+  const key=kind+f.toFixed(1);if(strings.has(key))return strings.get(key);
+  const P={santur:{d:1.5,keep:.9968,soft:.32,hit:.16,twin:1.0022,mix:.55},tar:{d:.85,keep:.991,soft:.5,hit:.27,twin:1.0014,mix:.4},oud:{d:.7,keep:.985,soft:.62,hit:.22,twin:1,mix:0}}[kind];
+  const R=ac.sampleRate,n=R*P.d|0,buf=ac.createBuffer(1,n,R),out=buf.getChannelData(0);
+  for(const [g,w] of [[f,1],[f*P.twin,P.mix]]){
+    if(!w)continue;
+    const len=R/g-P.soft,L=Math.ceil(len)+1,z=new Float32Array(L),hit=Math.max(1,len*P.hit|0);let l=0,peak=0;
+    const noise=Float32Array.from({length:L},()=>l+=.62*(Math.random()*2-1-l));
+    for(let i=0;i<L;i++){z[i]=noise[i]-noise[(i+hit)%L];peak=Math.max(peak,Math.abs(z[i]))}
+    let last=0;
+    for(let i=0,p=0;i<n;i++,p=(p+1)%L){
+      const at=(p-len+2*L)%L,a=at|0,q=at-a,x=z[a]*(1-q)+z[(a+1)%L]*q,y=P.keep*((1-P.soft)*x+P.soft*last);last=x;
+      z[p]=y;out[i]+=y/peak*w*Math.min(1,(n-i)/(R*.08));
+    }
+  }
+  strings.set(key,buf);return buf;
+}
+function pluck(to,t,kind,f,v,d){
+  const s=ac.createBufferSource(),e=ac.createGain();s.buffer=string(kind,f);e.gain.setValueAtTime(v,t);
+  const end=Math.min(s.buffer.duration,d?d+.25:9);if(d){e.gain.setValueAtTime(v,t+d);e.gain.linearRampToValueAtTime(.0001,t+end)}
+  s.connect(e).connect(to);s.start(t);s.stop(t+end);
+}
+const LEAD={
+ santur:(b,t,f,d,v=1)=>{pluck(b,t,'santur',f*2,.42*v);tone(b,t,f*6.01,.05,'sine',.05*v)},
+ tar:(b,t,f,d,v=1)=>{pluck(b,t,'tar',f,.62*v,Math.max(d,.2));hiss(b,t,.012,2400,.12*v)},
+ neyanban:(b,t,f,d,v=1)=>{tone(b,t,f,d*1.05+.05,'sawtooth',.12*v,{lp:2100,a:.012,vib:[6.5,f*.007]});tone(b,t,f*1.006,d+.05,'square',.045*v,{lp:1500,a:.012})},
+ ney:(b,t,f,d,v=1)=>{tone(b,t,f,d*1.1+.12,'sine',.3*v,{a:.05,vib:[5,f*.006]});tone(b,t,f*2.001,d+.1,'triangle',.05*v,{a:.06,lp:2200});hiss(b,t,d*.8+.05,f*3,.05*v,1.2)},
+ kamancheh:(b,t,f,d,v=1)=>{tone(b,t,f,d*1.05+.1,'sawtooth',.13*v,{lp:1500,a:.035,vib:[5.6,f*.008]});tone(b,t,f*2.003,d+.08,'triangle',.035*v,{a:.04})},
+ daf:(b,t,f,d,v=1)=>{pluck(b,t,'oud',f/2,.7*v,Math.max(d,.2));DRUM.j(b,t,v)}
+};
+const hz=(T,n)=>{const s=SCALE[T.scale],o=Math.floor(n/7);return T.root*2**(o+s[n-o*7]/1200)};
+/* One tune goes round as A A' B B': the second time through each part another instrument joins and the drums open up,
+   so nothing is heard twice in the same way for a while. */
+function stepAt(b,T,i,t,len){
+  const L=T.a[0].split(' ').length,H=L/2,n=T.a.length,all=Math.floor(i/L),bar=all%(n*4),k=i%L,round=Math.floor(all/(n*4)),part=bar<n*2?T.a:T.b,row=part[bar%n].split(' '),x=row[k];
+  const again=bar%(n*2)>=n,strong=k===0?1:k%H===0?.88:.72,late=t+Math.random()*.006,first=all<n;
+  if(x!=='.'&&x!=='-'){
+    let d=1;while(row[k+d]==='.')d++;
+    const f=hz(T,parseInt(x)),lead=round%2&&again?T.also:T.lead,mate=round%2&&again?T.lead:T.also;
+    if(x.endsWith('~'))for(let j=0;j<d*3;j++)LEAD[lead](b,t+j*len/3,f,len/3,.55+.45*j/(d*3));
+    else{
+      if(d>2&&(again||round)&&bar%2)LEAD[lead](b,t,hz(T,parseInt(x)+1),len*.3,.45); // a quick note from above before a long one
+      LEAD[lead](b,d>2&&(again||round)&&bar%2?t+len*.3:late,f,d*len,strong);
+      if(again&&mate!==lead)LEAD[mate](b,late+.004,mate==='kamancheh'||mate==='daf'?f:f/2,d*len,.42*strong);
+    }
+  }
+  const low=hz(T,T.bass[bar%T.bass.length])/4;
+  if(k%H===0)pluck(b,t,'oud',low*(k?1.5:1)*2,k?.42:.6,len*H*.8);if(k===0)tone(b,t,low*2,len*2,'sine',.2);
+  // the off-beat strum
+  if(!first&&T.beat!=='soft'&&k%H===H-1)for(const [j,m] of [2,3,4].entries())pluck(b,t+j*.009,'tar',low*m,.1,len*.6);
+  if(!first&&T.beat==='soft'&&k===H+1)for(const [j,m] of [4,6].entries())pluck(b,t+j*.012,'santur',low*m,.07);
+  const g=BEAT[T.beat],end=bar%n===n-1&&!first,h=(end?FILL[L]:g[bar%g.length])[k];if(DRUM[h])DRUM[h](b,late,(T.beat==='soft'?.62:.85)*(end?.6+.4*k/L:strong));
+  if(T.beat!=='soft'&&k%H===H-1)DRUM.j(b,t);if(again&&T.beat!=='soft'&&k%2)DRUM.j(b,t,.5);
+  if(T.beat==='party'&&k===3)DRUM.c(b,t);if(again&&/bandari|strut/.test(T.beat)&&k===H)DRUM.c(b,t,.45);
+  if(S.fast>1)hiss(b,t,.03,k%2?5200:7000,.2,2); // the clock is nearly out
+}
+const LOUD={off:0,low:.2,high:.42};
+function music(name){
+  if(!LOUD[cfg.music])name=null;
+  if(S.song===name)return;
+  S.song=name;
+  if(S.bus){const b=S.bus;S.bus=null;try{b.gain.setTargetAtTime(0,ac.currentTime,.09);setTimeout(()=>b.disconnect(),700)}catch{}}
+  if(!name||!ac)return;
+  try{audio();S.bus=ac.createGain();S.bus.gain.value=LOUD[cfg.music]*GAIN*(name==='win'?1.25:1);S.bus.connect(S.out);const w=ac.createGain();w.gain.value=.5;S.bus.connect(w).connect(S.room);S.step=0;S.at=ac.currentTime+.08}catch{}
+}
+const GAIN=1.2; // set by measuring: as loud as the earlier version
+/* This game's tunes, and its effects. The instruments and the tunes themselves are in ../band.js */
+const BOOK={home:'home',play:['play1','play2','play3','play5']};
+/* Which tune belongs to what is on screen */
+const wanted=()=>ov?null:view==='play'?(playing?BOOK.play[G.t%BOOK.play.length]:null):view==='ready'?'ready':view==='board'&&G?.done?'win':BOOK.home;
+const tune=()=>{if(ac)music(wanted())};
+setInterval(()=>{
+  if(!S.bus||!S.song||ac.state!=='running')return;
+  const T=TUNES[S.song];S.fast=view==='play'&&left<=10?1.3:1;
+  if(S.at<ac.currentTime-.3)S.at=ac.currentTime+.05;
+  while(S.at<ac.currentTime+.22){const len=60/T.bpm/S.fast;stepAt(S.bus,T,S.step++,S.at,len);S.at+=len}
+},50);
+document.addEventListener('pointerdown',()=>{try{audio();setTimeout(tune,0)}catch{}},true);
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else ac.resume()});
+
+/* Effects */
+const fx=f=>{if(!cfg.sound||document.hidden)return;try{audio();f(S.out,ac.currentTime+.01)}catch{}};
+const run6=(b,t,ns,gap,ins='santur')=>ns.forEach((n,i)=>LEAD[ins](b,t+i*gap,hz(TUNES.win,n),gap));
+/* kel: the wedding ululation, a fast wobble between two high notes */
+const kel=(b,t,d=.9,v=.27)=>{for(let i=0;i<d*15;i++)tone(b,t+i/15,i%2?1180:980,.075,'sawtooth',v*Math.min(1,(i+2)/5),{lp:3200,a:.01})};
+const claps=(b,t,d,v=.3)=>{for(let i=0;i<d*26;i++)hiss(b,t+Math.random()*d,.06,1100+Math.random()*1100,v*(.4+Math.random()*.6),1.3)};
+const GOOD=[(b,t)=>run6(b,t,[4,7,9,11],.06),(b,t)=>kel(b,t,.75),(b,t)=>{[0,.13,.26].forEach(d=>DRUM.c(b,t+d));run6(b,t,[7,9,11],.13)},(b,t)=>run6(b,t,[2,4,7],.07,'neyanban'),(b,t)=>{claps(b,t,.7,.32);run6(b,t,[7,11],.1)}];
+const SKIP=[(b,t)=>{tone(b,t,620,.16,'sawtooth',.28,{to:900,lp:1700,a:.03});tone(b,t+.16,900,.34,'sawtooth',.3,{to:480,lp:1500})}, // cat
+ (b,t)=>[330,311,294,262].forEach((f,i)=>tone(b,t+i*.15,f,i===3?.5:.15,'sawtooth',.28,{lp:900,a:.02,vib:i===3?[6,9]:0})), // trombone
+ (b,t)=>tone(b,t,1500,.45,'sine',.32,{to:380})];
+const FOULFX={
+ slipper:f=>f===0?fx((b,t)=>tone(b,t,1500,.62,'sine',.14,{to:500})):f===6?fx((b,t)=>{hiss(b,t,.22,1300,1.3,.7);tone(b,t,190,.3,'square',.2,{to:55,lp:900});[0,1,2,3].forEach(i=>tone(b,t+.25+i*.13,1300+i%2*330,.13,'sine',.08))}):f===12&&fx((b,t)=>tone(b,t,140,.35,'sine',.3,{to:310})),
+ melon:f=>f===0?fx((b,t)=>tone(b,t,1900,.64,'sine',.14,{to:260})):f===6?fx((b,t)=>{hiss(b,t,.35,420,1.5,.6);tone(b,t,120,.4,'sine',.6,{to:42});for(let i=0;i<9;i++)tone(b,t+.15+i*.05,300+Math.random()*700,.06,'sine',.09,{to:150})}):f===13&&fx((b,t)=>[330,262].forEach((x,i)=>tone(b,t+i*.2,x,.28,'sawtooth',.12,{lp:900}))),
+ wash:f=>f===5?fx((b,t)=>{for(let i=0;i<26;i++){tone(b,t+i*.045,350+Math.random()*650,.07,'sine',.12,{to:900+Math.random()*500})}hiss(b,t,1.25,1700,.35,.6)}):f===17&&fx((b,t)=>tone(b,t,200,.3,'square',.1,{to:90,lp:700})),
+ esfand:f=>f===0?fx((b,t)=>{for(let i=0;i<34;i++)hiss(b,t+Math.random()*1.8,.025,2500+Math.random()*3000,.5,2);run6(b,t+.2,[0,1,0,-1,0],.16,'tar')}):0
+};
+const SFX={...FOULFX,
+ count:f=>f%9===0&&fx((b,t)=>{DRUM.t(b,t);DRUM.k(b,t+.16);DRUM.k(b,t+.32);LEAD.santur(b,t,hz(TUNES.play1,f/9*2),.3);if(f===18)[.48,.6,.72,.84].forEach(d=>DRUM.k(b,t+d))}),
+ samovar:f=>f===0?fx((b,t)=>{for(let i=0;i<14;i++)tone(b,t+i*.045,180+Math.random()*160,.06,'sine',.18,{to:420})}):f===6&&fx((b,t)=>{tone(b,t,900,1.35,'triangle',.17,{to:2300,a:.1,vib:[9,40]});hiss(b,t,1.4,3800,.3,1);[0,.5,1].forEach(d=>DRUM.t(b,t+d))})
+};
+const winFx=()=>fx((b,t)=>{kel(b,t,1.3,.24);claps(b,t+.3,2.4,.3)});
+
+
+let ac;
+function beep(f,d=.1,type='sine',v=.18){
+  if(!cfg.sound)return;
+  try{audio();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}
+}
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+let lock,want=false; const awake=async on=>{want=on;try{
+  if(on){if(lock&&!lock.released)return;const l=await navigator.wakeLock.request('screen');if(!want||lock&&!lock.released)l.release();else lock=l}
+  else{const l=lock;lock=null;await l?.release()}}catch{}};
+
+const save=()=>store.set('game',G);
+const all=()=>[...deck,...mine.map(m=>({...m,c:'mine'}))];
+const pool=()=>all().filter(c=>cfg.cats.includes(c.c)&&(cfg.level==='mix'||c.c==='mine'||(cfg.level==='hard')===!!c.hard));
+const pick=a=>a[Math.random()*a.length|0];
+function draw(){
+  const p=pool(), inTurn=G.turn.map(t=>t.w);
+  let q=p.filter(c=>!used.includes(c.w)&&!inTurn.includes(c.w));
+  if(!q.length){const ws=new Set(p.map(c=>c.w)),seq=used.filter(w=>ws.has(w)),old=new Set(seq.slice(0,Math.ceil(seq.length/2)));
+    /* Out of new cards: bring back the half seen longest ago */
+    used=used.filter(w=>!old.has(w));q=p.filter(c=>!used.includes(c.w)&&!inTurn.includes(c.w));if(!q.length)q=p.filter(c=>!inTurn.includes(c.w));if(!q.length)q=p}
+  /* Category first, then card, so big categories don't dominate and neighbours differ */
+  let ks=[...new Set(q.map(c=>c.c))];if(ks.length>1)ks=ks.filter(k=>k!==G.last);
+  const k=pick(ks),hard=Math.random()<.5;let z=q.filter(c=>c.c===k);const zz=z.filter(c=>!!c.hard===hard);if(zz.length)z=zz;
+  const c=pick(z);G.last=c.c;
+  used.push(c.w);store.set('used',used);G.card={w:c.w,f:c.f};
+}
+const team=i=>`style="--team:${TEAMS[i][1]}"`;
+const round=()=>Math.floor(G.t/G.n)+1;
+const cur=()=>G.t%G.n;
+const turnScore=()=>G.turn.reduce((s,t)=>s+POINT[t.s],0);
+const passes=()=>G.turn.filter(t=>t.s===3).length;
+function isOver(){
+  if(!G.rounds||G.t===0||G.t%G.n||G.t/G.n<G.rounds)return false;
+  const m=Math.max(...G.score);return G.score.filter(s=>s===m).length===1;
+}
+
+/* Inside the page that holds all the games, offer the way back to it */
+/* The menu page counts who won tonight */
+const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]===m);if(window.name==='hub'&&w.length===1)parent.postMessage({win:w[0]},'*')};
+const HUB=window.name==='hub'?'<button class="hub" data-a="hub">All games</button>':'';
+const V={
+home(){return `${HUB}<main class="home"><button class="mouth" data-a="bite" aria-label="See a gag">${still('idle')}</button>
+<h1>Bite Your Lip</h1><p>Describe the word to your team. But if a forbidden word slips out, you lose a point!</p>
+<div class="row">${G&&!G.done?`<button class="main bigbtn" data-a="resume">Keep playing</button><button data-a="go:setup">New game</button>`:`<button class="main bigbtn" data-a="go:setup">Start a game</button>${G?`<button data-a="resume">Last result</button>`:''}`}
+<button data-a="go:rules">How to play</button><button data-a="go:mine">My cards</button></div></main>`},
+
+rules(){return `<main>${head('How to play')}<ol class="rules">
+<li>Split into two to four teams of at least two people. One phone is enough for everyone.</li>
+<li>Each turn, one person takes the phone and describes the red word to their own team. Teammates must not see the card.</li>
+<li>You can’t say the word, any part of it, a close relative of it, or the five forbidden words. No translating, pointing or acting either.</li>
+<li>Someone from another team sits beside the speaker, watches the card and calls out mistakes.</li>
+<li>Tap a button after each card: “Got it” wins a point, “Oops” loses one, and “Skip” scores nothing.</li>
+<li>The mouth slowly closes. When the samovar boils over, time is up.</li>
+<li>You can correct the results at the end of a turn. If the game ends in a tie, you play one more round.</li></ol>
+<button class="main bigbtn" data-a="go:setup">Start a game</button></main>`},
+
+setup(){
+  const radio=(k,opts)=>`<div class="opts">${opts.map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}" ${cfg[k]===v?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+  const n=pool().length;
+  return `<main>${head('New game')}
+<fieldset><legend>Teams</legend>${radio('n',[[2,'2 teams'],[3,'3 teams'],[4,'4 teams']])}
+<div class="names" style="margin-top:12px">${cfg.names.slice(0,cfg.n).map((t,i)=>`<input type="text" ${team(i)} id="name-${i}" maxlength="22" aria-label="Name of team ${fa(i+1)}" value="${esc(t)}">`).join('')}</div></fieldset>
+<fieldset><legend>Time per turn</legend>${radio('sec',[[45,'45 seconds'],[60,'60 seconds'],[90,'90 seconds']])}</fieldset>
+<fieldset><legend>Rounds</legend>${radio('rounds',[[3,'3 rounds'],[5,'5 rounds'],[8,'8 rounds'],[0,'Endless']])}</fieldset>
+<fieldset><legend>Skips per turn</legend>${radio('pass',[[1,'1 skip'],[3,'3 skips'],[99,'Unlimited']])}</fieldset>
+<fieldset><legend>Word difficulty</legend>${radio('level',[['easy','Easy'],['mix','Mixed'],['hard','Hard only']])}</fieldset>
+<fieldset><legend>Cards</legend><div class="opts">${[...cats,...(mine.length?[{id:'mine',name:'My cards'}]:[])].map(c=>`<label><input type="checkbox" name="cats" id="cat-${c.id}" value="${c.id}" ${cfg.cats.includes(c.id)?'checked':''}><span>${c.name}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Music</legend>${radio('music',[['off','Off'],['low','Low'],['high','Loud']])}</fieldset>
+<fieldset><legend>Other settings</legend><div class="opts"><label><input type="checkbox" id="tv" ${cfg.tv?'checked':''}><span>Showing on a TV</span></label><label><input type="checkbox" id="anim" ${cfg.anim?'checked':''}><span>Funny animations</span></label><label><input type="checkbox" id="sound" ${cfg.sound?'checked':''}><span>Silly sounds</span></label></div></fieldset>
+<p class="${n<20?'err':'note'}" role="status">${n<20?`Only ${fa(n)} card${n===1?'':'s'} selected. You need at least 20: ${cfg.level==='mix'?'':'set the difficulty to “Mixed” or '}pick more categories.`:`Playing with ${fa(n)} card${n===1?'':'s'}.`}${G&&!G.done?' Starting a new game erases your unfinished one.':''}</p>
+<button class="main bigbtn" data-a="start" ${n<20?'disabled':''}>Let’s go</button></main>`},
+
+ready(){const i=cur();return `${HUB}<main><div class="dude">${still('idle')}</div><div class="say"><p>${G.rounds&&round()>G.rounds?'Extra round, because you tied':`Round ${fa(round())}${G.rounds?` of ${fa(G.rounds)}`:''}`}</p>
+<h2>${esc(G.names[i])}</h2><p>Hand the phone to the speaker and keep the card away from teammates. Someone from another team sits beside them to catch mistakes.</p>${cfg.tv?'<p><b>Playing on a TV? Teammates sit with their backs to it!</b></p>':''}
+<div class="row" style="justify-content:center"><button class="bigbtn" data-a="begin">I’m ready</button><button class="quiet" data-a="go:board">Scores</button></div></div></main>`},
+
+play(){const c=G.card,p=G.pass-passes();return `<main>
+<div class="clock"><div class="big" id="sec" role="timer">${fa(Math.ceil(left))}</div><div id="lips">${still('time')}</div>
+<div class="who">${esc(G.names[cur()])}<br>This turn: <bdi dir="ltr">${sgn(turnScore())}</bdi></div>
+<ul class="mini">${G.names.map((n,i)=>`<li ${team(i)} ${i===cur()?'class="on"':''}><span>${esc(n)}</span><b dir="ltr">${sgn(G.score[i])}</b></li>`).join('')}</ul></div>
+${playing?`<div class="card"><div class="word ${size(c.w)}">${esc(c.w)}</div><div class="teeth">${'<i></i>'.repeat(9)}</div><ul class="no" aria-label="Forbidden words">${c.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="acts"><button class="good" data-a="mark:1">Got it</button><button data-a="mark:3" ${p<1?'disabled':''}>Skip${G.pass<99?`<small>${fa(p)} left</small>`:''}</button><button class="bad" data-a="mark:2">Oops</button></div>
+<div class="row under"><button class="quiet" data-a="undo" ${G.turn.length?'':'disabled'}>Undo last</button><button class="quiet" data-a="pause">Pause</button></div>`
+:`<div class="paused"><h2>Paused</h2><p>The card is hidden, so nobody can cheat.</p><button class="main bigbtn" data-a="unpause">Continue</button><button class="quiet" data-a="stop">End this turn</button></div>`}</main>`},
+
+review(){return `<main><div><h2>Time’s up!</h2><p>Is a result wrong? Tap its button to change it.</p></div>
+<ul class="list">${G.turn.map((t,i)=>`<li><span>${esc(t.w)}</span><button class="st${t.s}" data-a="flip:${i}" aria-label="${esc(t.w)}: ${LABEL[t.s]}, change result">${LABEL[t.s]}</button></li>`).join('')}</ul>
+<div class="bar" ${team(cur())}><span>${esc(G.names[cur()])} this turn</span><span class="big">${sgn(turnScore())}</span></div>
+<button class="main bigbtn" data-a="commit">Save score</button></main>`},
+
+board(){const o=G.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]),over=G.done,w=o.filter(x=>x[0]===o[0][0]);
+return `<main ${over?'class="over"':''}>${over?`<div class="winner">${still('win')}</div>`:''}
+<h2 ${over?'style="text-align:center"':''}>${over?(w.length>1?'It’s a tie!':`${esc(G.names[w[0][1]])} wins!`):'Scores'}</h2>
+<div class="board">${o.map(([s,i])=>`<div class="bar" ${team(i)}><span>${esc(G.names[i])}</span><span class="big">${sgn(s)}</span></div>`).join('')}</div>
+<div class="row">${over?`<button class="main bigbtn" data-a="again">Play again</button><button data-a="quit">Home</button>`
+:`<button class="main bigbtn" data-a="go:ready">Next up: ${esc(G.names[cur()])}</button><button data-a="finish">End game</button>`}</div></main>`},
+
+mine(){return `<main>${head('My cards')}<p>Family jokes, relatives’ names, old stories: whatever you write gets mixed into the deck. These cards stay in this browser only.</p>
+<form id="add" class="board"><label>Word<input type="text" id="mw" maxlength="30" autocomplete="off" placeholder="For example: Uncle’s cottage"></label>
+<label>Forbidden words, separated by commas<input type="text" id="mf" maxlength="160" autocomplete="off" placeholder="lake, boat, barbecue, summer, drive"></label>
+<p class="err" id="merr" role="alert"></p><button class="main">Add card</button></form>
+${mine.length?`<ul class="list">${mine.map((m,i)=>`<li><span>${esc(m.w)}<small>${m.f.map(esc).join(', ')}</small></span><button class="st3" data-a="del:${i}" aria-label="Delete ${esc(m.w)}">Delete</button></li>`).join('')}</ul>`:''}</main>`}
+};
+const head=t=>`<div class="top"><h2>${t}</h2><button data-a="go:home">Back</button></div>`;
+
+/* A second tap this soon after the screen changed belongs to the old screen */
+let shown=0,deep=!!history.state?.in;
+const bounce=t=>performance.now()-t<350;
+function show(v,keep){
+  if(v)view=v;
+  const y=scrollY,on=keep&&document.activeElement?.dataset?.a;
+  document.body.className=view+(view==='play'&&left<=10?' low':'');
+  if(!keep)shown=performance.now();
+  document.body.style.setProperty('--team',G?TEAMS[cur()][1]:'');
+  app.innerHTML=V[view]();
+  scrollTo(0,keep?y:0);
+  if(on)$(`[data-a="${on}"]`)?.focus({preventScroll:true});
+  if(view!=='home'&&!deep)try{history.pushState({in:1},'');deep=true}catch{}
+  tune();
+}
+/* The phone's back button returns to the home screen; the running game is saved */
+addEventListener('popstate',()=>{
+  const was=deep;deep=!!history.state?.in;if(deep||!was)return;
+  ov?.drop();if(view==='home'){history.back();return}
+  pause();show('home');
+});
+/* One slow clock redraws whichever character is on screen: that is the stop-motion look */
+let fr=0,react=null;
+setInterval(()=>{
+  if(document.hidden||calm)return;fr++;
+  const box=view==='home'?$('main.home .mouth'):view==='ready'?$('.dude'):view==='board'&&G?.done?$('.winner'):null;
+  if(box)box.innerHTML=frame(view==='board'?'win':'idle',fr);
+  const l=view==='play'&&$('#lips');
+  if(l){if(react&&++react.f>=react.n)react=null;if(react||playing)l.innerHTML=react?frame(react.id,react.f):frame('time',fr)}
+},110);
+/* Full-screen scene; the game clock is stopped meanwhile, a tap skips it */
+let ov=null;
+function scene(id,say,n,done){
+  if(!cfg.anim){done();return}
+  const d=document.createElement('div');d.id='ov';d.setAttribute('role','status');d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;
+  document.body.append(d);let f=0;const g=d.firstChild;
+  const step=()=>{g.innerHTML=frame(id,calm?n-3:f);SFX[id]?.(f);if(id==='count')d.lastChild.textContent=fa(3-Math.floor(f/9));if(++f>=n)fin()};
+  const fin=()=>{if(ov!==d)return;d.drop();shown=performance.now();done();tune()}, born=performance.now();
+  d.drop=()=>{clearInterval(t);ov=null;d.remove()};
+  ov=d;music(null);const t=setInterval(step,110);step();d.onclick=()=>{if(!bounce(born))fin()};
+}
+function run(){
+  if(document.hidden){playing=false;show('play');return}
+  playing=true;G.phase='play';end=performance.now()+left*1000;lastBeep=99;awake(true);show('play');
+  clearInterval(tick);tick=setInterval(()=>{
+    G.left=left=Math.max(0,(end-performance.now())/1000);
+    const s=Math.ceil(left);$('#sec').textContent=fa(s);
+    document.body.classList.toggle('low',s<=10);
+    if(s<=10&&s>0&&s<lastBeep){lastBeep=s;fx((b,t)=>{DRUM.k(b,t);tone(b,t,s<=3?990:660,.09,'triangle',.2)})}
+    if(!left)timeUp();
+  },100);
+}
+function pause(){if(!playing)return;react=null;playing=false;clearInterval(tick);G.left=left;save();awake(false);show('play')}
+function timeUp(){
+  clearInterval(tick);playing=false;awake(false);
+  if(G.card)G.turn.push({...G.card,s:0});
+  G.card=null;G.phase='review';save();buzz([200,80,300]);react=null;show('review');
+  scene('samovar','Time’s up!',22,()=>{});
+}
+function newGame(){
+  const names=cfg.names.slice(0,cfg.n).map((x,i)=>x.trim()||TEAMS[i][0]);
+  G={n:cfg.n,names,sec:cfg.sec,pass:cfg.pass,rounds:cfg.rounds,score:names.map(()=>0),t:0,turn:[],card:null,phase:'ready',done:false};
+  save();show('ready');
+}
+let foul=Math.random()*4|0;
+const A={
+  hub(){music(null);parent.postMessage('hub','*')},
+  go(v){show(v)},
+  bite(){scene(...pick(FOUL),20,()=>{})},
+  resume(){if(G.phase==='play'){left=OK(G.left)?G.left:G.sec;playing=false;show('play')}else show(G.phase)},
+  start(){newGame()},
+  again(){newGame()},
+  begin(){if(G.phase==='play')return A.resume();G.turn=[];draw();left=G.sec;G.left=left;G.phase='play';save();
+    if(cfg.tv&&cfg.anim)scene('count','3',27,run);else{beep(520,.12);run()}},
+  mark(s){if(!playing)return;s=+s;if(s===3&&passes()>=G.pass)return;
+    G.turn.push({...G.card,s});draw();G.left=left;save();
+    if(s===2){
+      buzz(150);if(!cfg.anim){beep(170,.3,'square',.12);show();return}
+      playing=false;clearInterval(tick);left=G.left;react=null;
+      const [id,say]=FOUL[foul++%FOUL.length];scene(id,say,20,run);return}
+    fx(s===1?GOOD[good%GOOD.length]:SKIP[skip%SKIP.length]);
+    if(cfg.anim)react={id:s===1?['dance','kebab','wink'][good%3]:['cat','shrug','shrug'][skip%3],f:0,n:s===1?13:14};
+    s===1?good++:skip++;show()},
+  undo(){const t=G.turn.pop();if(!t)return;used=used.filter(w=>w!==G.card.w);store.set('used',used);G.card={w:t.w,f:t.f};save();show()},
+  pause,unpause(){run()},
+  stop(){timeUp()},
+  flip(i){const t=G.turn[i];t.s=(t.s+1)%4;save();show(null,true)},
+  commit(){G.score[cur()]+=turnScore();G.turn=[];G.t++;G.done=isOver();G.phase=G.done?'board':'ready';
+    if(G.done){winFx();crown()}
+    save();show('board')},
+  finish(){const b=$('[data-a=finish]');if(b&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Sure? Tap again';return}
+    G.done=true;G.phase='board';save();winFx();crown();show('board')},
+  quit(){G=null;save();show('home')},
+  del(i){mine.splice(i,1);store.set('mine',mine);show(null,true)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||!b.dataset.a.startsWith('flip')&&bounce(shown))return;const [a,v]=b.dataset.a.split(':');A[a](v)});
+document.addEventListener('change',e=>{
+  const t=e.target;if(view!=='setup')return;
+  if(t.type==='radio')cfg[t.name]=/level|music/.test(t.name)?t.value:+t.value;
+  else if(t.name==='cats')cfg.cats=t.checked?[...cfg.cats,t.value]:cfg.cats.filter(c=>c!==t.value);
+  else if(t.type==='checkbox')cfg[t.id]=t.checked;
+  else return;
+  store.set('cfg',cfg);if(t.name==='music')music(null);show(null,true);document.getElementById(t.id)?.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{const m=/^name-(\d)$/.exec(e.target.id);if(m){cfg.names[m[1]]=e.target.value;store.set('cfg',cfg)}});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const w=$('#mw').value.trim(),f=[...new Set($('#mf').value.split(/[,,\n]/).map(x=>x.trim()).filter(Boolean))];
+  const err=!w?'Write the word first.':all().some(c=>c.w===w)?'That word is already in the deck.':f.length<3||f.length>5?'Write 3 to 5 forbidden words.':'';
+  if(err){$('#merr').textContent=err;return}
+  mine.unshift({w,f});store.set('mine',mine);if(!cfg.cats.includes('mine'))cfg.cats.push('mine');show(null,true);$('#mw').focus();
+});
+document.addEventListener('keydown',e=>{
+  if(ov){if(!e.repeat)ov.click();e.preventDefault();return}
+  if(view!=='play'||e.repeat||e.target.closest('button')&&/^(Enter| )$/.test(e.key))return;
+  const k={Enter:()=>A.mark(1),ArrowLeft:()=>A.mark(3),Backspace:()=>A.mark(2),' ':()=>playing?pause():A.unpause()}[e.key];
+  if(k){e.preventDefault();k()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+addEventListener('pagehide',pause);
+
+/* A new version of the page reloads it: carry the open screen and the running game over */
+const boot=d=>{if(d?.view){if(d.G)G=d.G;view=d.view;if(view==='play'){left=OK(G.left)?G.left:G.sec}}if(!G&&/ready|play|review|board/.test(view))view='home';show()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>{if(playing)G.left=left;return{G,view}});
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

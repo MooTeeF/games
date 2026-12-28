@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Quick Wit</title>
+<meta name="claude:search" content="A quiz board game in English for teams or up to thirteen players sharing one phone. Pick a category and a value, get your hand up first, answer, or steal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="../fonts/lalezar-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-latin.woff2) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:400 800;src:url(../fonts/vazirmatn-latin.woff2) format('woff2')}
+:root{color-scheme:light;--ground:#b79cf2;--ink:#35082a;--lip:#c8102e;--lip2:#94091f;--paper:#fff;--good:#00706b;--team:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.7 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400;line-height:1.2;margin:0}
+h2{font-size:38px}h3{font-size:25px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:8px 20px;cursor:pointer;background:var(--paper);font-weight:700;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.main{background:var(--ink);color:#fff}
+.bigbtn{min-height:62px;font:400 26px/1.2 Lalezar,Tahoma,sans-serif;padding:10px 30px}
+.quiet{background:none;text-decoration:underline;text-underline-offset:6px}
+#app{min-height:100%;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:720px;margin:auto;padding:22px max(18px,env(safe-area-inset-right)) 28px;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+svg{display:block;width:100%;height:auto}
+
+main.home{max-width:1160px;justify-content:center;gap:14px;text-align:center}
+main.home h1{font-size:clamp(66px,20vw,150px);line-height:1.05}
+main.home .mouth{width:min(100%,640px);margin:0 auto;background:none;padding:0;border-radius:40px}
+main.home p{font-size:20px;max-width:32em;margin:0 auto}
+main.home .row{justify-content:center}
+@media(min-width:900px){main.home{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;column-gap:50px;text-align:start}main.home .mouth{width:100%;grid-row:1/5;grid-column:1}main.home h1{align-self:end}main.home p{margin:0}main.home .row{justify-content:start;align-self:start}}
+
+fieldset{border:0;margin:0;padding:0}
+legend{font:400 25px/1.3 Lalezar,Tahoma,sans-serif;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:flex}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{min-height:46px;padding:8px 18px;border-radius:23px;background:#ddcffb;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.opts input:checked+span{background:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.setup [data-a=start]{position:sticky;bottom:10px;z-index:2}
+details fieldset{margin-top:20px}
+summary{font:400 22px/1.3 Lalezar,Tahoma,sans-serif;cursor:pointer;padding:10px 0;min-height:48px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+input[type=text]{width:100%;min-height:50px;border:0;border-radius:14px;padding:8px 16px;background:#fff;font-size:17px}
+.names input{background:var(--team);color:#fff;font-weight:700}
+.names input::selection{background:var(--ink)}
+.err{font-weight:700;color:#8d0820}
+
+.list{list-style:none;margin:0;padding:6px 18px;background:#fff;border-radius:22px}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-weight:700}
+.list li+li{border-top:2px solid #e6dcfb}
+.list button{min-width:104px;min-height:44px;padding:4px 12px}
+.list small{display:block;font-weight:400;font-size:14px;line-height:1.6}
+.rules{list-style:persian;margin:0;padding-inline-start:1.5em;display:grid;gap:12px;font-size:18px}
+main.home .mouth{width:min(100%,430px,42vh)}
+#ov{position:fixed;inset:0;z-index:9;background:var(--ground);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;cursor:pointer}
+#ov{overflow:hidden}#ov svg{overflow:visible}
+#ov div{width:min(92vw,62vh,560px)}
+#ov p{font-size:clamp(44px,11vw,96px);text-align:center;line-height:1.15}
+
+.hub{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;font-size:15px!important;padding:4px 16px!important;min-height:44px}
+.head h2{flex:1}
+.off{opacity:.45}
+.step{display:inline-flex;align-items:center;gap:14px;font:400 32px/1 Lalezar,Tahoma,sans-serif}
+.step button{width:52px;padding:0;font-size:26px}
+.names{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+/* players and teams */
+.strip{display:grid;grid-template-columns:repeat(var(--per),minmax(0,1fr));gap:6px}
+.pl{background:var(--team);color:#fff;border-radius:12px;padding:4px 10px;min-height:0;font-size:16px;font-weight:700;line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:start}
+button.pl{min-height:48px}
+.pl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl b{direction:ltr;font:400 1.25em/1.2 Lalezar,Tahoma,sans-serif}
+.pl.on{outline:4px solid var(--ink)}
+.pl small{font-size:13px;font-weight:600}
+.pl.yes{outline:5px solid var(--good);outline-offset:1px}
+/* the board is a mouth: every question is a tooth, and answering pulls it */
+.grid main{max-width:980px;gap:12px;padding-top:14px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.head h2{font-size:clamp(24px,6.5vw,36px)}
+.jaw{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:4px;background:var(--ink);border-radius:34px 34px 44px 44px;overflow:hidden;padding-bottom:20px;box-shadow:0 0 0 7px var(--lip),0 7px 0 7px var(--lip2);margin:7px 7px 14px}
+.gum{background:var(--lip);color:#fff;font:400 clamp(13px,3.5vw,24px)/1.15 Lalezar,Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 3px;min-height:66px;margin-inline:-2px;text-wrap:balance}
+.jaw button,.hole{min-height:58px;padding:0;margin-inline:2px;font:400 clamp(21px,6vw,36px)/1 Lalezar,Tahoma,sans-serif;color:var(--lip);border-radius:9px 9px 18px 18px;padding-top:4px}
+.jaw button{background:#fff;box-shadow:inset 0 -6px 0 #f0e2e4}
+.hole{background:#571243}
+/* question */
+.ask main{max-width:980px;gap:12px;padding-top:14px}
+.clock{display:grid;grid-template-columns:1fr minmax(96px,130px) 1fr;align-items:center;gap:10px}
+.clock .big{font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+.clock .val{text-align:end;font:400 21px/1.3 Lalezar,Tahoma,sans-serif}
+.clock .row{grid-column:1/4;justify-content:space-between}
+.low #sec{color:var(--lip2)}
+.box{display:grid;gap:10px;align-content:center}
+.q{background:var(--lip);color:#fff;border-radius:26px;padding:20px 18px;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 clamp(27px,7vw,46px)/1.3 Lalezar,Tahoma,sans-serif;text-wrap:balance}
+.q.long{font-size:clamp(23px,5.8vw,38px)}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.os button,.os div{background:#fff;border-radius:9px 9px 22px 22px;min-height:66px;padding:8px 10px;font-weight:700;font-size:clamp(17px,4.4vw,25px);line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:1}
+.os small{font-size:14px;line-height:1.3}
+.os .sel{background:var(--ink);color:#fff}
+.os .dim{opacity:.55}
+.os .cut{background:none;text-decoration:line-through;opacity:.5;box-shadow:inset 0 0 0 2px var(--ink)}
+.os .ok{background:var(--good);color:#fff}
+.os .ans{grid-column:1/3;background:var(--good);color:#fff;font:400 clamp(28px,7vw,48px)/1.2 Lalezar,Tahoma,sans-serif}
+.os .show{grid-column:1/3;background:var(--ink);color:#fff}
+.act{display:grid;gap:8px;align-content:center}
+.act p{font-weight:700;font-size:18px;line-height:1.4}
+.act .say{font:400 clamp(28px,7.6vw,48px)/1.2 Lalezar,Tahoma,sans-serif;background:var(--team);color:#fff;border-radius:18px;padding:12px 20px;text-align:center}
+.act .row{justify-content:center}
+.wager main{max-width:980px;justify-content:center}
+.wager h2{font-size:clamp(34px,9vw,64px)}
+.wager .pl{flex-direction:column;align-items:stretch;gap:0;min-height:66px}.wager .pl div{display:flex;justify-content:space-between;gap:6px}
+.winner{width:min(100%,330px);margin:0 auto}
+.end h2{text-align:center;font-size:clamp(38px,10vw,70px)}
+.end .pl{font-size:19px;padding:9px 16px}
+.goodb{background:var(--good);color:#fff}.badb{background:var(--lip);color:#fff}
+.act .head p{flex:1}.head .quiet{padding:4px 6px;font-size:14px}
+@media(orientation:portrait) and (max-width:700px){
+.many{--per:3!important}.many .pl{padding:4px 10px;font-size:15px}.end .winner{width:min(100%,32vh)}
+.tight .pl{flex-direction:column;align-items:stretch;gap:0;text-align:center;font-size:14px;padding:3px 5px;line-height:1.35}.tight .pl span{font-size:14px}
+.wager .tight .pl div{flex-direction:column;gap:0}}
+
+/* Phone held sideways and mirrored to a TV: everything on one screen, as large as it goes */
+@media(orientation:landscape) and (max-height:600px){
+main{max-width:none;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+#ov{flex-direction:row;gap:4vw}#ov div{width:min(50vw,92vh)}#ov p{font-size:clamp(48px,10vw,120px);flex:0 1 auto}
+main.home{display:grid;grid-template-columns:min(42vw,88vh) 1fr;align-items:center;column-gap:4vw;row-gap:8px;text-align:start;align-content:center}
+main.home .mouth{width:100%;grid-row:1/4;grid-column:1}
+main.home h1{font-size:min(13vw,32vh);align-self:end}main.home p{margin:0;font-size:17px;line-height:1.5}main.home .row{justify-content:start;gap:8px;align-self:start}
+.home .bigbtn{min-height:52px;padding:6px 22px}main.home button:not(.mouth){font-size:clamp(15px,2vw,22px);padding-inline:16px}
+.setup [data-a=start]{align-self:end;min-height:50px;padding-block:4px}
+.grid main,.ask main{height:100vh;height:100dvh;flex:none;overflow:clip}
+.grid main{gap:8px;padding-block:6px 8px}.head{min-height:40px}.head h2{font-size:min(4.4vw,9vh)}.head button{min-height:40px;padding:2px 14px;font-size:14px}
+.jaw{flex:1;min-height:0;grid-template-rows:minmax(min-content,1.15fr) repeat(5,minmax(0,1fr));gap:3px;padding-bottom:10px;border-radius:22px 22px 28px 28px;box-shadow:0 0 0 5px var(--lip),0 4px 0 5px var(--lip2);margin:5px 5px 9px}
+.gum{min-height:0;padding:0 4px;font-size:min(2.6vw,6vh);line-height:1.05}
+.jaw button,.hole{min-height:0;padding-top:1px;font-size:min(4vw,8.6vh);border-radius:6px 6px 14px 14px}.jaw button{box-shadow:inset 0 -3px 0 #f0e2e4}
+.strip{gap:5px}.pl{font-size:clamp(13px,1.9vw,22px);padding:1px 10px;border-radius:9px}.grid .pl{line-height:1.35}
+button.pl{min-height:44px}
+.act .head{min-height:0}.act .head .quiet{min-height:30px;padding:0 8px}
+.ask main{display:grid;grid-template-columns:minmax(120px,19vw) 1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px 16px;padding-block:8px}
+.clock{display:flex;flex-direction:column;gap:3px;justify-content:center;min-height:0}
+.clock .big{font-size:min(8vw,17vh)}#lips{width:min(100%,34vh);flex:0 1 auto;min-height:0}#lips svg{height:100%}
+.clock .val{text-align:center;font-size:min(2.3vw,5.4vh);line-height:1.15}
+.clock .row{gap:4px;flex-wrap:nowrap;justify-content:center;width:100%}.clock .row button{min-height:44px;padding:2px 6px;font-size:13px;line-height:1.3;flex:1}
+.box{min-height:0;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:8px}
+.q{min-height:0;padding:4px 22px;font-size:min(4.7vw,10vh);line-height:1.22}.q.long{font-size:min(3.9vw,8vh);line-height:1.15;padding-inline:14px}.q.xl{font-size:min(3.5vw,7vh)}
+.os{gap:7px 10px}.os button,.os div{min-height:min(13.5vh,64px);padding:2px 10px;font-size:min(3vw,6.4vh);line-height:1.2;border-radius:7px 7px 18px 18px}.os button{min-height:max(44px,min(13.5vh,64px))}.os.lo button,.os.lo div{font-size:min(2.4vw,5vh);line-height:1.15}.os small{font-size:12px}
+.act{grid-column:1/3;min-height:76px;gap:4px}.act p{font-size:clamp(14px,1.9vw,19px)}
+.act:has(.say){grid-template-columns:1fr auto;align-items:center;gap:12px}.act .say{font-size:min(4.6vw,10vh);padding:6px 16px}.act .bigbtn{min-height:54px;padding-block:4px}
+.wager main{gap:10px;height:auto}.wager h2{font-size:min(6vw,13vh)}.wager p{font-size:15px;line-height:1.5}.wager .pl{min-height:50px}.wager .bigbtn{min-height:48px;padding-block:2px}
+.end main{display:grid;grid-template-columns:min(32vw,72vh) 1fr;align-content:center;column-gap:3vw;gap:8px 3vw}.end .winner{width:100%;grid-row:1/4}.end h2{text-align:start;font-size:min(7vw,15vh)}
+.end .strip{--per:var(--lper)!important}.end .pl{font-size:clamp(14px,2.1vw,24px);padding:4px 12px}
+}
+
+/* English: names and words run longer than the Persian ones */
+main.home h1{font-size:clamp(48px,15vw,120px)}
+@media(orientation:landscape) and (max-height:560px){main.home h1{font-size:min(9.5vw,23vh);line-height:1.05}.ready h2{font-size:min(9vw,18vh)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/plain" id="deck">
+#food Food and Drink
+What is the main ingredient of guacamole?|Avocado|Cucumber|Peas|Kiwi
+Which country does pizza come from?|Italy|Greece|France|Spain
+What do bees make?|Honey|Syrup|Jam|Milk
+Which fruit is dried to make raisins?|Grapes|Plums|Figs|Dates
+What color is an egg yolk?|Yellow|White|Green|Blue
+Which drink is made from roasted beans?|Coffee|Tea|Beer|Cola
+!Which nut is used to make marzipan?|Almond|Cashew|Peanut|Pistachio
+!What is hummus made from?|Chickpeas|Lentils|White beans|Fava beans
+!Tofu is made from which bean?|Soybean|Kidney bean|Black bean|Coffee bean
+!Which country invented sushi as we know it?|Japan|China|Korea|Thailand
+!What is the most expensive spice by weight?|Saffron|Vanilla|Cardamom|Cinnamon
+!What fruit is in a traditional tarte Tatin?|Apple|Pear|Cherry|Lemon
+!Which pasta is shaped like little ears?|Orecchiette|Penne|Farfalle|Fusilli
+!Paella comes from which country?|Spain|Mexico|Portugal|Italy
+!!What is the main vegetable in tzatziki?|Cucumber|Eggplant|Spinach|Celery
+!!Which cheese is used in a classic tiramisu?|Mascarpone|Ricotta|Feta|Gouda
+!!Kimchi is usually made from which vegetable?|Napa cabbage|Carrot|Turnip leaves|Leek
+!!What is the green paste served with sushi?|Wasabi|Matcha|Pesto|Miso
+!!Which animal gives true buffalo mozzarella its milk?|Water buffalo|Bison|Goat|Sheep
+!!What is ghee?|Clarified butter|Rice flour|Yogurt drink|Palm sugar
+!!Borscht gets its red color from what?|Beetroot|Tomato|Red pepper|Cherry
+!!Which grain is traditional sake made from?|Rice|Barley|Wheat|Corn
+!!!What does “al dente” literally mean?|To the tooth|Half cooked|With salt|In water
+!!!Which smelly fruit is called the king of fruits?|Durian|Mango|Jackfruit|Papaya
+!!!What spice is the inner bark of a tree?|Cinnamon|Nutmeg|Clove|Turmeric
+!!!Vanilla comes from what kind of plant?|Orchid|Lily|Palm|Rose
+!!!Which country does feta legally come from in the EU?|Greece|Bulgaria|Turkey|Cyprus
+!!!What is the main ingredient of baba ghanoush?|Eggplant|Zucchini|Chickpeas|Red pepper
+!!!Which fish is usually used for lox?|Salmon|Tuna|Trout|Cod
+!!!What makes tonic water bitter?|Quinine|Caffeine|Lemon peel|Tannin
+!!!!Which vitamin prevents scurvy?|Vitamin C|Vitamin D|Vitamin A|Vitamin K
+!!!!What unit measures the heat of chili peppers?|Scoville|Kelvin|Richter|Baumé
+!!!!Couscous is made from which grain?|Wheat|Rice|Millet|Corn
+!!!!What is squid called on an Italian menu?|Calamari|Vongole|Gamberi|Cozze
+!!!!Capers are which part of a plant?|Flower buds|Seeds|Roots|Leaves
+!!!!What is the fifth taste, after sweet, sour, salty, bitter?|Umami|Spicy|Metallic|Fatty
+#film Movies and TV
+What kind of fish is Nemo?|Clownfish|Goldfish|Angelfish|Tuna
+What color is Shrek?|Green|Blue|Yellow|Purple
+Which ship sinks in the 1997 James Cameron film?|Titanic|Poseidon|Lusitania|Bounty
+Who is Batman’s sidekick?|Robin|Watson|Falcon|Alfred
+What does Dorothy click together to go home?|Her heels|Her fingers|Two spoons|Two stones
+What is the snowman in Frozen called?|Olaf|Sven|Kristoff|Hans
+!Who directed Jurassic Park and E.T.?|Steven Spielberg|George Lucas|James Cameron|Tim Burton
+!Which film has the line “I’ll be back”?|The Terminator|Rambo|Die Hard|RoboCop
+!Which actor plays Jack Sparrow?|Johnny Depp|Orlando Bloom|Brad Pitt|Tom Cruise
+!In The Matrix, which pill does Neo take?|Red|Blue|Green|White
+!What is the coffee shop in Friends called?|Central Perk|Café Nervosa|The Peach Pit|Monk’s
+!Which Pixar film stars a rat who cooks?|Ratatouille|Cars|Up|Brave
+!What is the name of the lion cub in The Lion King?|Simba|Mufasa|Scar|Nala
+!In which film does a boy defend his home from burglars?|Home Alone|Elf|Matilda|Big
+!!Who directed Psycho and The Birds?|Alfred Hitchcock|Orson Welles|Billy Wilder|Fritz Lang
+!!What is Walter White’s job at the start of Breaking Bad?|Chemistry teacher|Pharmacist|Lawyer|Doctor
+!!Which film won 11 Oscars in 2004?|The Return of the King|Gladiator|Chicago|Mystic River
+!!Which country is the film Parasite from?|South Korea|Japan|China|Taiwan
+!!What kind of car is the time machine in Back to the Future?|DeLorean|Mustang|Corvette|Cadillac
+!!Who voiced the Genie in the 1992 Aladdin?|Robin Williams|Will Smith|Jim Carrey|Eddie Murphy
+!!In Forrest Gump, life is like a box of what?|Chocolates|Matches|Crayons|Toys
+!!What is the name of Tom Hanks’s volleyball in Cast Away?|Wilson|Spalding|Friday|Buddy
+!!!Who directed Pulp Fiction?|Quentin Tarantino|Martin Scorsese|David Fincher|Guy Ritchie
+!!!Which film was the first full-length computer-animated one?|Toy Story|Shrek|Antz|Tron
+!!!Which actress sings “Moon River” in Breakfast at Tiffany’s?|Audrey Hepburn|Grace Kelly|Doris Day|Sophia Loren
+!!!What hotel is The Shining set in?|The Overlook|The Bates|The Plaza|The Bellagio
+!!!Which Iranian film won an Oscar in 2012?|A Separation|Taste of Cherry|The Cow|Persepolis
+!!!Who composed the music for Star Wars?|John Williams|Hans Zimmer|Ennio Morricone|Danny Elfman
+!!!In Casablanca, what is the name of the bar owner?|Rick|Sam|Victor|Louis
+!!!Which studio made Spirited Away?|Studio Ghibli|Toei|Pixar|Madhouse
+!!!!Who directed Seven Samurai?|Akira Kurosawa|Yasujiro Ozu|Hayao Miyazaki|Takeshi Kitano
+!!!!What is the last word of Citizen Kane’s hero?|Rosebud|Mother|Xanadu|Snow
+!!!!Which country’s cinema is nicknamed Nollywood?|Nigeria|Netherlands|Nepal|Norway
+!!!!Who plays the Joker in The Dark Knight?|Heath Ledger|Jared Leto|Joaquin Phoenix|Jack Nicholson
+!!!!Which Charlie Chaplin film mocks Hitler?|The Great Dictator|Modern Times|City Lights|The Kid
+!!!!Which film won the very first Best Picture Oscar?|Wings|Metropolis|The Jazz Singer|Sunrise
+#music Music
+How many strings does a standard guitar have?|6|4|5|8
+Which band sang “Hey Jude”?|The Beatles|Queen|ABBA|U2
+Which singer was called the King of Pop?|Michael Jackson|Elvis Presley|Prince|Stevie Wonder
+Which instrument has black and white keys?|Piano|Violin|Flute|Drums
+Who sang “Shake It Off”?|Taylor Swift|Katy Perry|Adele|Rihanna
+Which instrument does a drummer hit?|Drums|Harp|Trumpet|Cello
+!Which band sang “Bohemian Rhapsody”?|Queen|Led Zeppelin|The Who|Genesis
+!Which country is ABBA from?|Sweden|Norway|Denmark|Finland
+!Who sang “Rolling in the Deep”?|Adele|Beyoncé|Amy Winehouse|Pink
+!How many strings does a violin have?|4|5|6|3
+!Which singer was known as the King of Rock and Roll?|Elvis Presley|Chuck Berry|Buddy Holly|Johnny Cash
+!Which composer went deaf but kept writing?|Beethoven|Mozart|Bach|Chopin
+!Bob Marley is linked to which music style?|Reggae|Jazz|Salsa|Blues
+!What does a conductor hold?|A baton|A bow|A reed|A mallet
+!!Which country does flamenco come from?|Spain|Argentina|Cuba|Brazil
+!!Who wrote The Four Seasons?|Vivaldi|Handel|Haydn|Verdi
+!!Which K-pop group sang “Dynamite”?|BTS|EXO|BIGBANG|Stray Kids
+!!Who sang “Purple Rain”?|Prince|David Bowie|Lionel Richie|George Michael
+!!What is the lowest male singing voice?|Bass|Tenor|Baritone|Alto
+!!Freddie Mercury was the singer of which band?|Queen|Pink Floyd|The Police|Dire Straits
+!!Which family of instruments is the trumpet in?|Brass|Woodwind|Strings|Percussion
+!!Who composed the ballet Swan Lake?|Tchaikovsky|Stravinsky|Ravel|Debussy
+!!!How many keys does a full-size piano have?|88|76|96|64
+!!!Which singer’s real name is Stefani Germanotta?|Lady Gaga|Madonna|Sia|Cher
+!!!Which album has a prism on its cover?|Dark Side of the Moon|Abbey Road|Nevermind|The Wall
+!!!In which city was Mozart born?|Salzburg|Vienna|Prague|Munich
+!!!What does “piano” mean as a musical instruction?|Soft|Fast|Loud|Slow
+!!!Who was the lead singer of Nirvana?|Kurt Cobain|Eddie Vedder|Chris Cornell|Dave Grohl
+!!!Which instrument did Louis Armstrong play?|Trumpet|Saxophone|Clarinet|Trombone
+!!!Which opera is the “Toreador Song” from?|Carmen|Tosca|Aida|La Bohème
+!!!!Which Persian instrument’s name means “three strings”?|Setar|Santur|Tombak|Ney
+!!!!Who composed the opera The Magic Flute?|Mozart|Rossini|Wagner|Puccini
+!!!!Which musician won the 2016 Nobel Prize in Literature?|Bob Dylan|Leonard Cohen|Paul Simon|Neil Young
+!!!!What is the Italian word for “gradually louder”?|Crescendo|Staccato|Legato|Vibrato
+!!!!Which country is the sitar from?|India|Greece|Egypt|Indonesia
+!!!!Who composed Boléro?|Ravel|Bizet|Satie|Debussy
+#sport Sport
+How many players are on a soccer team on the field?|11|9|10|12
+In which sport do you use a racket and a net?|Tennis|Golf|Rugby|Boxing
+How many rings are on the Olympic flag?|5|4|6|7
+What color is the card that sends a player off?|Red|Yellow|Blue|Black
+In bowling, what is knocking down all pins at once?|A strike|A spare|A goal|A slam
+Which sport uses a puck?|Ice hockey|Baseball|Cricket|Squash
+!Which country won the 2022 men’s World Cup?|Argentina|France|Brazil|Croatia
+!How often are the Summer Olympics held?|Every 4 years|Every 2 years|Every 3 years|Every 5 years
+!Which sport did Michael Jordan make famous?|Basketball|Baseball|Boxing|Golf
+!Which sport is played at Wimbledon?|Tennis|Cricket|Golf|Rugby
+!How long is a marathon, in kilometers?|About 42|About 21|About 50|About 35
+!Usain Bolt is from which country?|Jamaica|Bahamas|USA|Cuba
+!In which sport do you score a touchdown?|American football|Rugby|Lacrosse|Handball
+!What was Muhammad Ali’s sport?|Boxing|Wrestling|Judo|Running
+!!Which country hosted the 2016 Summer Olympics?|Brazil|China|Japan|Greece
+!!What is the national sport of Japan?|Sumo|Judo|Karate|Baseball
+!!How many points is a free throw in basketball?|1|2|3|4
+!!In which city is the Camp Nou stadium?|Barcelona|Madrid|Lisbon|Milan
+!!Which race do cyclists finish in Paris?|Tour de France|Giro d’Italia|La Vuelta|Milan–San Remo
+!!What color jersey does the Tour de France leader wear?|Yellow|Green|Pink|White
+!!What is three goals by one player called?|A hat-trick|A triple play|A trifecta|A grand slam
+!!Which swimmer won 8 golds in Beijing 2008?|Michael Phelps|Ian Thorpe|Mark Spitz|Ryan Lochte
+!!!Where were the first modern Olympics held in 1896?|Athens|Paris|London|Rome
+!!!Which martial art’s name means “gentle way”?|Judo|Karate|Aikido|Taekwondo
+!!!How many holes is a full round of golf?|18|9|12|24
+!!!Which sport uses a shuttlecock?|Badminton|Squash|Pickleball|Croquet
+!!!Which sport is known in Iran as “koshti”?|Wrestling|Polo|Archery|Weightlifting
+!!!Which country do the All Blacks play for?|New Zealand|Australia|South Africa|Wales
+!!!What is zero called in tennis?|Love|Nil|Duck|Blank
+!!!In which sport is the Stanley Cup won?|Ice hockey|Baseball|Basketball|Curling
+!!!!Which sport is played on horseback with mallets?|Polo|Jousting|Croquet|Buzkashi
+!!!!How many squares are on a chessboard?|64|81|72|100
+!!!!Which country invented taekwondo?|Korea|China|Japan|Thailand
+!!!!What does a black-and-white checkered flag mean?|The race is over|Danger|Slow down|Last lap
+!!!!Which sport has a scrum?|Rugby|Hockey|Water polo|Handball
+!!!!In darts, what is the highest score with one dart?|60|50|40|100
+#past History
+Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn
+Which country built the pyramids of Giza?|Egypt|Mexico|Greece|Iraq
+Which English king had six wives?|Henry VIII|Richard III|Charles I|George V
+Which wall fell in 1989?|Berlin Wall|Great Wall|Hadrian’s Wall|Wall Street
+Which ship hit an iceberg in 1912?|Titanic|Mayflower|Bismarck|Santa Maria
+In what year did World War II end?|1945|1918|1939|1950
+!Who was the first president of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+!Which empire did Augustus rule?|Roman|Ottoman|Persian|Mongol
+!Which French queen lost her head in 1793?|Marie Antoinette|Joséphine|Joan of Arc|Catherine
+!Which city was buried by Mount Vesuvius?|Pompeii|Carthage|Troy|Sparta
+!Who led India’s nonviolent fight for independence?|Mahatma Gandhi|Nehru|Mandela|Tagore
+!Which country gave the Statue of Liberty to the USA?|France|Britain|Italy|Spain
+!Nelson Mandela was president of which country?|South Africa|Kenya|Ghana|Zimbabwe
+!Who sailed to the Americas in 1492?|Columbus|Magellan|Vasco da Gama|Drake
+!!Which island was Napoleon’s last exile?|Saint Helena|Elba|Corsica|Malta
+!!Which queen of Egypt loved Mark Antony?|Cleopatra|Nefertiti|Hatshepsut|Nefertari
+!!In which year did World War I begin?|1914|1912|1916|1918
+!!Who founded the Mongol Empire?|Genghis Khan|Kublai Khan|Attila|Tamerlane
+!!Which Persian king freed the captives of Babylon?|Cyrus the Great|Darius|Xerxes|Shapur
+!!Which country had a revolution led by Lenin?|Russia|China|Cuba|Poland
+!!Who gave the “I Have a Dream” speech?|Martin Luther King Jr.|Malcolm X|John F. Kennedy|Barack Obama
+!!Which war was fought between the North and South of the USA?|The Civil War|War of 1812|Vietnam War|Seven Years’ War
+!!!Which city was once called Constantinople?|Istanbul|Athens|Cairo|Izmir
+!!!Who was the first woman to win a Nobel Prize?|Marie Curie|Mother Teresa|Ada Lovelace|Bertha von Suttner
+!!!Which ancient road linked China and the Mediterranean?|Silk Road|Spice Way|Amber Road|Royal Road
+!!!The Magna Carta was sealed in which country?|England|France|Italy|Germany
+!!!Who conquered Persia in 330 BC?|Alexander the Great|Julius Caesar|Hannibal|Attila
+!!!Which wonder stood in the city of Rhodes?|The Colossus|The Lighthouse|Hanging Gardens|Temple of Artemis
+!!!Which disease was called the Black Death?|Plague|Cholera|Smallpox|Typhus
+!!!Who was the British leader for most of World War II?|Winston Churchill|Chamberlain|Attlee|Thatcher
+!!!!Which Persian palace city did Alexander burn?|Persepolis|Babylon|Isfahan|Tabriz
+!!!!Which civilization built Machu Picchu?|Inca|Maya|Aztec|Olmec
+!!!!Who was the first person in space?|Yuri Gagarin|Alan Shepard|Neil Armstrong|Valentina Tereshkova
+!!!!The Rosetta Stone helped us read what?|Hieroglyphs|Cuneiform|Runes|Linear A
+!!!!Which treaty officially ended World War I with Germany?|Versailles|Vienna|Paris 1763|Westphalia
+!!!!Who was emperor when Rome burned in AD 64?|Nero|Augustus|Caligula|Trajan
+#geo World Map
+What is the capital of France?|Paris|Lyon|Rome|Nice
+Which is the largest ocean?|Pacific|Atlantic|Indian|Arctic
+Which country is shaped like a boot?|Italy|Greece|Portugal|Japan
+Which continent is Egypt in?|Africa|Asia|Europe|South America
+In which country is the Taj Mahal?|India|Pakistan|Iran|Turkey
+Which country has a red maple leaf on its flag?|Canada|Lebanon|Peru|Austria
+!What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth
+!Which is the longest river in South America?|Amazon|Paraná|Orinoco|Nile
+!Which country has the most people?|India|China|USA|Indonesia
+!What is the tallest mountain above sea level?|Everest|K2|Kilimanjaro|Denali
+!Which desert covers much of North Africa?|Sahara|Gobi|Kalahari|Atacama
+!In which city is the Colosseum?|Rome|Athens|Naples|Paris
+!What is the capital of Turkey?|Ankara|Istanbul|Izmir|Antalya
+!Which country is home to Machu Picchu?|Peru|Chile|Bolivia|Mexico
+!!What is the capital of Canada?|Ottawa|Toronto|Montreal|Vancouver
+!!Which is the smallest country in the world?|Vatican City|Monaco|San Marino|Malta
+!!Which river runs through London?|Thames|Seine|Danube|Avon
+!!Which country has the city of Marrakesh?|Morocco|Tunisia|Egypt|Algeria
+!!Which sea lies north of Iran?|Caspian Sea|Black Sea|Red Sea|Aral Sea
+!!What is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo|Salvador
+!!Mount Fuji is in which country?|Japan|China|South Korea|Philippines
+!!Which two continents does Istanbul sit on?|Europe and Asia|Asia and Africa|Europe and Africa|Asia and Oceania
+!!!What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Hamilton
+!!!Which is the largest island in the world?|Greenland|Borneo|Madagascar|Iceland
+!!!Which country has the longest coastline?|Canada|Russia|Australia|Indonesia
+!!!Which is the deepest lake in the world?|Baikal|Superior|Victoria|Tanganyika
+!!!Petra, the rose-red city, is in which country?|Jordan|Egypt|Syria|Lebanon
+!!!Addis Ababa is the capital of which country?|Ethiopia|Kenya|Ghana|Senegal
+!!!What is the highest mountain in Iran?|Damavand|Alvand|Sabalan|Dena
+!!!Which city is called the City of Canals in Italy?|Venice|Genoa|Turin|Verona
+!!!!What is the capital of Kazakhstan?|Astana|Almaty|Tashkent|Bishkek
+!!!!Which country has the most time zones, with territories?|France|Russia|USA|China
+!!!!Which strait separates Iran and Oman?|Hormuz|Gibraltar|Bosphorus|Malacca
+!!!!What is the driest non-polar desert?|Atacama|Sahara|Gobi|Namib
+!!!!Which river passes through ten countries in Europe?|Danube|Rhine|Volga|Elbe
+!!!!What is the only country that borders Portugal?|Spain|France|Morocco|Andorra
+#animal Animals
+What is a baby cat called?|Kitten|Puppy|Cub|Calf
+Which animal has a trunk?|Elephant|Giraffe|Lion|Camel
+How many legs does a spider have?|8|6|10|12
+Which bird can’t fly but swims very well?|Penguin|Eagle|Parrot|Sparrow
+What is the fastest land animal?|Cheetah|Lion|Horse|Ostrich
+Which animal carries its baby in a pouch?|Kangaroo|Zebra|Monkey|Bear
+!What do pandas mostly eat?|Bamboo|Fish|Berries|Honey
+!What is the largest animal on Earth?|Blue whale|Elephant|Giant squid|Whale shark
+!What is a group of wolves called?|A pack|A herd|A school|A flock
+!Which animal is known for building dams?|Beaver|Otter|Badger|Duck
+!Which bird is a symbol of peace?|Dove|Owl|Swan|Crow
+!How many humps does a Bactrian camel have?|2|1|3|0
+!What is a female horse called?|Mare|Ewe|Doe|Sow
+!Which insect turns from a caterpillar?|Butterfly|Beetle|Dragonfly|Bee
+!!How many hearts does an octopus have?|3|1|2|8
+!!Which mammal can truly fly?|Bat|Flying squirrel|Sugar glider|Lemur
+!!What is the tallest animal?|Giraffe|Elephant|Ostrich|Moose
+!!Which striped animal lives in herds on the savanna?|Zebra|Panda|Skunk|Badger
+!!What do you call a group of lions?|A pride|A pack|A gang|A troop
+!!Which bird lays the largest egg?|Ostrich|Emu|Eagle|Albatross
+!!Koalas eat the leaves of which tree?|Eucalyptus|Bamboo|Acacia|Oak
+!!Which fish can puff itself into a ball?|Pufferfish|Clownfish|Seahorse|Eel
+!!!Among seahorses, who carries the babies?|The male|The female|Both|Neither
+!!!Which bird can fly backward?|Hummingbird|Swallow|Kingfisher|Falcon
+!!!What color is a polar bear’s skin?|Black|White|Pink|Grey
+!!!What is the fastest bird in a dive?|Peregrine falcon|Golden eagle|Swift|Osprey
+!!!Which big cat survives in Iran in tiny numbers?|Asiatic cheetah|Jaguar|Snow lion|Puma
+!!!What is a baby kangaroo called?|Joey|Kit|Pup|Fawn
+!!!Which animal’s fingerprints look very like ours?|Koala|Raccoon|Sloth|Panda
+!!!What do you call a group of crows?|A murder|A gossip|A storm|A choir
+!!!!Which mammals lay eggs?|Platypus and echidna|Bat and mole|Otter and beaver|Sloth and anteater
+!!!!How many stomach chambers does a cow have?|4|2|3|1
+!!!!Which animal has the longest pregnancy on land?|Elephant|Giraffe|Rhino|Camel
+!!!!What color is an octopus’s blood?|Blue|Red|Green|Clear
+!!!!Which bird shares its name with a fruit?|Kiwi|Finch|Robin|Heron
+!!!!What do you call animals active at dawn and dusk?|Crepuscular|Nocturnal|Diurnal|Dormant
+#science Science
+What do plants need from the sun?|Light|Sound|Salt|Wind
+What is frozen water called?|Ice|Steam|Fog|Dew
+Which force pulls things to the ground?|Gravity|Magnetism|Friction|Wind
+What do we breathe in to stay alive?|Oxygen|Helium|Neon|Smoke
+What does a thermometer measure?|Temperature|Weight|Speed|Distance
+Which metal is attracted to a magnet?|Iron|Gold|Copper|Silver
+!What is the chemical formula of water?|H₂O|CO₂|O₂|NaCl
+!At what °C does water boil at sea level?|100|90|120|80
+!Who came up with the theory of relativity?|Albert Einstein|Isaac Newton|Galileo|Nikola Tesla
+!Which gas do plants take in from the air?|Carbon dioxide|Oxygen|Hydrogen|Helium
+!What is the hardest natural material?|Diamond|Iron|Quartz|Marble
+!Which scientist is linked to a falling apple?|Isaac Newton|Darwin|Einstein|Pasteur
+!What is the center of an atom called?|Nucleus|Electron|Core|Shell
+!Which metal is liquid at room temperature?|Mercury|Lead|Tin|Zinc
+!!What is the chemical symbol for gold?|Au|Ag|Go|Gd
+!!Who wrote On the Origin of Species?|Charles Darwin|Gregor Mendel|Louis Pasteur|Carl Linnaeus
+!!Which is the lightest element?|Hydrogen|Helium|Oxygen|Carbon
+!!What do we call animals without a backbone?|Invertebrates|Mammals|Reptiles|Amphibians
+!!Which travels faster?|Light|Sound|A bullet|A jet plane
+!!What is table salt’s chemical name?|Sodium chloride|Calcium oxide|Potassium iodide|Sulfur
+!!What does DNA carry?|Genetic information|Oxygen|Electricity|Heat
+!!Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Marie Curie|Robert Koch
+!!!What gas makes up most of the air?|Nitrogen|Oxygen|Carbon dioxide|Argon
+!!!What is the pH of pure water?|7|0|5|14
+!!!Who arranged the first widely used periodic table?|Mendeleev|Bohr|Curie|Lavoisier
+!!!What unit measures electrical resistance?|Ohm|Volt|Watt|Ampere
+!!!What is the study of fossils called?|Paleontology|Archaeology|Geology|Zoology
+!!!Which colour of visible light has the longest wavelength?|Red|Blue|Green|Violet
+!!!What is the powerhouse of the cell?|Mitochondrion|Nucleus|Ribosome|Membrane
+!!!What is absolute zero in °C?|About −273|About −100|About −500|0
+!!!!Which element has the symbol K?|Potassium|Krypton|Calcium|Phosphorus
+!!!!What is the most abundant element in the universe?|Hydrogen|Oxygen|Carbon|Iron
+!!!!Which two elements did Marie Curie discover?|Polonium and radium|Gold and lead|Neon and argon|Uranium and iron
+!!!!What do you call a solid turning straight into gas?|Sublimation|Melting|Condensation|Evaporation
+!!!!Who drew up the three laws of planetary motion?|Kepler|Copernicus|Halley|Hubble
+!!!!Whose book gave algebra its name?|Al-Khwarizmi|Avicenna|Omar Khayyam|Al-Biruni
+#space Space
+Which planet do we live on?|Earth|Mars|Venus|Saturn
+What does the Earth go around?|The Sun|The Moon|Mars|Jupiter
+Which planet is called the Red Planet?|Mars|Venus|Mercury|Neptune
+Which planet is famous for its rings?|Saturn|Mars|Earth|Venus
+What is the Sun?|A star|A planet|A moon|A comet
+What do astronauts wear outside their ship?|A spacesuit|A raincoat|A wetsuit|Armor
+!Which is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth
+!Which planet is closest to the Sun?|Mercury|Venus|Mars|Earth
+!What is our galaxy called?|The Milky Way|Andromeda|Orion|The Big Dipper
+!How long does the Earth take to go around the Sun?|About 365 days|About 30 days|24 hours|About 100 days
+!What was the first animal to orbit the Earth?|A dog|A monkey|A cat|A mouse
+!Who followed Neil Armstrong onto the Moon?|Buzz Aldrin|Michael Collins|Yuri Gagarin|John Glenn
+!What causes the tides, more than anything else?|The Moon|The wind|Mars|Whales
+!How many planets are in the solar system?|8|9|7|10
+!!Which planet is the hottest?|Venus|Mercury|Mars|Jupiter
+!!Which dwarf planet lost its planet title in 2006?|Pluto|Ceres|Eris|Haumea
+!!What is a shooting star?|A meteor|A dying star|A satellite|A comet’s tail
+!!What do we call it when the Moon hides the Sun?|Solar eclipse|Lunar eclipse|Equinox|New year
+!!Which space telescope was launched in 1990?|Hubble|Kepler|James Webb|Spitzer
+!!Which mission put the first people on the Moon?|Apollo 11|Apollo 13|Gemini 4|Sputnik 1
+!!What pulls in even light?|A black hole|A comet|A nebula|A moon
+!!Which planet spins almost on its side?|Uranus|Neptune|Mars|Saturn
+!!!How long does sunlight take to reach the Earth?|About 8 minutes|About 8 seconds|About 1 hour|About 1 day
+!!!Which is the largest volcano in the solar system?|Olympus Mons|Mauna Loa|Vesuvius|Maxwell Montes
+!!!Which planet is named after the Roman god of the sea?|Neptune|Mercury|Mars|Jupiter
+!!!What was the first artificial satellite?|Sputnik 1|Explorer 1|Vostok 1|Telstar
+!!!What is the nearest large galaxy to ours?|Andromeda|Sombrero|Whirlpool|Pinwheel
+!!!Which rover landed on Mars in 2021?|Perseverance|Curiosity|Opportunity|Spirit
+!!!Which constellation is known as the Hunter?|Orion|Leo|Cygnus|Lyra
+!!!What was the name of the first dog in orbit?|Laika|Belka|Strelka|Rex
+!!!!Who was the first woman in space?|Valentina Tereshkova|Sally Ride|Mae Jemison|Svetlana Savitskaya
+!!!!Which moon of Saturn has a thick atmosphere?|Titan|Europa|Io|Mimas
+!!!!Which probe is the farthest from the Earth?|Voyager 1|Pioneer 10|Cassini|New Horizons
+!!!!On which planet is a day longer than its year?|Venus|Mars|Jupiter|Neptune
+!!!!Who first pointed a telescope at Jupiter’s four big moons?|Galileo|Newton|Copernicus|Herschel
+!!!!What is the edge of a black hole called?|Event horizon|Corona|Umbra|Zenith
+#books Books
+Who wrote Romeo and Juliet?|Shakespeare|Dickens|Tolstoy|Homer
+What school does Harry Potter go to?|Hogwarts|Narnia|Rivendell|Neverland
+Which girl falls down a rabbit hole?|Alice|Dorothy|Wendy|Heidi
+Which detective lives at 221B Baker Street?|Sherlock Holmes|Hercule Poirot|Miss Marple|Columbo
+Which bear loves honey and lives in a wood?|Winnie-the-Pooh|Paddington|Baloo|Yogi
+Who is Peter Pan’s enemy?|Captain Hook|Long John Silver|Scar|Sauron
+!Who wrote the Harry Potter books?|J.K. Rowling|Roald Dahl|Enid Blyton|C.S. Lewis
+!Which book has a prince from a tiny planet?|The Little Prince|Dune|Momo|Peter Pan
+!Who created Hercule Poirot?|Agatha Christie|Arthur Conan Doyle|Dan Brown|Stephen King
+!Who wrote The Lord of the Rings?|J.R.R. Tolkien|C.S. Lewis|George R.R. Martin|Terry Pratchett
+!What is the captain hunting in Moby-Dick?|A white whale|A shark|A giant squid|A pirate
+!Which monster was made by Victor in Mary Shelley’s book?|Frankenstein’s creature|Dracula|The Mummy|Mr. Hyde
+!Who wrote Oliver Twist?|Charles Dickens|Mark Twain|Oscar Wilde|Jane Austen
+!How many musketeers are in the title of Dumas’s book?|3|4|5|7
+!!Who wrote Pride and Prejudice?|Jane Austen|Emily Brontë|Virginia Woolf|George Eliot
+!!Who wrote 1984?|George Orwell|Aldous Huxley|Ray Bradbury|H.G. Wells
+!!Which Spanish hero attacks windmills?|Don Quixote|Zorro|El Cid|Don Juan
+!!Who tells the tales in One Thousand and One Nights?|Scheherazade|Aladdin|Sinbad|Jasmine
+!!Who wrote War and Peace?|Leo Tolstoy|Dostoevsky|Chekhov|Pushkin
+!!Who wrote The Old Man and the Sea?|Ernest Hemingway|John Steinbeck|Jack London|F. Scott Fitzgerald
+!!Which book by Exupéry says the essential is invisible?|The Little Prince|Night Flight|Candide|Emile
+!!Whose servant is Passepartout?|Phileas Fogg|Captain Nemo|Sherlock Holmes|Ivanhoe
+!!!Who wrote One Hundred Years of Solitude?|Gabriel García Márquez|Isabel Allende|Borges|Pablo Neruda
+!!!Which poet wrote the Divine Comedy?|Dante|Petrarch|Virgil|Boccaccio
+!!!Who wrote The Metamorphosis, about a man turned insect?|Franz Kafka|Albert Camus|Thomas Mann|Hermann Hesse
+!!!Which Persian poet is a bestseller in English today?|Rumi|Attar|Nezami|Rudaki
+!!!Who wrote The Picture of Dorian Gray?|Oscar Wilde|Henry James|Bram Stoker|H.G. Wells
+!!!Who wrote Crime and Punishment?|Dostoevsky|Tolstoy|Gogol|Turgenev
+!!!In which language did Homer write?|Greek|Latin|Persian|Hebrew
+!!!Which Khayyam work did FitzGerald make famous?|The Rubaiyat|The Masnavi|The Gulistan|The Divan
+!!!!Who wrote the Shahnameh, the Persian Book of Kings?|Ferdowsi|Saadi|Hafez|Rumi
+!!!!Which novel opens with “Call me Ishmael”?|Moby-Dick|Robinson Crusoe|Treasure Island|Lord Jim
+!!!!Who wrote Persepolis, the graphic memoir?|Marjane Satrapi|Azar Nafisi|Zadie Smith|Shirin Ebadi
+!!!!Who wrote Things Fall Apart?|Chinua Achebe|Wole Soyinka|Ben Okri|Teju Cole
+!!!!In which Shakespeare play is “To be, or not to be”?|Hamlet|Macbeth|Othello|King Lear
+!!!!What was George Eliot’s real first name?|Mary Ann|George|Charlotte|Anne
+#art Art
+Who painted the Mona Lisa?|Leonardo da Vinci|Picasso|Van Gogh|Monet
+What do you get if you mix blue and yellow?|Green|Purple|Orange|Brown
+What do you get if you mix red and white?|Pink|Orange|Purple|Grey
+Which painter cut his own ear?|Van Gogh|Picasso|Monet|Dalí
+In which city is the Louvre?|Paris|London|Rome|Madrid
+What is folding paper into shapes called?|Origami|Collage|Mosaic|Graffiti
+!Who painted The Starry Night?|Van Gogh|Cézanne|Monet|Munch
+!Who painted the ceiling of the Sistine Chapel?|Michelangelo|Raphael|Leonardo|Botticelli
+!Which Mexican painter is known for self-portraits?|Frida Kahlo|Diego Rivera|Georgia O’Keeffe|Tamara de Lempicka
+!Who painted melting clocks?|Salvador Dalí|René Magritte|Joan Miró|Pablo Picasso
+!What was Pablo Picasso’s home country?|Spain|Italy|Portugal|Mexico
+!Which colors are the primary colors of paint?|Red, yellow, blue|Green, blue, red|Black, white, red|Orange, green, pink
+!Which artist made soup cans famous?|Andy Warhol|Jackson Pollock|Keith Haring|Banksy
+!What is a picture made of tiny tiles called?|A mosaic|A fresco|A sketch|A mural
+!!Who painted The Scream?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+!!Who is famous for painting water lilies?|Claude Monet|Renoir|Degas|Manet
+!!Which street artist shredded a picture at auction?|Banksy|Basquiat|Obey|Invader
+!!Who carved the statue of David in Florence?|Michelangelo|Donatello|Bernini|Rodin
+!!Who painted Girl with a Pearl Earring?|Vermeer|Rembrandt|Rubens|Van Eyck
+!!Which architect designed the Sagrada Família?|Antoni Gaudí|Le Corbusier|Frank Gehry|Renzo Piano
+!!Which city has the Uffizi Gallery?|Florence|Venice|Rome|Milan
+!!Who made the sculpture The Thinker?|Auguste Rodin|Henry Moore|Giacometti|Brancusi
+!!!Who painted Guernica?|Pablo Picasso|Joan Miró|Goya|Velázquez
+!!!Which art movement did Monet help start?|Impressionism|Cubism|Surrealism|Baroque
+!!!What is painting on wet plaster called?|Fresco|Tempera|Gouache|Batik
+!!!Who painted The Birth of Venus?|Botticelli|Titian|Raphael|Caravaggio
+!!!Who made The Great Wave off Kanagawa?|Hokusai|Hiroshige|Utamaro|Kurosawa
+!!!Who painted The Kiss, covered in gold?|Gustav Klimt|Marc Chagall|Matisse|Modigliani
+!!!Which museum is in Saint Petersburg?|The Hermitage|The Prado|The Met|The Tate
+!!!Which painter is known for drips and splashes?|Jackson Pollock|Mark Rothko|Mondrian|Kandinsky
+!!!!Who painted The Night Watch?|Rembrandt|Vermeer|Frans Hals|Rubens
+!!!!Who designed the glass pyramid at the Louvre?|I. M. Pei|Zaha Hadid|Norman Foster|Jean Nouvel
+!!!!Which German school of design opened in 1919?|Bauhaus|Art Nouveau|De Stijl|Memphis
+!!!!Who painted Las Meninas?|Velázquez|Goya|El Greco|Murillo
+!!!!Which city is home to blue-tiled Naqsh-e Jahan Square?|Isfahan|Shiraz|Samarkand|Istanbul
+!!!!What does “chiaroscuro” play with?|Light and dark|Hot and cold|Old and new|Big and small
+#tales Myths
+Who loses a glass slipper?|Cinderella|Snow White|Rapunzel|Belle
+How many dwarfs live with Snow White?|7|5|6|8
+Whose nose grows when he lies?|Pinocchio|Peter Pan|Aladdin|Shrek
+What does Aladdin rub to call the genie?|A lamp|A ring|A stone|A bell
+Who climbs a beanstalk?|Jack|Hansel|Tom Thumb|Robin
+What does Red Riding Hood meet in the forest?|A wolf|A bear|A fox|A dragon
+!Who is the king of the Greek gods?|Zeus|Hades|Apollo|Ares
+!Which creature turns to stone in sunlight?|A troll|A fairy|A mermaid|A unicorn
+!What grows long enough to climb in Rapunzel’s tower?|Her hair|A vine|Her dress|A ladder
+!What did the Greeks hide in at Troy?|A wooden horse|A big ship|A cave|A tower
+!Which god carries a hammer?|Thor|Loki|Odin|Mars
+!What kind of house does the wolf fail to blow down?|Brick|Straw|Sticks|Paper
+!Who stole from the rich to give to the poor?|Robin Hood|King Arthur|Zorro|William Tell
+!What hair did Medusa have?|Snakes|Feathers|Fire|Seaweed
+!!Whose heel was his weak spot?|Achilles|Hector|Hercules|Odysseus
+!!What was King Arthur’s sword called?|Excalibur|Durendal|Sting|Mjölnir
+!!Everything King Midas touched turned to what?|Gold|Stone|Ice|Dust
+!!Who opened the box that let out all evils?|Pandora|Helen|Athena|Circe
+!!Who flew too close to the Sun?|Icarus|Perseus|Orpheus|Theseus
+!!Which half-man, half-bull lived in a maze?|Minotaur|Centaur|Cyclops|Griffin
+!!Who is the Greek goddess of love?|Aphrodite|Hera|Athena|Artemis
+!!Which bird rises from its own ashes?|Phoenix|Griffin|Roc|Harpy
+!!!Which wise bird of Persian myth raised Zal?|Simurgh|Phoenix|Garuda|Roc
+!!!Who is the Egyptian god with a jackal’s head?|Anubis|Horus|Ra|Osiris
+!!!Which wizard advised King Arthur?|Merlin|Gandalf|Prospero|Saruman
+!!!Who tricks the Cyclops in the Odyssey?|Odysseus|Achilles|Ajax|Jason
+!!!Who held up the sky in Greek myth?|Atlas|Prometheus|Cronus|Poseidon
+!!!Who gave fire to humans in Greek myth?|Prometheus|Hermes|Hephaestus|Apollo
+!!!Who wrote The Ugly Duckling?|Hans Christian Andersen|The Brothers Grimm|Charles Perrault|Aesop
+!!!Who was raised by a wolf with his twin, Remus?|Romulus|Aeneas|Mowgli|Tarquin
+!!!!Which hero of the Shahnameh kills his own son?|Rostam|Siavash|Esfandiar|Kaveh
+!!!!What is Thor’s hammer called?|Mjölnir|Gungnir|Gram|Bifröst
+!!!!What is the name of the three-headed dog of the underworld?|Cerberus|Fenrir|Argos|Charon
+!!!!Who guards the Greek river of the dead with a boat?|Charon|Hades|Morpheus|Triton
+!!!!Which elephant-headed god is worshipped in India?|Ganesha|Vishnu|Shiva|Hanuman
+!!!!What did Jason and the Argonauts look for?|The Golden Fleece|The Holy Grail|Atlantis|El Dorado
+#body Human Body
+How many fingers are on two hands?|10|8|12|5
+What pumps blood around the body?|The heart|The lungs|The liver|The stomach
+Which part of the body do you smell with?|The nose|The ear|The tongue|The chin
+What covers the whole body?|Skin|Hair|Nails|Muscle
+Where is your kneecap?|In the leg|In the arm|In the neck|In the back
+What do we lose first as children?|Baby teeth|Hair|Nails|Eyebrows
+!What is the largest organ of the body?|The skin|The liver|The brain|The heart
+!Which organ do we think with?|The brain|The kidney|The spleen|The heart
+!How many teeth does a full adult mouth have?|32|28|30|36
+!Which organs clean the blood and make urine?|Kidneys|Lungs|Tonsils|Eyes
+!What carries oxygen in the blood?|Red cells|White cells|Platelets|Plasma
+!Which part of the eye has its color?|Iris|Pupil|Lens|Retina
+!What do bones need plenty of?|Calcium|Iron|Sugar|Salt
+!What is the usual body temperature in °C?|About 37|About 35|About 40|About 30
+!!How many bones does an adult have?|206|180|250|312
+!!Where is the smallest bone in the body?|In the ear|In the hand|In the nose|In the foot
+!!Which is the longest bone?|Thigh bone|Shin bone|Upper arm|Spine
+!!Which blood type can be given to nearly everyone?|O negative|AB positive|A positive|B negative
+!!What makes a sneeze useful?|Clears the nose|Warms the lungs|Rests the heart|Cools the brain
+!!Which vitamin does skin make in sunlight?|Vitamin D|Vitamin C|Vitamin A|Vitamin B12
+!!What connects muscles to bones?|Tendons|Nerves|Veins|Cartilage
+!!Where are the biceps?|In the upper arm|In the thigh|In the back|In the calf
+!!!Which organ makes insulin?|Pancreas|Liver|Kidney|Spleen
+!!!How many chambers does the heart have?|4|2|3|6
+!!!What is the medical name for the collarbone?|Clavicle|Scapula|Sternum|Femur
+!!!What gives skin its color?|Melanin|Keratin|Insulin|Collagen
+!!!What are nails and hair made of?|Keratin|Calcium|Collagen|Enamel
+!!!What is the hardest substance in the body?|Tooth enamel|Bone|Nail|Cartilage
+!!!Which part of the brain helps with balance?|Cerebellum|Frontal lobe|Hippocampus|Amygdala
+!!!What is a hiccup caused by?|The diaphragm|The heart|The tongue|The liver
+!!!!Which is the largest artery?|Aorta|Carotid|Jugular|Femoral
+!!!!How many bones are babies born with, roughly?|About 300|About 206|About 100|About 500
+!!!!What is the voice box called?|Larynx|Pharynx|Trachea|Uvula
+!!!!Which bone is not joined to any other bone?|Hyoid|Patella|Sternum|Coccyx
+!!!!What is the study of the heart called?|Cardiology|Neurology|Oncology|Nephrology
+!!!!Which Persian doctor wrote The Canon of Medicine?|Avicenna|Al-Khwarizmi|Rumi|Omar Khayyam
+#tech Tech and Games
+Which company makes the iPhone?|Apple|Samsung|Nokia|Sony
+What do you click to go to another web page?|A link|A battery|A cable|A speaker
+Which fruit is the logo of a phone company?|Apple|Orange slice|Pear|Banana
+Which plumber wears a red cap in video games?|Mario|Luigi|Sonic|Link
+What animal gives its name to a computer pointer tool?|Mouse|Cat|Rat|Snake
+Which bird was on the old Twitter logo?|A blue bird|An owl|A parrot|A crow
+!Who co-founded Microsoft?|Bill Gates|Steve Jobs|Elon Musk|Jeff Bezos
+!What color is Pac-Man?|Yellow|Red|Blue|Green
+!In which game do you mine blocks and avoid Creepers?|Minecraft|Tetris|Roblox|Fortnite
+!Which game drops falling blocks to fill rows?|Tetris|Pong|Snake|Doom
+!What does “www” stand for?|World Wide Web|World Web Work|Wide World Web|Web With Words
+!Which hedgehog is Sega’s hero?|Sonic|Tails|Knuckles|Crash
+!Who started Facebook?|Mark Zuckerberg|Jack Dorsey|Larry Page|Tim Cook
+!Which company makes the PlayStation?|Sony|Nintendo|Microsoft|Sega
+!!Who invented the World Wide Web?|Tim Berners-Lee|Bill Gates|Alan Turing|Steve Wozniak
+!!What does USB carry between devices?|Data and power|Only sound|Only light|Radio waves
+!!What does CPU stand for?|Central Processing Unit|Core Power Unit|Computer Print Unit|Central Page Unit
+!!Which company owns YouTube?|Google|Meta|Amazon|Apple
+!!In which country was Nintendo founded?|Japan|South Korea|USA|China
+!!What is the princess in the Mario games called?|Peach|Zelda|Daphne|Aurora
+!!In Pokémon, what type is Pikachu?|Electric|Fire|Water|Grass
+!!How many bits are in a byte?|8|4|16|10
+!!!Who is called the first computer programmer?|Ada Lovelace|Grace Hopper|Alan Turing|Charles Babbage
+!!!Which code-breaking machine did Turing help defeat?|Enigma|Colossus|ENIAC|Deep Blue
+!!!What is the hero of The Legend of Zelda called?|Link|Zelda|Ganon|Epona
+!!!Which country was Tetris made in?|Soviet Union|Japan|USA|Poland
+!!!Which computer beat Kasparov at chess in 1997?|Deep Blue|AlphaGo|Watson|HAL 9000
+!!!What was the first product sold on Amazon?|Books|Shoes|Toys|Music players
+!!!What does Wi-Fi use to send data?|Radio waves|Sound waves|X-rays|Wires
+!!!Which year did the first iPhone go on sale?|2007|2005|2009|2003
+!!!!What does HTML describe?|Web pages|Hard drives|Phone calls|Batteries
+!!!!Which early video game was digital table tennis?|Pong|Breakout|Asteroids|Space Invaders
+!!!!What animal is the Linux mascot?|Penguin|Fox|Elephant|Gnu
+!!!!What is 1010 in binary equal to?|10|5|12|8
+!!!!Which program beat Go champion Lee Sedol in 2016?|AlphaGo|Stockfish|Deep Blue|Siri
+!!!!Bluetooth is named after a king of which land?|Denmark|Scotland|Poland|France
+#words Words
+What is the opposite of “ancient”?|Modern|Old|Heavy|Quiet
+What is a word that means the same as another?|Synonym|Antonym|Vowel|Rhyme
+How many letters are in the English alphabet?|26|24|28|30
+What do you call a baby sheep?|Lamb|Kid|Calf|Foal
+Which word rhymes with “moon”?|Spoon|Man|Star|Mean
+What is the plural of “mouse”?|Mice|Mouses|Meese|Mousies
+!Which language does “ciao” come from?|Italian|Spanish|French|Greek
+!If you “spill the beans”, what do you do?|Tell a secret|Make a mess|Lose money|Cook dinner
+!What do you call a word that reads the same backward?|Palindrome|Anagram|Acronym|Idiom
+!If something is “a piece of cake”, it is what?|Easy|Sweet|Late|Expensive
+!Which language does “karaoke” come from?|Japanese|Korean|Hawaiian|Chinese
+!What does “RSVP” ask you to do?|Reply|Bring food|Arrive early|Dress up
+!What does a “cold feet” person feel?|Nervous|Sleepy|Angry|Hungry
+!“Kindergarten” comes from which language?|German|Dutch|Danish|Swedish
+!!The words “pajamas” and “bazaar” come from which language?|Persian|Turkish|Arabic|Greek
+!!What does “déjà vu” literally mean?|Already seen|Good view|Once more|Bad dream
+!!What is the fear of spiders called?|Arachnophobia|Claustrophobia|Acrophobia|Hydrophobia
+!!If you are “under the weather”, how are you?|Ill|Wet|Lost|Happy
+!!What does “hakuna matata” mean?|No worries|Good morning|Be strong|Let’s eat
+!!Which word means fear of small spaces?|Claustrophobia|Agoraphobia|Acrophobia|Xenophobia
+!!What does “bon appétit” wish you?|Enjoy your meal|Good night|Good luck|Safe travels
+!!Which language gave English the word “robot”?|Czech|Russian|German|Polish
+!!!What does “carpe diem” mean?|Seize the day|Time flies|Know yourself|Love wins
+!!!Which Persian word is behind “checkmate”?|Shah|Vizier|Rook|Sultan
+!!!What does the prefix “tele-” mean?|Far|Fast|Sound|Wire
+!!!“Paradise” goes back to an old Persian word for what?|A walled garden|A river|A palace|A mountain
+!!!What is a word for loving books?|Bibliophile|Philatelist|Audiophile|Oenophile
+!!!What do you call a phrase like “deafening silence”?|Oxymoron|Simile|Pun|Cliché
+!!!“Safari” means what in Swahili?|Journey|Lion|Hunt|Camp
+!!!Which language has the most native speakers?|Mandarin Chinese|English|Spanish|Hindi
+!!!!What is a word made from initials, like NASA?|Acronym|Synonym|Homonym|Eponym
+!!!!What does “schadenfreude” mean?|Joy at others’ bad luck|Homesickness|Love of nature|Fear of failure
+!!!!What does an etymologist study?|Word origins|Insects|Maps|Handwriting
+!!!!“Sandwich” is named after what?|An earl|A baker|A beach|A bread
+!!!!What does the Greek word “philosophy” mean?|Love of wisdom|Search for God|Hard thinking|Long talk
+!!!!Which vowel is the most used letter in English?|E|A|I|O
+#iran Taste of Iran
+What is the capital of Iran?|Tehran|Shiraz|Isfahan|Tabriz
+Which language do most Iranians speak?|Persian|Arabic|Turkish|Urdu
+Which pet is named after Persia?|A cat|A dog|A hamster|A rabbit
+What are Persian artisans famous for weaving?|Carpets|Baskets|Kimonos|Kilts
+Which season does Persian New Year begin?|Spring|Summer|Autumn|Winter
+Which grain is at the heart of a Persian lunch?|Rice|Corn|Oats|Rye
+!What is Persian New Year called?|Nowruz|Yalda|Eid|Diwali
+!What do people jump over before Persian New Year?|Fire|A river|A table|A rope
+!What is the golden crispy crust of Persian rice called?|Tahdig|Kashk|Lavash|Halva
+!Which sea lies south of Iran?|Persian Gulf|Red Sea|Black Sea|Mediterranean
+!Which red spice grows in Iran’s Khorasan?|Saffron|Paprika|Sumac|Chili
+!Iran is the world’s old home of which green nut?|Pistachio|Cashew|Pecan|Macadamia
+!What was Iran called in the West until 1935?|Persia|Babylon|Parthia|Media
+!Kebab koobideh is made from what?|Ground meat|Whole fish|Cheese|Eggplant
+!!Which night do Iranians stay up for with pomegranates?|Yalda|Nowruz|Sizdah Bedar|Mehregan
+!!Which fruit gives fesenjan stew its tang?|Pomegranate|Lemon|Plum|Barberry
+!!What is the unit of money in Iran?|Rial|Dinar|Lira|Rupee
+!!How many “S” items sit on the Nowruz table?|7|5|9|12
+!!Which city has the tomb of the poet Hafez?|Shiraz|Mashhad|Yazd|Qom
+!!What do Iranians do on the 13th day of the new year?|Picnic outdoors|Fast|Paint eggs|Stay silent
+!!Persian is written in which direction?|Right to left|Left to right|Top to bottom|In circles
+!!Which herb stew is often called Iran’s national dish?|Ghormeh sabzi|Fesenjan|Ash reshteh|Dizi
+!!!What is “taarof”?|Polite back-and-forth|A folk dance|A soup|A carpet knot
+!!!Which desert city is famous for its wind towers?|Yazd|Rasht|Tabriz|Ahvaz
+!!!Which hero is the strongman of the Shahnameh?|Rostam|Sohrab|Zahhak|Fereydun
+!!!What is a “samovar” used for?|Making tea|Baking bread|Playing music|Weaving
+!!!How many arches does Isfahan’s Si-o-se-pol bridge have?|33|21|40|50
+!!!Which director made Close-Up and Taste of Cherry?|Abbas Kiarostami|Asghar Farhadi|Jafar Panahi|Majid Majidi
+!!!Which old religion of Iran keeps a sacred fire?|Zoroastrianism|Buddhism|Manichaeism|Mithraism
+!!!Which ancient board game has Persian roots with 24 points?|Backgammon|Go|Checkers|Ludo
+!!!!Who was the first woman to win the Fields Medal?|Maryam Mirzakhani|Emmy Noether|Shirin Ebadi|Maryna Viazovska
+!!!!Whose cylinder of clay is in the British Museum?|Cyrus the Great|Darius|Hammurabi|Xerxes
+!!!!What is the great salt lake in northwest Iran?|Lake Urmia|Lake Van|Lake Hamun|Lake Sevan
+!!!!What is an underground Persian water channel called?|Qanat|Badgir|Caravanserai|Iwan
+!!!!Who won the 2003 Nobel Peace Prize?|Shirin Ebadi|Narges Mohammadi|Malala Yousafzai|Wangari Maathai
+!!!!What does “khoda hafez” mean?|Goodbye|Thank you|Welcome|Cheers
+#nature Nature
+What falls from trees in autumn?|Leaves|Roots|Bark|Branches
+Which flower follows the sun and has tasty seeds?|Sunflower|Tulip|Rose|Lily
+What do you call frozen rain that falls in hard balls?|Hail|Fog|Dew|Mist
+What comes out of a volcano?|Lava|Sand|Oil|Snow
+How many colors do we usually say a rainbow has?|7|5|6|9
+Which plant stores water and has spines?|Cactus|Fern|Ivy|Moss
+!What is the tallest kind of tree?|Coast redwood|Oak|Palm|Pine
+!Which country is famous for tulips and windmills?|Netherlands|Belgium|Denmark|Austria
+!What scale measured earthquakes for decades?|Richter|Beaufort|Celsius|Scoville
+!What do you call a scientist who studies weather?|Meteorologist|Geologist|Botanist|Astronomer
+!What do bees collect from flowers?|Nectar|Dew|Sap|Seeds
+!What is a very long time without rain?|Drought|Flood|Monsoon|Frost
+!Which tree gives acorns?|Oak|Maple|Birch|Willow
+!What is a piece of land with water all around?|Island|Delta|Cape|Valley
+!!What is molten rock under the ground called?|Magma|Lava|Basalt|Ash
+!!What do you call the northern lights in Latin?|Aurora borealis|Aurora australis|Terra nova|Lux aeterna
+!!Which plant catches and eats flies?|Venus flytrap|Orchid|Aloe vera|Lotus
+!!What is a giant sea wave from an earthquake?|Tsunami|Typhoon|Tornado|Tide
+!!Which gem is red and made of corundum?|Ruby|Emerald|Topaz|Amethyst
+!!What does a tree’s ring count tell you?|Its age|Its height|Its kind|Its weight
+!!Which rainforest is called the lungs of the Earth?|Amazon|Congo|Daintree|Borneo
+!!Spring begins with which event?|Equinox|Solstice|Eclipse|Full moon
+!!!Which cloud type brings thunderstorms?|Cumulonimbus|Cirrus|Stratus|Altocumulus
+!!!What is the largest coral reef in the world?|Great Barrier Reef|Belize Reef|Red Sea Reef|Florida Reef
+!!!What pigment makes leaves green?|Chlorophyll|Carotene|Melanin|Hemoglobin
+!!!What hangs from the roof of a cave?|Stalactite|Stalagmite|Geode|Crater
+!!!Which grass can grow almost a meter in a day?|Bamboo|Sugarcane|Wheat|Papyrus
+!!!What fossil material is made from tree resin?|Amber|Jet|Pearl|Coral
+!!!What do we call plants that live only one year?|Annuals|Perennials|Evergreens|Biennials
+!!!What is the lowest shore on Earth’s surface?|Dead Sea|Death Valley|Caspian Sea|Lake Eyre
+!!!!What is the largest single flower in the world?|Rafflesia|Sunflower|Lotus|Hibiscus
+!!!!What is the single ancient supercontinent called?|Pangaea|Atlantis|Eurasia|Laurentia
+!!!!What is the smell of rain on dry earth called?|Petrichor|Ozone|Humus|Musk
+!!!!Which tree species survived from the dinosaur age?|Ginkgo|Oak|Maple|Apple
+!!!!What are the winds near the equator that sailors used?|Trade winds|Jet streams|Westerlies|Sea breezes
+!!!!What is the study of mushrooms called?|Mycology|Botany|Ecology|Entomology
+#life Everyday Stuff
+How many days are in a week?|7|5|6|10
+What do you use to cut paper?|Scissors|A spoon|A comb|Tape
+What color is a stop sign?|Red|Green|Blue|Yellow
+How many minutes are in an hour?|60|50|100|24
+What do you open when it rains?|An umbrella|A fan|A fridge|A tent
+Which shape has three sides?|Triangle|Square|Circle|Star
+!How many cards are in a deck, without jokers?|52|48|54|50
+!Which month has the fewest days?|February|April|June|November
+!What does a sundial use to tell time?|A shadow|Water|Sand|Wind
+!How many sides does a hexagon have?|6|5|8|7
+!What do you call twelve of something?|A dozen|A score|A pair|A gross
+!Which finger traditionally wears a wedding ring?|Ring finger|Thumb|Index finger|Little finger
+!On which side of the road do people drive in the UK?|Left|Right|Both|The middle
+!What are Levi’s famous for?|Jeans|Watches|Shoes|Hats
+!!Who is credited with the practical light bulb?|Thomas Edison|Alexander Bell|James Watt|Henry Ford
+!!What did Alexander Graham Bell patent in 1876?|The telephone|The radio|The camera|The car
+!!How many dots are on a pair of dice in all?|42|36|40|48
+!!Which brothers flew the first powered plane?|Wright|Lumière|Montgolfier|Grimm
+!!What do you call a person who collects stamps?|Philatelist|Botanist|Linguist|Cartographer
+!!Which country did IKEA come from?|Sweden|Norway|Denmark|Finland
+!!What is the birthstone of people born in April?|Diamond|Ruby|Opal|Sapphire
+!!Which toy brick company is Danish?|LEGO|Playmobil|Mattel|Hasbro
+!!!Which car company’s logo has four rings?|Audi|BMW|Toyota|Volvo
+!!!What did Johannes Gutenberg introduce to Europe?|The printing press|Glasses|The clock|Paper money
+!!!What does a cobbler mend?|Shoes|Clocks|Barrels|Hats
+!!!Opposite sides of a die always add up to what?|7|6|8|9
+!!!Which country first used paper money?|China|Egypt|Italy|India
+!!!What does a barometer measure?|Air pressure|Rain|Wind speed|Humidity
+!!!What is the traditional gift for 25 years of marriage?|Silver|Gold|Paper|Pearl
+!!!Post-it notes came from a glue that was too what?|Weak|Strong|Yellow|Expensive
+!!!!Which company was named after a Greek goddess of victory?|Nike|Hermès|Versace|Pandora
+!!!!What was Velcro’s inventor inspired by?|Burrs on his dog|A spider’s web|Gecko feet|A zipper
+!!!!What does a sommelier know best?|Wine|Cheese|Tea|Perfume
+!!!!What was bubble wrap first meant to be?|Wallpaper|A raincoat|A toy|A mattress
+!!!!How many years is a golden wedding anniversary?|50|40|60|25
+!!!!Who invented dynamite and founded famous prizes?|Alfred Nobel|Joseph Pulitzer|James Watt|Rudolf Diesel
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const fa=n=>Number(n).toLocaleString('en-US',{useGrouping:false});
+const sgn=n=>(n<0?'−':'')+fa(Math.abs(n));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem('quickwit.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('quickwit.'+k,JSON.stringify(v))}catch{}}};
+/* Questions: "#id title" opens a category; "!" to "!!!!" mark harder ones; then question|right|wrong|wrong|wrong */
+const cats=[], bank=[];
+for(const raw of $('#deck').textContent.trim().split('\n')){
+  const l=raw.trim(); if(!l)continue;
+  if(l[0]==='#'){const i=l.indexOf(' ');cats.push({id:l.slice(1,i),name:l.slice(i+1)});continue}
+  const lv=/^!*/.exec(l)[0].length,[q,...o]=l.slice(lv).split('|');
+  if(o.length===4)bank.push({q,o,lv:lv+1,c:cats.at(-1).id});
+}
+const COL=['#c8102e','#00706b','#1459b8','#6b3a17','#b3167a','#4a6b00','#55309c','#b34700','#44546a','#7d6200','#0b6e99','#8f2fae','#5b1a33'];
+const TN=['Cherry','Mint','Berry','Walnut'];
+const SN=['Cherry','Mint','Berry','Walnut','Raspberry','Olive','Grape','Apricot','Pepper','Honey','Sky','Orchid','Fig'];
+const DEF={mode:'team',team:3,solo:6,tn:TN,sn:SN,size:5,cats:[],pick:'rand',how:'four',turn:'hand',sec:20,level:'mix',lose:true,dbl:true,fin:true,anim:true,sound:true,music:'low'};
+/* What was saved may be old or damaged: keep only values the game still knows */
+const VALID={mode:['team','solo'],team:[2,3,4],size:[4,5,6],pick:['rand','own'],how:['four','open'],turn:['hand','turn'],sec:[15,20,30],level:['easy','mix','hard'],music:['off','low','high']};
+const list=x=>Array.isArray(x)?x:[], texts=x=>list(x).filter(t=>typeof t==='string');
+const cfg=(c=>{
+  const r={};for(const k in DEF)r[k]=(VALID[k]?VALID[k].includes(c[k]):typeof c[k]===typeof DEF[k])?c[k]:DEF[k];
+  for(const k of ['tn','sn'])r[k]=DEF[k].map((x,i)=>typeof c[k]?.[i]==='string'?c[k][i]:x);
+  r.cats=texts(c.cats);r.solo=Math.max(2,Math.min(13,Math.round(r.solo)||DEF.solo));return r})(store.get('cfg')||{});
+let mine=list(store.get('mine')).filter(m=>typeof m?.q==='string'&&texts(m.o).length===4), used=texts(store.get('used'));
+const okGame=g=>{
+  if(!g||![g.names,g.score,g.cats,g.cells].every(Array.isArray)||g.names.length!==g.n||g.score.length!==g.n||!g.score.every(Number.isFinite)||g.cells.length!==g.cats.length||!g.cells.every(Array.isArray))return false;
+  if(/^(grid|end)$/.test(g.phase))return true;
+  const q=g.q;if(!q||![q.o,q.cut,q.out].every(Array.isArray))return false;
+  return g.phase==='answer'?q.who in g.names:/^(wager|fin|mark)$/.test(g.phase)?list(g.bet).length===g.n&&Array.isArray(g.hit):/^(ask|show)$/.test(g.phase);
+};
+let G=store.get('game'), view='home', tick=0, end=0, left=0, playing=false, lastBeep=0, sel=null, yes=0, no=0;
+let extra=false, sure=false, screen='', since=-1e4; // settings opened; end-game tapped once; what is on screen and since when
+if(!okGame(G))G=null;
+/* The mouth: o=1 is wide open, o=0 is biting its lip */
+function lips(o){
+  const ut=62-34*o, dip=ut+15, ui=122-26*o, li=126+94*o, lo=li+58-6*o, c=128;
+  const xs=[[104,24],[132,30],[166,33],[201,33],[235,30],[265,24]];
+  const teeth=xs.map(([x,w],i)=>{const h=[24,32,41,41,32,24][i],k=Math.abs(x+w/2-201)/200,y=ui+k*k*22-10;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${i<3?'#fff':'#f3e6e4'}"/>`}).join('');
+  return `<path d="M28 ${c}C90 ${ui-8} 140 ${ui-8} 200 ${ui-8}S310 ${ui-8} 372 ${c}C320 ${li+14} 260 ${li+14} 200 ${li+14}S80 ${li+14} 28 ${c}Z" fill="#35082a"/>
+<path d="M${200-86*o} ${li+10}C${200-70*o} ${li-52*o} ${200-14*o} ${li-46*o} 200 ${li-32*o}C${200+14*o} ${li-46*o} ${200+70*o} ${li-52*o} ${200+86*o} ${li+10}Z" fill="#ef5b74"/>
+<path d="M22 ${c}C90 ${li+4} 140 ${li} 200 ${li}S310 ${li+4} 378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}S70 ${lo-6} 22 ${c}Z" fill="#c8102e"/>
+<path d="M378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}C185 ${lo+16} 172 ${lo+16} 160 ${lo+14}C180 ${lo+8} 195 ${lo+2} 215 ${lo-3}C290 ${lo-8} 335 ${lo-40} 378 ${c}Z" fill="#94091f"/>
+<path d="M126 ${li+22}Q165 ${li+31} 208 ${li+29}" fill="none" stroke="#ff8b97" stroke-width="9" stroke-linecap="round"/>
+${teeth}
+<path d="M22 ${c}C84 ${ut+34} 124 ${ut} 162 ${ut}C182 ${ut} 190 ${dip} 200 ${dip}S218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C310 ${ui} 255 ${ui} 200 ${ui}S90 ${ui} 22 ${c}Z" fill="#c8102e"/>
+<path d="M200 ${dip}C210 ${dip} 218 ${ut} 238 ${ut}C276 ${ut} 316 ${ut+34} 378 ${c}C320 ${ui-6} 270 ${ut+34} 236 ${ut+28}C216 ${ut+25} 208 ${dip+16} 200 ${dip+14}Z" fill="#94091f"/>
+<path d="M106 ${ut+30}Q132 ${ut+13} 158 ${ut+13}" fill="none" stroke="#ff8b97" stroke-width="8" stroke-linecap="round"/>`;
+}
+
+let ac;
+function beep(f,d=.1,type='sine',v=.18){
+  if(!cfg.sound)return;
+  try{audio();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}
+}
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+/* Keep the screen on during a game; the browser drops the lock itself when the page is hidden */
+let lock=null, wake=false, asking=false;
+async function awake(on){
+  wake=on;
+  if(!on){lock?.release().catch(()=>{});lock=null;return}
+  if(asking||document.hidden||lock&&!lock.released)return;
+  asking=true;try{lock=await navigator.wakeLock.request('screen')}catch{}
+  asking=false;if(!wake)awake(false);
+}
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* The character: the mouth with eyes, arms, legs. Every scene is a function of a frame number. */
+const INK='#35082a', G1='#f0a500', G2='#b87400';
+const jit=(f,k,a)=>(((Math.sin((f+1)*12.9898+k*78.233)*43758.5453)%1+1)%1-.5)*2*a;
+const g=(x,y,r,s,body)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
+function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],aR=[420,230],kL=0,kR=0,hat=P.cap,on='',must=0}={}){
+  const d=(1-o)*88, eye=(cx,i)=>shut>i?`<circle cx="${cx}" cy="22" r="44" fill="#f5c9b0"/><path d="M${cx-34} 28Q${cx} 52 ${cx+34} 28" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`
+    :`<circle cx="${cx}" cy="22" r="44" fill="#fff"/><path d="M${cx+10} -20a44 44 0 0 1 0 84a50 50 0 0 0 0-84" fill="#e9dcd9"/><circle cx="${cx+px*18}" cy="${26+py*16}" r="17" fill="${INK}"/><circle cx="${cx+px*18+6}" cy="${19+py*16}" r="5" fill="#fff"/>`;
+  const br=(cx,m)=>`<path d="M${cx-40} ${-34-brow*m*13}Q${cx} ${-58-Math.abs(brow)*8} ${cx+40} ${-34+brow*m*13}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`;
+  const arm=(sx,[hx,hy])=>`<path d="M${sx} 150Q${(sx+hx)/2+(sx<200?-30:30)} ${(150+hy)/2+20} ${hx} ${hy}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="19" fill="#f5c9b0"/><path d="M${hx-8} ${hy-14}v-16M${hx+3} ${hy-16}v-17M${hx+13} ${hy-11}v-13" stroke="#f5c9b0" stroke-width="9" stroke-linecap="round"/>`;
+  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#0e7a9c"/>`;
+  return `<ellipse cx="${200+x}" cy="394" rx="${150-y*-.2}" ry="11" fill="${INK}" opacity=".2"/>`+
+  `<g transform="translate(${200+x+jit(f,1,2.5)} ${392+y+jit(f,2,2)}) rotate(${tilt+jit(f,3,1.3)}) scale(${2-sq} ${sq}) translate(-200 -392)">`+
+  leg(150,kL,-1)+leg(250,kR,1)+
+  `<g transform="translate(0 ${d})">${arm(48,[aL[0],aL[1]-d*.4])}${eye(146,0)}${eye(254,.5)}${br(146,1)}${br(254,-1)}${lips(o)}${must?`<path d="M200 62C170 40 120 52 92 88C130 80 165 96 200 78C235 96 270 80 308 88C280 52 230 40 200 62Z" fill="${INK}"/>`:''}${hat}${arm(352,[aR[0],aR[1]-d*.4])}${on}</g></g>`;
+}
+const GLASS=`<g fill="none" stroke="#35082a" stroke-width="9"><circle cx="146" cy="22" r="50"/><circle cx="254" cy="22" r="50"/><path d="M194 14Q200 6 206 14"/></g>`;
+const P={
+ cap:GLASS+`<path d="M118 -104H282L290 -50Q200 -78 110 -50Z" fill="#55309c"/><path d="M200 -104H282L290 -50Q245 -66 200 -66Z" fill="#3c1f75"/><path d="M52 -112L200 -160L348 -112L200 -68Z" fill="#6d45bd"/><path d="M200 -160L348 -112L200 -68Z" fill="#55309c"/><path d="M200 -114L322 -100V-52" fill="none" stroke="#f0a500" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M313 -54h18l5 34h-28z" fill="#f0a500"/>`,
+ die:`<rect x="-46" y="-46" width="92" height="92" rx="18" fill="#fff" stroke="#35082a" stroke-width="7"/>`,
+ slipper:`<path d="M-66 0C-70 -34 -30 -40 0 -30S66 -40 72 -4S40 36 4 28S-62 36 -66 0Z" fill="#075a75"/><path d="M-60 -4C-62 -32 -28 -36 0 -27S62 -36 66 -6S38 28 4 21S-58 28 -60 -4Z" fill="#1fa3c9"/><path d="M0 -34C26 -44 52 -40 62 -24L58 22C40 34 18 32 4 26Q24 -4 0 -34Z" fill="#0b7fa3"/><path d="M22 -34v60M40 -36v62" stroke="#7fd6ec" stroke-width="5"/>`,
+ melon:`<circle r="86" fill="#1d6b2f"/><path d="M-60 -60Q-30 0 -60 60M-22 -83Q6 0 -22 83M24 -83Q50 0 24 83M62 -58Q80 0 62 58" fill="none" stroke="#0d4119" stroke-width="13"/><path d="M-52 -46Q-30 -70 -4 -72" stroke="#7cc47f" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ half:`<path d="M-86 0A86 86 0 0 0 86 0Z" fill="#1d6b2f"/><path d="M-76 0A76 76 0 0 0 76 0Z" fill="#fff"/><path d="M-68 0A68 68 0 0 0 68 0Z" fill="#e8324a"/><path d="M-40 14v10M-14 30v10M14 14v10M38 24v10M0 50v8" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`,
+ aftabeh:`<path d="M52 24C104 20 92 -60 128 -78" fill="none" stroke="${G2}" stroke-width="17" stroke-linecap="round"/><path d="M-44 -34C-104 -44 -100 50 -46 42" fill="none" stroke="${G2}" stroke-width="13"/><path d="M-22 -82h44l-6 34c50 14 60 50 48 84c-8 24 -120 24 -128 0c-12 -34 -2 -70 48 -84z" fill="${G1}"/><path d="M8 -48c50 14 68 50 56 84c-4 14 -40 18 -60 18c40 -20 36 -70 4 -102z" fill="${G2}"/><ellipse cy="-84" rx="28" ry="9" fill="${G2}"/><circle cy="-98" r="9" fill="${G1}"/><path d="M-36 -8Q-46 14 -36 34" stroke="#ffe08a" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+ crown:`<path d="M130 -42L118 -118L160 -82L200 -136L240 -82L282 -118L270 -42Z" fill="${G1}"/><path d="M200 -136L240 -82L282 -118L270 -42H200Z" fill="${G2}"/><circle cx="200" cy="-66" r="11" fill="#c8102e"/><circle cx="160" cy="-62" r="8" fill="#0e7a9c"/><circle cx="240" cy="-62" r="8" fill="#0e7a9c"/>`,
+ skewer:`<path d="M-150 0H150" stroke="#8d8790" stroke-width="7"/><path d="M-112 -20q14 -9 28 0t28 0t28 0t28 0t28 0t28 0v38q-14 9 -28 0t-28 0t-28 0t-28 0t-28 0t-28 0z" fill="#7a3413"/><path d="M-100 -14q14 -8 26 0m30 0q14 -8 26 0m30 0q14 -8 26 0" stroke="#b9622f" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+ star:`<path d="M0 -24L7 -8L24 -7L11 5L15 22L0 13L-15 22L-11 5L-24 -7L-7 -8Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`
+};
+const seeds=(f,n=16)=>Array.from({length:n},(_,i)=>g((i*137)%520-60,((i*89+f*(26+i%5*5))%560)-120,i*40+f*20,1,`<path d="M0 -12Q14 6 0 12Q-14 6 0 -12Z" fill="${i%3?'#c8102e':i%2?'#00706b':'#fff'}"/>`)).join('');
+const steam=(x,y,f,n=4)=>Array.from({length:n},(_,i)=>{const t=(f*.09+i/n)%1;return `<circle cx="${x+Math.sin(t*7+i)*20}" cy="${y-t*150}" r="${10+t*26}" fill="#fff" opacity="${.85-t*.8}"/>`}).join('');
+const cat=(f,x)=>{const w=f%2?14:-14;return g(x,330,jit(f,5,2),1,`<path d="M88 -30C130 -40 116 -96 140 -${104+f%2*12}" fill="none" stroke="#e07b18" stroke-width="16" stroke-linecap="round"/><path d="M-50 20l${-w} 42M-26 24l${w} 38M52 24l${-w} 38M76 18l${w} 44" stroke="#c4650d" stroke-width="16" stroke-linecap="round"/><ellipse cx="14" cy="-8" rx="86" ry="38" fill="#e07b18"/><path d="M-6 -44q8 20 0 34M24 -46q8 20 0 34M54 -40q8 18 0 30" stroke="#a84f05" stroke-width="9" fill="none"/><path d="M-116 -92l12 34l30 -10zM-46 -92l-6 32l-30 -10z" fill="#c4650d"/><circle cx="-80" cy="-44" r="40" fill="#e07b18"/><circle cx="-94" cy="-52" r="7" fill="${INK}"/><circle cx="-66" cy="-52" r="7" fill="${INK}"/><path d="M-120 -38h-26M-120 -28h-24" stroke="${INK}" stroke-width="4"/><g transform="rotate(${-8+f%2*7} -96 -24)"><rect x="-152" y="-26" width="84" height="66" rx="9" fill="#fff" stroke="${INK}" stroke-width="5"/><rect x="-150" y="-24" width="80" height="25" rx="6" fill="#c8102e"/><path d="M-134 14h48M-134 26h48" stroke="${INK}" stroke-width="5"/></g>`)};
+const samovar=f=>{const s=f>5?jit(f,8,7):0;return g(200+s,240,s*.7,1.15,`<path d="M-62 128h124l-16 -26h-92z" fill="${G2}"/><path d="M-28 104h56v-20h-56z" fill="${G2}"/><path d="M-84 -34C-96 50 -52 88 0 88S96 50 84 -34Z" fill="${G1}"/><path d="M20 -34h64C96 50 52 88 0 88C40 60 40 10 20 -34Z" fill="${G2}"/><path d="M-92 -44h184v16h-184z" fill="${G2}"/><path d="M-84 -8c-40 -8 -40 34 -4 34M84 -8c40 -8 40 34 4 34" fill="none" stroke="${INK}" stroke-width="11"/><path d="M-44 -46h88l-14 -30h-60z" fill="${G1}"/><path d="M-34 -78h68q16 -46 -34 -50q-50 4 -34 50z" fill="#fff"/><path d="M34 -100q34 -4 30 -32" stroke="#fff" stroke-width="12" fill="none"/><circle cy="-134" r="8" fill="#c8102e"/><circle cx="-6" cy="-104" r="9" fill="#c8102e"/><path d="M-10 58h20v30h-20z" fill="${INK}"/><circle cx="-30" cy="14" r="17" fill="#fff"/><circle cx="26" cy="14" r="17" fill="#fff"/><circle cx="${-28+jit(f,6,5)}" cy="${16+jit(f,7,5)}" r="8" fill="${INK}"/><circle cx="${28+jit(f,9,5)}" cy="${16+jit(f,4,5)}" r="8" fill="${INK}"/><ellipse cx="-2" cy="44" rx="${f>5?20:8}" ry="${f>5?11:5}" fill="${INK}"/>`)+(f>4?steam(200,70,f,6)+steam(120,120,f+4,3)+steam(290,120,f+7,3):'')};
+const PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,1],[-1,1],[1,-1]],5:[[-1,-1],[1,1],[-1,1],[1,-1],[0,0]],6:[[-1,-1],[1,1],[-1,1],[1,-1],[-1,0],[1,0]]};
+const bulb=f=>g(372,-104,jit(f,4,5),1,`<path d="M0 -52l0 -20M44 -34l16 -14M-44 -34l-16 -14M54 6h18M-54 6h-18" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="${f%2}"/><path d="M-18 34C-18 18 -36 10 -36 -8A36 36 0 0 1 36 -8C36 10 18 18 18 34Z" fill="#ffd23e"/><path d="M-17 38h34v18h-34z" fill="#35082a"/>`);
+const F={
+ /* thinking the way Ikkyu-san did: two fingers circling on the head */
+ think(f){const a=f*.7,k=f%40;return k>30?dude(f,{o:.9,py:-1,brow:1.3,aL:[-14,235],aR:[372,-70]})+bulb(f):dude(f,{o:.12,shut:1,brow:-.8,aL:[112+Math.cos(a)*20,-66+Math.sin(a)*16],aR:[288+Math.cos(a)*20,-66+Math.sin(a)*16]})},
+ idle(f){const k=f%104;if(k<40)return F.think(k);const b=k===62||k===63;return dude(f,{o:.72+.12*Math.sin(f/4),px:Math.round(Math.sin(f/9)*1.4),shut:b?1:0,aL:k>84?[-10,60+(f%2)*26]:[-14,235],aR:[414,235]})},
+ bulb(f){return dude(f,{o:f<4?.1:.95,shut:f<4?1:0,py:-1,brow:1.4,y:f===4||f===5?-26:0,aL:f<4?[112,-60]:[-30,40],aR:f<4?[288,-60]:[430,40]})+(f>3?bulb(f):'')},
+ dice(f){const d=(x,i)=>{const r=f<8,n=r?1+(f*3+i*2)%6:6;return g(x+(r?(8-f)*(i?46:-46):0),r?-60-Math.abs(Math.sin(f*.9+i))*80:-96,r?f*47+i*30:i?9:-9,1,P.die+PIP[n].map(([a,b])=>`<circle cx="${a*24}" cy="${b*24}" r="9" fill="#c8102e"/>`).join(''))};
+  return (f>8?seeds(f):'')+dude(f,{o:f<8?.3:1,py:-1,brow:f<8?-1:1.3,shut:f>12&&f%4<2?1:0,y:f>8&&f%3===0?-22:0,aL:f<8?[-14,235]:[-30,20],aR:f<8?[414,235]:[430,20],hat:GLASS})+d(130,0)+d(270,1)},
+ time(f){const t=left/G.lim,p=left<=5;return dude(f,{o:t,px:p?jit(f,9,1.2):-.6,py:.3,brow:p?-1.4:0,aL:p?[70,10]:[-14,235],aR:p?[330,10]:[414,235],kL:p&&f%2?20:0,kR:p&&!(f%2)?20:0,
+  on:p?`<path d="M20 ${-10+f%4*12}q12 18 0 24q-12 -6 0 -24M384 ${10+f%3*14}q12 18 0 24q-12 -6 0 -24" fill="#1fa3c9"/>`:''})},
+ dance(f){const s=f%4<2?1:-1;return seeds(f)+dude(f,{o:.95,tilt:s*9,y:f%2?-20:0,x:s*14,aL:s>0?[-30,20]:[-26,190],aR:s>0?[426,190]:[430,20],kL:s>0?36:0,kR:s<0?36:0,shut:1})},
+ kebab(f){const e=f<4?0:(f-3)*34;return dude(f,{o:f<4?.9:f%2?.55:.15,px:.2,py:f<4?.7:0,shut:f>5?1:0,aL:[-14,235],aR:[Math.max(300,430-e*.5),175],on:f<11?`<g transform="translate(${Math.max(170,400-e)} ${150}) rotate(-6)"><svg x="-${Math.max(0,20)}" y="-60" width="400" height="120" viewBox="${-150+Math.min(230,e*.8)} -60 400 120">${P.skewer}</svg></g>`:`<path d="M170 180q30 14 60 0" stroke="#7a3413" stroke-width="8" fill="none"/>`})},
+ wink(f){return dude(f,{o:.4,must:f>2,tilt:f>4?6:0,shut:f>5&&f<11?.4:0,px:.7,brow:f>4?1.2:0,aL:f>4?[60,90]:[-14,235],aR:[380,250],y:f===3?-22:0})},
+ cat(f){return dude(f,{o:.6,px:f<7?.9:-.9,py:.9,brow:-.8})+cat(f,540-f*52)},
+ slipper(f){const hit=6;return f<hit?dude(f,{o:.9,px:1,py:-.6,brow:f>2?-1.5:0,aL:[-14,235],aR:f>3?[420,40]:[414,235]})+g(620-f*66,-70+f*32,f*95,1.25,P.slipper)
+   :dude(f,{o:f<9?.05:0,sq:f<8?.55:f<10?1.12:1,tilt:f<8?-14:-5,x:f<8?-40:-14,shut:f<14?1:0,brow:-1.5,px:-.4,py:.8,aL:[70,40],aR:[330,190]})
+    +(f<9?g(255,165,-24,1.25,P.slipper):g(300+(f-8)*8,Math.min(372,200+(f-8)*60),f<12?f*50:12,1.1,P.slipper))
+    +[0,1,2,3].map(i=>g(200+Math.cos(f*.7+i*1.57)*150,20+Math.sin(f*.7+i*1.57)*34,f*20,1.1,P.star)).join('')},
+ melon(f){const hit=6;return f<hit?dude(f,{o:.8,py:-1,brow:-1.3,aL:[60,0],aR:[340,0]})+g(200,-230+f*46,f*14,1,P.melon)
+   :dude(f,{o:.05,sq:f<8?.5:f<10?1.08:.96,shut:f<13?1:0,brow:-1.2,px:f%4<2?1:-1,hat:f>7?GLASS+g(200,-52,180,1.4,P.half):GLASS,aL:[-30,120],aR:[430,120]})
+    +(f<12?seeds(f+3,12):'')+g(20-(f-6)*2,374,-14,.62,P.half)+g(400,376,12,.55,P.half)},
+ wash(f){const p=f>5&&f<16,t=Math.min(1,f/4);return dude(f,{o:p?1:f>=16?.05:.6,py:-.5,px:-.8,brow:p?-1.4:0,shut:p&&f%4<2?1:0,aL:p?[-30,110+f%2*40]:[-14,235],aR:p?[430,110+(f+1)%2*40]:[414,235]})
+    +g(-40+30*t,-20,p?34:0,1,P.aftabeh)+(p?`<path d="M132 -34Q196 ${-10+f%2*8} 200 190" fill="none" stroke="#1fa3c9" stroke-width="26" stroke-linecap="round"/><path d="M140 -30Q200 ${-6+f%2*8} 203 180" fill="none" stroke="#b8ecfa" stroke-width="8" stroke-linecap="round" stroke-dasharray="26 18" stroke-dashoffset="${-f*16}"/>`+[0,1,2,3,4,5].map(i=>g(200+jit(f,i,150),200+jit(f,i+9,60),0,1,`<circle r="${8+i}" fill="#1fa3c9"/>`)).join(''):'')},
+ esfand(f){const s=f%6<3?1:-1;return dude(f,{o:f<12?.3:0,shut:f>6?1:0,brow:-1,aL:[-14,235],aR:[330+s*26,-20],px:.8,py:-1,tilt:f>6?s*5:0,
+    on:g(330+s*34,-70,0,1,`<path d="M-50 0h100q-6 40 -50 40t-50 -40z" fill="#8d8790"/><path d="M0 0h50q-6 40 -50 40q26 -14 0 -40z" fill="#5f5963"/><circle cx="-24" cy="-4" r="9" fill="#e8462a"/><circle cx="2" cy="-8" r="10" fill="#ffbe1a"/><circle cx="24" cy="-4" r="8" fill="#e8462a"/>`)+steam(330+s*34,-84,f,5)+steam(230,-40,f+5,4)})},
+ samovar,
+ win(f){const s=f%6<3?1:-1;return seeds(f,22)+dude(f,{o:.85+.15*(f%2),tilt:s*8,x:s*18,y:f%3===1?-26:0,shut:f%24<14?1:0,px:s,aL:s>0?[-20,0]:[60,250],aR:s>0?[340,250]:[420,0],kL:s>0?40:0,kR:s<0?40:0,hat:GLASS+P.crown,must:1})}
+};
+const FOUL=[['slipper','Nope!'],['melon','Oh no!'],['wash','Wash that mouth out!'],['esfand','Jinxed!']];
+const YES=[['bulb','Genius!'],['dance','Bravo!'],['kebab','Well earned!'],['wink','You legend!']];
+const frame=(id,f)=>`<svg viewBox="-110 -170 620 590" aria-hidden="true">${F[id](f)}</svg>`;
+const still=id=>frame(id,fr);
+/* The band: original dance tunes and Persian instruments, all synthesised here, no recordings. Shared by every game;
+   each game's music.js picks its tunes (BOOK) and adds its own effects.
+   A tune is bars of six (or eight) eighth-notes; numbers are scale steps (7 = an octave up), '.' lets the note ring, '-' is silence, a trailing ~ is a tremolo. */
+const SCALE={ // cents above the tonic; 150 is the Persian quarter-tone (koron)
+ shur:[0,150,300,500,700,800,1000], mahur:[0,200,400,500,700,900,1100], homayoun:[0,150,400,500,700,800,1000]};
+const TUNES={
+ home:{bpm:300,root:293.66,scale:'mahur',lead:'santur',beat:'soft',
+  a:['4 . 4 5 4 3','2 . 3 4 . .','3 . 3 4 3 2','1 . 2 3 . .','2 . 2 3 2 1','0 . 1 2 . 4','3 2 1 2 1 0','0 . . 4 . .'],
+  b:['7 . 7 8 7 6','5 . 6 7 . .','6 . 6 7 6 5','4 . 5 6 . .','5 . 5 6 5 4','3 . 4 5 . .','4 3 2 3 2 1','0 . . 0~ . .'],bass:[0,0,3,4,0,0,4,0]},
+ ready:{bpm:330,root:293.66,scale:'shur',lead:'daf',beat:'full',a:['- - - - - -','0 . . 0 1 2','- - - - - -','3 2 1 0 . .'],b:['- - - - - -','4 . . 4 3 2','- - - - - -','3 2 1 0 . .'],bass:[0,0,0,0]},
+ play1:{bpm:350,root:293.66,scale:'shur',lead:'santur',beat:'full',
+  a:['0 . 1 2 . 1','0 . 1 2 . .','2 . 3 4 . 3','2 . 1 2 . .','4 . 3 2 . 3','2 . 1 0 . 1','2 1 0 1 0 -1','0 . . 0 . .'],
+  b:['4 . 4 5 . 4','3 . 4 5 . .','4 . 4 5 4 3','2 . 3 4 . .','3 . 3 4 3 2','1 . 2 3 . .','2 1 0 1 0 -1','0 . . 0~ . .'],bass:[0,0,3,0,3,0,-1,0]},
+ play2:{bpm:380,root:261.63,scale:'mahur',lead:'neyanban',beat:'bandari',
+  a:['4 4 5 4 . 2','4 4 5 4 . .','3 3 4 3 . 1','3 3 4 3 . .','2 2 3 2 . 0','2 2 3 2 . 4','3 2 1 2 1 0','0 . 0 0 . .'],
+  b:['7 . 5 7 . 5','7 6 5 4 . .','5 . 3 5 . 3','5 4 3 2 . .','4 . 2 4 . 2','4 3 2 1 . .','1 2 3 2 1 0','0 . 0 0 . .'],bass:[0,0,3,3,0,0,4,0]},
+ play3:{bpm:340,root:293.66,scale:'homayoun',lead:'tar',beat:'full',
+  a:['0 . 0 1 . 2','3 . 2 1 . 0','0 . 0 1 . 2','3 . . 4 . .','5 . 4 3 . 4','3 . 2 1 . 2','3 2 1 2 1 0','0 . . 0 . .'],
+  b:['4 4 4 5 4 3','4 . . 4 . .','3 3 3 4 3 2','3 . . 3 . .','2 2 2 3 2 1','2 . . 2 . .','1 2 3 2 1 0','0 . . 0~ . .'],bass:[0,0,0,3,3,0,-1,0]},
+ win:{bpm:400,root:293.66,scale:'mahur',lead:'neyanban',beat:'party',
+  a:['7 . 7 8 . 7','6 . 7 8 . .','7 . 6 5 . 4','5 . 6 7 . .','5 . 5 6 . 5','4 . 5 6 . .','4 5 4 3 2 1','0 . 4 7 . .'],
+  b:['9 . 9 9 8 7','8 . 8 8 7 6','7 . 7 7 6 5','6 . 6 6 5 4','5 . 5 5 4 3','4 . 4 4 3 2','3 4 3 2 1 0','0 . 4 7 . .'],bass:[0,4,0,0,3,3,4,0]}
+};
+Object.assign(TUNES,{
+ strut:{bpm:236,root:220,scale:'shur',lead:'tar',also:'kamancheh',beat:'strut',
+  a:['0 . 2 . 3 . 4 .','4 . 5 4 3 . 2 .','3 . 4 3 2 . 1 .','2 . 3 2 1 . 0 .'],b:['4 . 4 5 7 . 5 .','4 5 4 3 4 . . .','3 . 3 4 5 . 4 .','3 2 1 2 0 . . .'],bass:[0,3,3,0]},
+ riddle:{bpm:290,root:261.63,scale:'homayoun',lead:'tar',also:'santur',beat:'soft',
+  a:['0 . 1 2 . 3','4 . 3 4 . .','5 4 3 4 3 2','3 . 2 3 . .','4 3 2 3 2 1','2 . 1 2 . .','3 2 1 2 1 0','0 . . 0~ . .'],
+  b:['4 . 4 7 . 6','5 . 4 5 . .','3 . 3 5 . 4','4 . . 4~ . .','4 . 3 2 . 3','3 . 2 1 . 2','2 1 0 1 0 -1','0 . . 0 . .'],bass:[0,0,3,3,0,0,-1,0]},
+ peer:{bpm:246,root:293.66,scale:'shur',lead:'ney',also:'santur',beat:'soft',
+  a:['0 . . 2 . 1','2 . 3 4 . .','4 . 5 4 3 2','3 . . 2 . .','2 . . 3 . 2','1 . 2 3 . .','3 2 1 2 1 0','0 . . . . .'],
+  b:['4 . . 7 . 6','5 . 4 5 . .','5 . 4 3 . 4','4 . . . . .','3 . . 4 . 3','2 . 1 2 . .','2 1 0 1 0 -1','0 . . . . .'],bass:[0,0,3,0,0,3,-1,0]},
+ play4:{bpm:360,root:261.63,scale:'shur',lead:'tar',also:'santur',beat:'full',
+  a:['4 . 4 4 3 4','5 . 4 3 . .','3 . 3 3 2 3','4 . 3 2 . .','2 3 4 3 2 1','3 . 2 1 . .','1 2 3 2 1 0','0 . . 0 . .'],
+  b:['7 . 7 6 5 6','7 . . 4 . .','6 . 6 5 4 5','6 . . 3 . .','5 . 5 4 3 4','4 3 2 1 . .','2 1 0 1 0 -1','0 . . 0~ . .'],bass:[0,0,3,3,0,0,-1,0]},
+ play5:{bpm:370,root:293.66,scale:'mahur',lead:'santur',also:'kamancheh',beat:'full',
+  a:['0 2 4 7 . 4','5 4 2 4 . .','0 2 4 5 . 4','3 2 1 2 . .','1 3 5 4 . 3','2 . 4 2 . 0','1 2 3 2 1 -1','0 . . 4 . .'],
+  b:['7 . 9 8 7 8','7 6 5 4 . .','5 . 7 6 5 6','5 4 3 2 . .','4 . 5 4 3 2','3 . 4 3 2 1','2 4 2 1 0 -1','0 . . 0 . .'],bass:[0,0,0,4,3,0,4,0]},
+ play6:{bpm:312,root:246.94,scale:'shur',lead:'neyanban',also:'tar',beat:'strut2',
+  a:['0 . 0 1 2 . 1 .','2 . 3 2 1 . 0 .','0 . 0 1 2 . 3 .','4 . 3 2 1 . . .'],b:['4 . 4 5 4 . 3 .','2 3 4 3 2 . . .','3 . 3 4 3 . 2 .','1 2 1 -1 0 . . .'],bass:[0,0,0,3]}
+});
+const ALSO={home:'tar',ready:'daf',play1:'kamancheh',play2:'santur',play3:'santur',win:'santur'}; // who joins in on the repeats
+for(const k in ALSO)TUNES[k].also=ALSO[k];
+const BEAT={ // t: tom (low), k: tak (high), c: clap, j: daf rings, . rest
+ soft:['t.k.tk','t.k.t.'],full:['t.kt.k','tkkt.k'],bandari:['t.ktkk','tkkt.k'],party:['t.ktkk','tkktkc'],strut:['t.k.tkk.','t.kkt.k.'],strut2:['t.kttkk.','t.kkt.kk']};
+const FILL={6:'tkkkkk',8:'t.k.kkkk'}; // the drummer's run at the end of a phrase
+const S={song:null,step:0,at:0,on:0,bus:null,out:null,fast:1};
+function audio(){
+  ac??=new AudioContext();
+  if(ac.state!=='running'&&!document.hidden&&!(typeof away!=='undefined'&&away))ac.resume(); // iOS also has 'interrupted'
+  if(!S.out){
+    S.out=ac.createDynamicsCompressor();S.out.threshold.value=-14;S.out.ratio.value=5;S.out.connect(ac.destination);
+    // a small room, so the instruments do not sound pasted on
+    const n=ac.sampleRate*.9|0,r=ac.createBuffer(2,n,ac.sampleRate);
+    for(let c=0;c<2;c++){const x=r.getChannelData(c);let l=0;for(let i=0;i<n;i++){l+=.45*((Math.random()*2-1)*(1-i/n)**3.2-l);x[i]=l}}
+    S.room=ac.createConvolver();S.room.buffer=r;S.room.connect(S.out);
+  }
+  return ac;
+}
+/* one enveloped oscillator: the building block of every instrument */
+function tone(to,t,f,d,type,v,{to:f2,a=.004,lp,vib}={}){
+  const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  if(vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=vib[0];lg.gain.value=vib[1];l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d+.05)}
+  e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(v,t+a);e.gain.exponentialRampToValueAtTime(.0005,t+d);
+  let n=o;if(lp){const q=ac.createBiquadFilter();q.type='lowpass';q.frequency.value=lp;o.connect(q);n=q}
+  n.connect(e).connect(to);o.start(t);o.stop(t+d+.05);
+}
+let NB;
+function hiss(to,t,d,hz,v,q=1){
+  if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+  const s=ac.createBufferSource(),b=ac.createBiquadFilter(),e=ac.createGain();s.buffer=NB;s.loop=true;b.type='bandpass';b.frequency.value=hz;b.Q.value=q;
+  e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(b).connect(e).connect(to);s.start(t,Math.random()*.8);s.stop(t+d+.02);
+}
+/* Drum hits are worked out once and replayed: a phone has better things to do than build the same thump hundreds of times */
+const HITS={ // seconds, then the sound at time t (N gives noise through a simple band: brightness 0 to 1)
+ t:[.3,(t,N)=>.62*Math.sin(2*Math.PI*(72*t+100*.055*(1-Math.exp(-t/.055))))*Math.exp(-t/.075)+.12*Math.sin(2*Math.PI*330*t)*Math.exp(-t/.02)+.3*N(.25)*Math.exp(-t/.008)],
+ k:[.12,(t,N)=>.6*N(.7)*Math.exp(-t/.011)+.17*Math.sin(2*Math.PI*560*t)*Math.exp(-t/.018)+.07*Math.sin(2*Math.PI*1180*t)*Math.exp(-t/.01)],
+ c:[.2,(t,N)=>.55*N(.45)*(t<.012?Math.exp(-t/.004):t<.026?Math.exp(-(t-.012)/.005):Math.exp(-(t-.026)/.03))],
+ j:[.16,(t,N)=>.16*N(1)*(Math.exp(-t/.02)+(t>.018?.7*Math.exp(-(t-.018)/.035):0))]
+};
+const drums={};
+function drum(k){
+  if(drums[k])return drums[k];
+  const [d,f]=HITS[k],R=ac.sampleRate,n=R*d|0,buf=ac.createBuffer(1,n,R),x=buf.getChannelData(0);let lo=0,slow=0;
+  const N=b=>{const w=Math.random()*2-1;lo+=(.12+.88*b)*(w-lo);slow+=(.02+.5*b)*(lo-slow);return lo-slow};
+  for(let i=0;i<n;i++)x[i]=f(i/R,N)*Math.min(1,i/20,(n-i)/200);
+  return drums[k]=buf;
+}
+const DRUM=Object.fromEntries(Object.keys(HITS).map(k=>[k,(b,t,v=1)=>{
+  const s=ac.createBufferSource(),e=ac.createGain();s.buffer=drum(k);s.playbackRate.value=.97+Math.random()*.06;e.gain.value=v;s.connect(e).connect(b);s.start(t);
+}]));
+/* A plucked or struck string (Karplus-Strong): a short noise that runs round a loop as long as one wave and loses its edge.
+   Each pitch is worked out once and kept. */
+const strings=new Map();
+function string(kind,f){
+  const key=kind+f.toFixed(1);if(strings.has(key))return strings.get(key);
+  const P={santur:{d:1.5,keep:.9968,soft:.32,hit:.16,twin:1.0022,mix:.55},tar:{d:.85,keep:.991,soft:.5,hit:.27,twin:1.0014,mix:.4},oud:{d:.7,keep:.985,soft:.62,hit:.22,twin:1,mix:0}}[kind];
+  const R=ac.sampleRate,n=R*P.d|0,buf=ac.createBuffer(1,n,R),out=buf.getChannelData(0);
+  for(const [g,w] of [[f,1],[f*P.twin,P.mix]]){
+    if(!w)continue;
+    const len=R/g-P.soft,L=Math.ceil(len)+1,z=new Float32Array(L),hit=Math.max(1,len*P.hit|0);let l=0,peak=0;
+    const noise=Float32Array.from({length:L},()=>l+=.62*(Math.random()*2-1-l));
+    for(let i=0;i<L;i++){z[i]=noise[i]-noise[(i+hit)%L];peak=Math.max(peak,Math.abs(z[i]))}
+    let last=0;
+    for(let i=0,p=0;i<n;i++,p=(p+1)%L){
+      const at=(p-len+2*L)%L,a=at|0,q=at-a,x=z[a]*(1-q)+z[(a+1)%L]*q,y=P.keep*((1-P.soft)*x+P.soft*last);last=x;
+      z[p]=y;out[i]+=y/peak*w*Math.min(1,(n-i)/(R*.08));
+    }
+  }
+  strings.set(key,buf);return buf;
+}
+function pluck(to,t,kind,f,v,d){
+  const s=ac.createBufferSource(),e=ac.createGain();s.buffer=string(kind,f);e.gain.setValueAtTime(v,t);
+  const end=Math.min(s.buffer.duration,d?d+.25:9);if(d){e.gain.setValueAtTime(v,t+d);e.gain.linearRampToValueAtTime(.0001,t+end)}
+  s.connect(e).connect(to);s.start(t);s.stop(t+end);
+}
+const LEAD={
+ santur:(b,t,f,d,v=1)=>{pluck(b,t,'santur',f*2,.42*v);tone(b,t,f*6.01,.05,'sine',.05*v)},
+ tar:(b,t,f,d,v=1)=>{pluck(b,t,'tar',f,.62*v,Math.max(d,.2));hiss(b,t,.012,2400,.12*v)},
+ neyanban:(b,t,f,d,v=1)=>{tone(b,t,f,d*1.05+.05,'sawtooth',.12*v,{lp:2100,a:.012,vib:[6.5,f*.007]});tone(b,t,f*1.006,d+.05,'square',.045*v,{lp:1500,a:.012})},
+ ney:(b,t,f,d,v=1)=>{tone(b,t,f,d*1.1+.12,'sine',.3*v,{a:.05,vib:[5,f*.006]});tone(b,t,f*2.001,d+.1,'triangle',.05*v,{a:.06,lp:2200});hiss(b,t,d*.8+.05,f*3,.05*v,1.2)},
+ kamancheh:(b,t,f,d,v=1)=>{tone(b,t,f,d*1.05+.1,'sawtooth',.13*v,{lp:1500,a:.035,vib:[5.6,f*.008]});tone(b,t,f*2.003,d+.08,'triangle',.035*v,{a:.04})},
+ daf:(b,t,f,d,v=1)=>{pluck(b,t,'oud',f/2,.7*v,Math.max(d,.2));DRUM.j(b,t,v)}
+};
+const hz=(T,n)=>{const s=SCALE[T.scale],o=Math.floor(n/7);return T.root*2**(o+s[n-o*7]/1200)};
+/* One tune goes round as A A' B B': the second time through each part another instrument joins and the drums open up,
+   so nothing is heard twice in the same way for a while. */
+function stepAt(b,T,i,t,len){
+  const L=T.a[0].split(' ').length,H=L/2,n=T.a.length,all=Math.floor(i/L),bar=all%(n*4),k=i%L,round=Math.floor(all/(n*4)),part=bar<n*2?T.a:T.b,row=part[bar%n].split(' '),x=row[k];
+  const again=bar%(n*2)>=n,strong=k===0?1:k%H===0?.88:.72,late=t+Math.random()*.006,first=all<n;
+  if(x!=='.'&&x!=='-'){
+    let d=1;while(row[k+d]==='.')d++;
+    const f=hz(T,parseInt(x)),lead=round%2&&again?T.also:T.lead,mate=round%2&&again?T.lead:T.also;
+    if(x.endsWith('~'))for(let j=0;j<d*3;j++)LEAD[lead](b,t+j*len/3,f,len/3,.55+.45*j/(d*3));
+    else{
+      if(d>2&&(again||round)&&bar%2)LEAD[lead](b,t,hz(T,parseInt(x)+1),len*.3,.45); // a quick note from above before a long one
+      LEAD[lead](b,d>2&&(again||round)&&bar%2?t+len*.3:late,f,d*len,strong);
+      if(again&&mate!==lead)LEAD[mate](b,late+.004,mate==='kamancheh'||mate==='daf'?f:f/2,d*len,.42*strong);
+    }
+  }
+  const low=hz(T,T.bass[bar%T.bass.length])/4;
+  if(k%H===0)pluck(b,t,'oud',low*(k?1.5:1)*2,k?.42:.6,len*H*.8);if(k===0)tone(b,t,low*2,len*2,'sine',.2);
+  // the off-beat strum
+  if(!first&&T.beat!=='soft'&&k%H===H-1)for(const [j,m] of [2,3,4].entries())pluck(b,t+j*.009,'tar',low*m,.1,len*.6);
+  if(!first&&T.beat==='soft'&&k===H+1)for(const [j,m] of [4,6].entries())pluck(b,t+j*.012,'santur',low*m,.07);
+  const g=BEAT[T.beat],end=bar%n===n-1&&!first,h=(end?FILL[L]:g[bar%g.length])[k];if(DRUM[h])DRUM[h](b,late,(T.beat==='soft'?.62:.85)*(end?.6+.4*k/L:strong));
+  if(T.beat!=='soft'&&k%H===H-1)DRUM.j(b,t);if(again&&T.beat!=='soft'&&k%2)DRUM.j(b,t,.5);
+  if(T.beat==='party'&&k===3)DRUM.c(b,t);if(again&&/bandari|strut/.test(T.beat)&&k===H)DRUM.c(b,t,.45);
+  if(S.fast>1)hiss(b,t,.03,k%2?5200:7000,.2,2); // the clock is nearly out
+}
+const LOUD={off:0,low:.2,high:.42};
+function music(name){
+  if(!LOUD[cfg.music])name=null;
+  if(S.song===name)return;
+  S.song=name;
+  if(S.bus){const b=S.bus;S.bus=null;try{b.gain.setTargetAtTime(0,ac.currentTime,.09);setTimeout(()=>b.disconnect(),700)}catch{}}
+  if(!name||!ac)return;
+  try{audio();S.bus=ac.createGain();S.bus.gain.value=LOUD[cfg.music]*GAIN*(name==='win'?1.25:1);S.bus.connect(S.out);const w=ac.createGain();w.gain.value=.5;S.bus.connect(w).connect(S.room);S.step=0;S.at=ac.currentTime+.08}catch{}
+}
+const GAIN=1.2; // set by measuring: as loud as the earlier version
+/* This game's tunes, and its effects. The instruments and the tunes themselves are in ../band.js */
+let away=false; // gone back to the page with all the games
+const BOOK={home:'riddle',play:['play4','play3','play5','play1']};
+/* Which tune belongs to what is on screen */
+const wanted=()=>ov?null:view==='ask'?(playing?BOOK.play[G.t%BOOK.play.length]:null):view==='wager'?'ready':view==='end'?'win':BOOK.home;
+const tune=()=>{if(ac)music(wanted())};
+setInterval(()=>{
+  if(!S.bus||!S.song||ac.state!=='running')return;
+  const T=TUNES[S.song];S.fast=view==='ask'&&left<=5?1.3:1;
+  if(S.at<ac.currentTime-.3)S.at=ac.currentTime+.05;
+  while(S.at<ac.currentTime+.22){const len=60/T.bpm/S.fast;stepAt(S.bus,T,S.step++,S.at,len);S.at+=len}
+},50);
+document.addEventListener('pointerdown',()=>{away=false;try{audio();setTimeout(tune,0)}catch{}},true);
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(!away)ac.resume()});
+
+/* Effects */
+const fx=f=>{if(!cfg.sound||document.hidden)return;try{audio();f(S.out,ac.currentTime+.01)}catch{}};
+const run6=(b,t,ns,gap,ins='santur')=>ns.forEach((n,i)=>LEAD[ins](b,t+i*gap,hz(TUNES.win,n),gap));
+/* kel: the wedding ululation, a fast wobble between two high notes */
+const kel=(b,t,d=.9,v=.27)=>{for(let i=0;i<d*15;i++)tone(b,t+i/15,i%2?1180:980,.075,'sawtooth',v*Math.min(1,(i+2)/5),{lp:3200,a:.01})};
+const claps=(b,t,d,v=.3)=>{for(let i=0;i<d*26;i++)hiss(b,t+Math.random()*d,.06,1100+Math.random()*1100,v*(.4+Math.random()*.6),1.3)};
+const GOOD=[(b,t)=>run6(b,t,[4,7,9,11],.06),(b,t)=>kel(b,t,.75),(b,t)=>{[0,.13,.26].forEach(d=>DRUM.c(b,t+d));run6(b,t,[7,9,11],.13)},(b,t)=>run6(b,t,[2,4,7],.07,'neyanban'),(b,t)=>{claps(b,t,.7,.32);run6(b,t,[7,11],.1)}];
+const MEOW=(b,t)=>{tone(b,t,620,.16,'sawtooth',.28,{to:900,lp:1700,a:.03});tone(b,t+.16,900,.34,'sawtooth',.3,{to:480,lp:1500})};
+const FOULFX={
+ slipper:f=>f===0?fx((b,t)=>tone(b,t,1500,.62,'sine',.14,{to:500})):f===6?fx((b,t)=>{hiss(b,t,.22,1300,1.3,.7);tone(b,t,190,.3,'square',.2,{to:55,lp:900});[0,1,2,3].forEach(i=>tone(b,t+.25+i*.13,1300+i%2*330,.13,'sine',.08))}):f===12&&fx((b,t)=>tone(b,t,140,.35,'sine',.3,{to:310})),
+ melon:f=>f===0?fx((b,t)=>tone(b,t,1900,.64,'sine',.14,{to:260})):f===6?fx((b,t)=>{hiss(b,t,.35,420,1.5,.6);tone(b,t,120,.4,'sine',.6,{to:42});for(let i=0;i<9;i++)tone(b,t+.15+i*.05,300+Math.random()*700,.06,'sine',.09,{to:150})}):f===13&&fx((b,t)=>[330,262].forEach((x,i)=>tone(b,t+i*.2,x,.28,'sawtooth',.12,{lp:900}))),
+ wash:f=>f===5?fx((b,t)=>{for(let i=0;i<26;i++){tone(b,t+i*.045,350+Math.random()*650,.07,'sine',.12,{to:900+Math.random()*500})}hiss(b,t,1.25,1700,.35,.6)}):f===17&&fx((b,t)=>tone(b,t,200,.3,'square',.1,{to:90,lp:700})),
+ esfand:f=>f===0?fx((b,t)=>{for(let i=0;i<34;i++)hiss(b,t+Math.random()*1.8,.025,2500+Math.random()*3000,.5,2);run6(b,t+.2,[0,1,0,-1,0],.16,'tar')}):0
+};
+const SFX={...FOULFX,
+ dice:f=>f<8?f%2||fx((b,t)=>{DRUM.k(b,t);DRUM.k(b,t+.06)}):f===8&&fx((b,t)=>{kel(b,t,1);claps(b,t+.1,1.1,.28)}),
+ cat:f=>f===1&&fx(MEOW),
+ samovar:f=>f===0?fx((b,t)=>{for(let i=0;i<14;i++)tone(b,t+i*.045,180+Math.random()*160,.06,'sine',.18,{to:420})}):f===6&&fx((b,t)=>{tone(b,t,900,1.35,'triangle',.17,{to:2300,a:.1,vib:[9,40]});hiss(b,t,1.4,3800,.3,1);[0,.5,1].forEach(d=>DRUM.t(b,t+d))})
+};
+const winFx=()=>fx((b,t)=>{kel(b,t,1.3,.24);claps(b,t+.3,2.4,.3)});
+
+const save=()=>store.set('game',G);
+const pick=a=>a[Math.random()*a.length|0];
+const mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const catList=()=>[...cats,...(mine.length>=5?[{id:'mine',name:'Our questions'}]:[])];
+const count=()=>cfg.mode==='team'?cfg.team:cfg.solo;
+const chosen=()=>{const on=catList().filter(c=>cfg.cats.includes(c.id)).length;return{on,bad:cfg.pick==='own'&&on!==cfg.size}};
+/* Question levels for the five rows, from 100 up to 500 */
+const ROWS={easy:[1,1,2,2,3],mix:[2,3,4,4,5],hard:[3,4,4,5,5]};
+/* A question nobody has seen yet; when a level runs out, one of those seen longest ago.
+   "used" is in the order the questions were shown. */
+const pool=(c,lv)=>c==='mine'?mine:bank.filter(b=>b.c===c&&b.lv===lv);
+function take(c,lv,not=[]){
+  const free=pool(c,lv).filter(b=>!not.includes(b.q)),fresh=free.filter(b=>!used.includes(b.q));
+  const b=pick(fresh.length?fresh:free.sort((x,y)=>used.indexOf(x.q)-used.indexOf(y.q)).slice(0,Math.max(1,free.length>>1)));
+  not.push(b.q);const o=mix(b.o);return{q:b.q,o,a:o.indexOf(b.o[0])};
+}
+const seen=q=>{used=used.filter(u=>u!==q);used.push(q);store.set('used',used)};
+const team=i=>`style="--team:${COL[i]}"`;
+const per=(n,max=7)=>n<=max?n:Math.ceil(n/Math.ceil(n/max));
+const strip=(chips,cls='')=>`<div class="strip ${G.n>4?'tight':''} ${cls}" style="--per:${innerWidth>innerHeight||innerWidth>700?per(G.n):per(G.n,5)}">${chips}</div>`;
+const chip=(i,extra='')=>`<span>${esc(G.names[i])}</span><b>${sgn(G.score[i])}</b>${extra}`;
+const isLeft=()=>G.cells.flat().some(Boolean);
+const radio=(k,opts)=>`<div class="opts">${opts.map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}" ${cfg[k]===v?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const box=(k,t)=>`<label><input type="checkbox" id="${k}" ${cfg[k]?'checked':''}><span>${t}</span></label>`;
+
+/* Inside the page that holds all the games, offer the way back to it */
+/* The menu page counts who won tonight */
+const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]===m);if(window.name==='hub'&&w.length===1)parent.postMessage({win:w[0]},'*')};
+const HUB=window.name==='hub'?'<button class="hub" data-a="hub">All games</button>':'';
+const V={
+home(){return `${HUB}<main class="home"><button class="mouth" data-a="poke" aria-label="Quick Wit">${still('idle')}</button>
+<h1>Quick Wit</h1><p>One phone and a few friends. Pick a question, get your hand up first and answer!</p>
+<div class="row">${G&&G.phase!=='end'?`<button class="main bigbtn" data-a="resume">Keep playing</button><button data-a="go:setup">New game</button>`:`<button class="main bigbtn" data-a="go:setup">Start a game</button>${G?'<button data-a="resume">Last result</button>':''}`}
+<button data-a="go:rules">How to play</button><button data-a="go:mine">My questions</button></div></main>`},
+
+rules(){return `<main>${head('How to play')}<ol class="rules">
+<li>Play in teams or on your own. One person holds the phone and taps the buttons.</li>
+<li>Every tooth is a question. More points means a harder one.</li>
+<li>Whoever raises a hand first answers. Tap their name.</li>
+<li>Tap an answer twice to lock it in.</li>
+<li>A right answer wins the points and picks the next question. A wrong one loses the same points, and the others can steal it.</li>
+<li>Some teeth hide a “Double six”: the points are doubled and only the player who picked it may answer.</li>
+<li>The last question is for everyone. Place your bets first, then write the answer on paper.</li>
+<li>Tapped the wrong thing? “Undo” takes back the last result.</li></ol>
+<button class="main bigbtn" data-a="go:setup">Start a game</button></main>`},
+
+setup(){
+  const t=cfg.mode==='team',n=count(),list=catList(),{on,bad}=chosen();
+  return `<main>${head('New game')}
+<fieldset><legend>How are you playing?</legend>${radio('mode',[['team','In teams'],['solo','Everyone for themselves']])}</fieldset>
+<fieldset><legend>${t?'Teams':'Players'}</legend>${t?radio('team',[[2,'2 teams'],[3,'3 teams'],[4,'4 teams']]):`<div class="step"><button data-a="more:1" aria-label="One more" ${n>12?'disabled':''}>+</button><span>${fa(n)} players</span><button data-a="more:-1" aria-label="One fewer" ${n<3?'disabled':''}>−</button></div>`}
+<div class="names" style="margin-top:12px">${cfg[t?'tn':'sn'].slice(0,n).map((x,i)=>`<input type="text" ${team(i)} id="name-${i}" maxlength="${t?18:12}" aria-label="Name of ${t?'team':'player'} ${fa(i+1)}" autocomplete="off" value="${esc(x)}">`).join('')}</div></fieldset>
+<fieldset><legend>How hard should it be?</legend>${radio('level',[['easy','Easy'],['mix','Normal'],['hard','Hard']])}</fieldset>
+${bad?`<p class="err" role="status">Pick ${fa(cfg.size)} categories. You have ${fa(on)} so far.</p>`:''}
+<button class="main bigbtn" data-a="start" ${bad?'disabled':''}>Let’s go</button>
+<details id="extra" ${extra||bad?'open':''}><summary>More settings</summary>
+<fieldset><legend>How many questions?</legend>${radio('size',[[4,'20 questions'],[5,'25 questions'],[6,'30 questions']])}</fieldset>
+<fieldset><legend>Categories</legend>${radio('pick',[['rand','Surprise us'],['own','We’ll choose']])}
+${cfg.pick==='own'?`<p style="margin-top:12px"><b>${fa(on)} of ${fa(cfg.size)} categories</b></p><div class="opts" style="margin-top:8px">${list.map(c=>`<label><input type="checkbox" name="cats" id="cat-${c.id}" value="${c.id}" ${cfg.cats.includes(c.id)?'checked':''}><span>${c.name}</span></label>`).join('')}</div>`:''}</fieldset>
+<fieldset><legend>Answers</legend>${radio('how',[['four','Four choices'],['open','No choices (harder)']])}</fieldset>
+<fieldset><legend>Who answers first?</legend>${radio('turn',[['hand','First hand up'],['turn','Take turns']])}</fieldset>
+<fieldset><legend>Thinking time</legend>${radio('sec',[[15,'15 seconds'],[20,'20 seconds'],[30,'30 seconds']])}</fieldset>
+<fieldset><legend>Music</legend>${radio('music',[['off','Off'],['low','Low'],['high','Loud']])}</fieldset>
+<fieldset><legend>Extras</legend><div class="opts">${box('lose','Wrong answers lose points')}${box('dbl','Double six (points x2)')}${box('fin','Final question with bets')}${box('anim','Funny animations')}${box('sound','Silly sounds')}</div></fieldset>
+</details></main>`},
+
+grid(){const k=isLeft();return `<main><div class="head"><button data-a="go:home">Home</button><h2>${k?`${esc(G.names[G.pick])}, pick one!`:'The board is empty!'}</h2>${k?`<button data-a="finish">${sure?'Sure?':G.fin?'Go to final':'End game'}</button>`:`<button class="main" data-a="finish">${G.fin?'Final question':'See results'}</button>`}</div>
+<div class="jaw" style="--c:${G.cats.length}">${G.cats.map(c=>`<div class="gum">${esc(c)}</div>`).join('')}${[0,1,2,3,4].map(r=>G.cats.map((c,i)=>G.cells[i][r]?`<button data-a="open:${i}-${r}" aria-label="${esc(c)}, ${fa((r+1)*100)}">${fa((r+1)*100)}</button>`:'<div class="hole"></div>').join('')).join('')}</div>
+${strip(G.names.map((_,i)=>`<div class="pl ${i===G.pick&&k?'on':''}" ${team(i)}>${chip(i)}</div>`).join(''))}</main>`},
+
+ask(){const q=G.q,p=G.phase,sh=p==='show'||p==='mark',live=p==='ask'||p==='answer'||p==='fin';
+  const opt=(x,i)=>sh?`<div class="${i===q.a?'ok':q.cut.includes(i)?'cut':'dim'}">${esc(x)}</div>`:q.cut.includes(i)?`<div class="cut">${esc(x)}</div>`
+    :p==='answer'?`<button data-a="opt:${i}" class="${sel===i?'sel':''}">${esc(x)}${sel===i?'<small>Sure? Tap again</small>':''}</button>`:`<div>${esc(x)}</div>`;
+  const os=G.how==='four'?q.o.map(opt).join(''):sh||q.seen?`<div class="ans">${esc(q.o[q.a])}</div>`:p==='answer'?'<button class="show" data-a="see">Show the answer</button>':'';
+  let act='';
+  if(p==='ask')act=`<div class="head"><p>${q.out.length?'Who wants to steal it?':'Whose hand was up first?'}</p>${G.prev?'<button class="quiet" data-a="undo">Undo</button>':''}</div>${strip(G.names.map((_,i)=>`<button class="pl" ${team(i)} data-a="who:${i}" ${q.out.includes(i)?'disabled':''}>${chip(i)}</button>`).join(''))}`;
+  if(p==='answer')act=q.seen?`<div class="say" ${team(q.who)}>${esc(G.names[q.who])} got it right?</div><div class="row"><button class="goodb bigbtn" data-a="judge:1">Got it</button><button class="badb bigbtn" data-a="judge:0">Wrong</button></div>`
+    :`<div class="say" ${team(q.who)}>${esc(G.names[q.who])}, your answer?</div>${q.dbl||G.turn==='turn'&&!q.out.length?'':'<div class="row"><button class="quiet" data-a="unwho">Wrong name</button></div>'}`;
+  if(p==='show')act=`<div class="say" ${q.won!=null?team(q.won):'style="--team:var(--ink)"'}>${q.won!=null?`${esc(G.names[q.won])}, ${fa(q.val)} point${q.val===1?'':'s'}!`:'Nobody scored'}</div><div class="row">${G.prev?'<button class="quiet" data-a="undo">Undo</button>':''}<button class="main bigbtn" data-a="back">Continue</button></div>`;
+  if(p==='fin')act=`<div class="say" style="--team:var(--ink)">Everyone, write it down!</div><div class="row"><button class="bigbtn" data-a="stop">All done</button></div>`;
+  if(p==='mark')act=`<div class="head"><p>Tap everyone who got it right.</p><button class="main" data-a="tally">Save scores</button></div>${strip(G.names.map((_,i)=>`<button class="pl ${G.hit.includes(i)?'yes':'off'}" aria-pressed="${G.hit.includes(i)}" ${team(i)} data-a="hit:${i}"><span>${esc(G.names[i])}</span><b>${G.hit.includes(i)?'✓':'✗'}</b></button>`).join(''))}`;
+  return `<main><div class="clock"><div class="big" id="sec" role="timer">${live&&!q.seen?fa(Math.ceil(left)):''}</div><div id="lips">${still(sh?'idle':'time')}</div>
+<div class="val">${esc(q.cat)}<br>${q.fin?'Final question':`${fa(q.val)} point${q.val===1?'':'s'}`}</div>
+${live&&!q.seen?`<div class="row">${p==='ask'?'<button data-a="none">Nobody knows</button>':''}<button data-a="${playing?'pause':'unpause'}">${playing?'Pause':'Continue'}</button></div>`:''}</div>
+<div class="box"><div class="q ${q.q.length>44?'long xl':q.q.length>30?'long':''}">${esc(q.q)}</div>${os?`<div class="os ${q.o.some(x=>x.length>20)?'lo':''}">${os}</div>`:''}</div>
+<div class="act">${act}</div></main>`},
+
+wager(){return `<main><div><p>The final question is about</p><h2>${esc(G.q.cat)}</h2></div>
+<p>How much will you bet? Tap a name to change the bet. Get it right and you win that much, get it wrong and you lose it.</p>
+${strip(G.names.map((_,i)=>`<button class="pl" ${team(i)} data-a="bet:${i}"><div>${chip(i)}</div><div><small>${['Nothing','Half','All in'][G.bet[i]]}</small><small>${fa(stake(i))}</small></div></button>`).join(''))}
+<button class="main bigbtn" data-a="last">Show the question</button></main>`},
+
+end(){const o=G.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]),w=o.filter(x=>x[0]===o[0][0]);
+return `<main><div class="winner">${still('win')}</div><h2>${w.length>1?`${w.length>3?fa(w.length)+' players':w.map(x=>esc(G.names[x[1]])).join(' and ')} tied!`:`${esc(G.names[w[0][1]])} wins!`}</h2>
+<div class="strip ${G.n>8?'many':''}" style="--per:${G.n>4?2:1};--lper:${G.n>8?4:G.n>4?2:1}">${o.map(([s,i])=>`<div class="pl" ${team(i)}><span>${esc(G.names[i])}</span><b>${sgn(s)}</b></div>`).join('')}</div>
+<div class="row"><button class="main bigbtn" data-a="start">Play again</button><button data-a="quit">Home</button></div></main>`},
+
+mine(){return `<main>${head('My questions')}<p>Turn your own stories and jokes into questions. With 5 of them, an “Our questions” category joins the game. They stay on this phone only.</p>
+<form id="add" class="names" style="grid-template-columns:1fr"><label>Question<input type="text" id="mq" maxlength="62" autocomplete="off" placeholder="For example: What did Dad burn last Christmas?"></label>
+<label>Right answer<input type="text" id="m0" maxlength="30" autocomplete="off"></label>
+${[1,2,3].map(i=>`<label>Wrong answer ${fa(i)}<input type="text" id="m${i}" maxlength="30" autocomplete="off"></label>`).join('')}
+<p class="err" id="merr" role="alert"></p><button class="main">Add question</button></form>
+${mine.length?`<p><b>${fa(mine.length)} question${mine.length===1?'':'s'} so far${mine.length<5?`, ${fa(5-mine.length)} more to go`:''}.</b></p><ul class="list">${mine.map((m,i)=>`<li><span>${esc(m.q)}<small>${esc(m.o[0])}</small></span><button data-a="del:${i}" aria-label="Delete ${esc(m.q)}">Delete</button></li>`).join('')}</ul>`:''}</main>`}
+};
+const head=t=>`<div class="top"><h2>${t}</h2><button data-a="go:home">Back</button></div>`;
+const stake=i=>Math.round([0,.5,1][G.bet[i]]*Math.max(300,G.score[i])/50)*50;
+
+function show(v,keep){
+  if(v)view=v;
+  const now=view+(view==='ask'?G.phase:'');if(now!==screen){screen=now;since=performance.now()}
+  const y=scrollY;document.body.className=view+(view==='ask'&&playing&&left<=5?' low':'');awake(/grid|ask|wager|end/.test(view));
+  app.innerHTML=V[view]();scrollTo(0,keep?y:0);tune();
+}
+/* One slow clock redraws whichever character is on screen: that is the stop-motion look */
+let fr=0;
+setInterval(()=>{
+  if(document.hidden||calm||ov)return;fr++;
+  const b=view==='home'?$('main.home .mouth'):view==='end'?$('.winner'):null;
+  if(b)b.innerHTML=frame(view==='end'?'win':'idle',fr);
+  const l=view==='ask'&&$('#lips');
+  if(l&&(playing||G.phase==='show'||G.phase==='mark'))l.innerHTML=frame(playing?'time':'idle',fr);
+},110);
+/* Full-screen scene; the game clock is stopped meanwhile, a tap skips it */
+let ov=null;
+const TWICE=350; // a second tap this soon after the screen changed was meant for the old screen
+function scene(id,say,n,done=()=>{}){
+  if(!cfg.anim){done();return}
+  const d=document.createElement('div');d.id='ov';d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;
+  document.body.append(d);let f=0;const g=d.firstChild;
+  const step=()=>{g.innerHTML=frame(id,calm?n-3:f);SFX[id]?.(f);if(++f>=n)fin()};
+  const fin=()=>{if(ov!==d)return;clearInterval(t);ov=null;since=performance.now();d.remove();done();tune()};
+  const born=performance.now();ov=d;music(null);const t=setInterval(step,110);step();d.onclick=()=>{if(performance.now()-born>TWICE)fin()};
+}
+function run(){
+  if(document.hidden){playing=false;show('ask');return}
+  playing=true;end=performance.now()+left*1000;lastBeep=99;show('ask');
+  clearInterval(tick);tick=setInterval(()=>{
+    G.left=left=Math.max(0,(end-performance.now())/1000);
+    const s=Math.ceil(left);$('#sec').textContent=fa(s);
+    document.body.classList.toggle('low',s<=5);
+    if(s<=5&&s>0&&s<lastBeep){lastBeep=s;fx((b,t)=>{DRUM.k(b,t);tone(b,t,s<=2?990:660,.09,'triangle',.2)})}
+    if(!left)timeUp();
+  },100);
+}
+function halt(){playing=false;clearInterval(tick)}
+function clockFor(s){left=G.left=G.lim=s}
+function pause(){if(!playing)return;halt();G.left=left;save();show('ask')}
+const ANSWER=12;
+function timeUp(){
+  halt();buzz([200,80,300]);
+  if(G.phase==='answer')return judge(false,'Out of time!');
+  if(G.phase==='fin')return A.stop();
+  reveal();scene('samovar','Time’s up!',20);if(!cfg.anim)beep(170,.3,'square',.12);
+}
+function reveal(){halt();sel=null;G.phase='show';save();show('ask')}
+/* remember the state before a verdict, so a wrong tap can be taken back */
+const mark=()=>{G.prev=null;G.prev=JSON.stringify({score:G.score,pick:G.pick,q:G.q})};
+function judge(ok,say,cut){
+  const q=G.q,w=q.who;halt();mark();sel=null;
+  if(ok){
+    G.score[w]+=q.val;q.won=w;if(G.turn==='hand')G.pick=w;const steal=q.out.length;reveal();
+    fx(GOOD[yes%GOOD.length]);
+    if(steal)scene('cat','Stolen!',13);else{const [id,t]=YES[yes%YES.length];scene(id,t,15)}
+    yes++;return}
+  if(cut!=null)q.cut.push(cut);
+  if(G.lose)G.score[w]-=q.val;
+  q.out.push(w);q.who=null;buzz(150);
+  const [id,t]=FOUL[no++%FOUL.length];
+  if(q.dbl||q.seen||q.out.length>=G.n||G.how==='four'&&q.cut.length>=3)reveal();
+  else{G.phase='ask';clockFor(Math.max(8,Math.min(G.sec,q.rest||0)));save();show('ask');scene(id,say||t,18,run);if(!cfg.anim)beep(170,.3,'square',.12);return}
+  scene(id,say||t,18);if(!cfg.anim)beep(170,.3,'square',.12);
+}
+function newGame(){
+  const n=count(),t=cfg.mode==='team',names=cfg[t?'tn':'sn'].slice(0,n).map((x,i)=>x.trim()||(t?TN:SN)[i]);
+  // by chance: your own questions always come along while five of them are still new, and stay out after that
+  const own=mine.filter(m=>!used.includes(m.q)).length>=5?catList().slice(-1):[];
+  const cs=mix(cfg.pick==='own'?catList().filter(c=>cfg.cats.includes(c.id)):[...own,...mix(cats).slice(0,cfg.size-own.length)]);
+  G={n,names,score:names.map(()=>0),pick:Math.random()*n|0,cats:cs.map(c=>c.name),
+    cells:cs.map(c=>{const not=[];return ROWS[cfg.level].map(lv=>take(c.id,lv,not))}),
+    how:cfg.how,turn:cfg.turn,sec:cfg.sec,lim:cfg.sec,lose:cfg.lose,fin:cfg.fin,t:0,phase:'grid',q:null,prev:null};
+  if(cfg.dbl){const spots=mix(cs.flatMap((_,c)=>[2,3,4].map(r=>[c,r]))),a=spots[0];for(const [c,r] of cs.length>4?[a,spots.find(s=>s[0]!==a[0])]:[a])G.cells[c][r].dbl=true}
+  save();show('grid');scene('dice',`${names[G.pick]} starts!`,20);
+}
+function finale(){
+  const id=pick(cats.filter(c=>!G.cats.includes(c.name))).id;
+  G.q={...take(id,cfg.level==='easy'?3:5),cat:cats.find(c=>c.id===id).name,cut:[],out:[],fin:true};seen(G.q.q);
+  G.bet=G.names.map(()=>1);G.hit=[];G.phase='wager';save();show('wager');
+}
+function finish(){G.phase='end';save();winFx();crown();show('end')}
+const A={
+  hub(){away=true;music(null);ac?.suspend();parent.postMessage('hub','*')},
+  go(v){show(v)},
+  poke(){scene(...pick([...FOUL,...YES]),18)},
+  resume(){if(/ask|answer|fin|show|mark/.test(G.phase)){left=G.left??G.sec;playing=false;show('ask')}else show(G.phase)},
+  start(){if(chosen().bad)show('setup');else newGame()},
+  more(d){cfg.solo=Math.max(2,Math.min(13,cfg.solo+ +d));store.set('cfg',cfg);show(null,true)},
+  open(k){const [c,r]=k.split('-').map(Number),x=G.cells[c][r];if(!x)return;G.cells[c][r]=null;seen(x.q);
+    G.q={...x,cat:G.cats[c],val:(r+1)*100*(x.dbl?2:1),cut:[],out:[],who:null,won:null};G.prev=null;sel=null;
+    if(x.dbl||G.turn==='turn'){G.phase='answer';G.q.who=G.pick;clockFor(G.sec)}else{G.phase='ask';clockFor(G.sec)}
+    save();if(x.dbl){show('ask');scene('dice','Double six!',22,run)}else{fx((b,t)=>run6(b,t,[4,7],.08,'tar'));run()}},
+  who(i){if(G.phase!=='ask')return;halt();G.q.who=+i;G.q.rest=left;G.phase='answer';clockFor(ANSWER);sel=null;save();fx((b,t)=>{DRUM.t(b,t);run6(b,t,[7,9],.07)});run()},
+  unwho(){halt();G.q.who=null;sel=null;G.phase='ask';clockFor(Math.max(3,G.q.rest||G.sec));save();run()},
+  opt(i){i=+i;if(G.phase!=='answer')return;if(!playing){run()}if(sel!==i){sel=i;beep(520,.08);show(null,true);return}
+    if(i===G.q.a)judge(true);else judge(false,null,i)},
+  see(){halt();G.q.seen=true;save();show()},
+  judge(v){judge(v==='1')},
+  none(){reveal()},
+  back(){G.t++;if(G.turn==='turn')G.pick=(G.pick+1)%G.n;G.prev=null;G.q=null;G.phase='grid';save();show('grid')},
+  undo(){if(!G.prev)return;halt();const p=JSON.parse(G.prev);Object.assign(G,p,{prev:null});sel=null;G.phase='answer';clockFor(ANSWER);save();playing=false;show('ask')},
+  pause,unpause(){run()},
+  finish(){if(isLeft()&&!sure){sure=true;show(null,true);return}if(G.fin)finale();else finish()},
+  bet(i){G.bet[i]=(G.bet[i]+1)%3;save();show(null,true)},
+  last(){G.phase='fin';clockFor(40);G.t++;save();run()},
+  stop(){halt();G.phase='mark';save();show('ask');scene('samovar','Pens down!',18)},
+  hit(i){i=+i;G.hit=G.hit.includes(i)?G.hit.filter(x=>x!==i):[...G.hit,i];save();show(null,true)},
+  tally(){const s=G.names.map((_,i)=>stake(i));s.forEach((x,i)=>G.score[i]+=G.hit.includes(i)?x:-x);finish()},
+  quit(){G=null;store.set('game',null);show('home')},
+  del(i){mine.splice(i,1);store.set('mine',mine);show(null,true)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||performance.now()-since<TWICE)return;const i=b.dataset.a.indexOf(':'),[a,v]=i<0?[b.dataset.a]:[b.dataset.a.slice(0,i),b.dataset.a.slice(i+1)];if(a!=='finish'&&sure){sure=false;if(view==='grid')show(null,true)}A[a](v);if(view!=='grid')sure=false});
+document.addEventListener('toggle',e=>{if(e.target.id==='extra')extra=e.target.open},true);
+document.addEventListener('change',e=>{
+  const t=e.target;if(view!=='setup')return;
+  if(t.type==='radio')cfg[t.name]=/^(team|size|sec)$/.test(t.name)?+t.value:t.value;
+  else if(t.name==='cats')cfg.cats=t.checked?[...cfg.cats,t.value]:cfg.cats.filter(c=>c!==t.value);
+  else if(t.type==='checkbox')cfg[t.id]=t.checked;
+  else return;
+  store.set('cfg',cfg);if(t.name==='music')music(null);show(null,true);document.getElementById(t.id)?.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{const m=/^name-(\d+)$/.exec(e.target.id);if(m){cfg[cfg.mode==='team'?'tn':'sn'][m[1]]=e.target.value;store.set('cfg',cfg)}});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=$('#mq').value.trim(),o=[0,1,2,3].map(i=>$('#m'+i).value.trim());
+  const err=!q?'Write the question first.':o.some(x=>!x)?'You need one right answer and three wrong ones.':new Set(o).size<4?'Two of the answers are the same.':[...bank,...mine].some(b=>b.q===q)?'That question is already in the game.':'';
+  if(err){$('#merr').textContent=err;return}
+  mine.unshift({q,o});store.set('mine',mine);show(null,true);$('#mq').focus();
+});
+document.addEventListener('keydown',e=>{if(ov){if(!e.repeat)ov.click();e.preventDefault()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else awake(/grid|ask|wager|end/.test(view))});
+addEventListener('pagehide',pause);
+addEventListener('resize',()=>{if(/grid|ask|wager/.test(view))show(null,true)});
+
+/* A new version of the page reloads it: carry the open screen and the running game over */
+const boot=d=>{if(d?.view){if(okGame(d.G))G=d.G;view=d.view;if(view==='ask')left=G?.left??0}if(!G&&/grid|ask|wager|end/.test(view))view='home';show()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>{if(playing)G.left=left;return{G,view}});
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

@@ -1,10 +1,22 @@
 # Shab Neshini (شب‌نشینی)
 
-Four party games for one phone: a forbidden-word game, charades, a quiz board and a zoomed-in photo guessing game.
-Made by Summer Kabiri.
+Four party games for one phone, made by Summer Kabiri: a forbidden-word game (لب‌گزه), charades (ادا اطوار), a quiz board (حاضرجواب) and a zoomed-in photo guessing game (ذره‌بین). Put the phone on the table or mirror it to a TV.
 
-- `site/` is what gets served. `site/zoom.html` and `site/packs/` are finished files from the zoom game's own source.
-- `src/` holds the other pages, their questions and cards. After a change, run `python3 build.py` and commit `site/` too.
-- `wrangler.jsonc` publishes `site/` as a Cloudflare Worker with static files.
+**Play:** https://mooteef.github.io/games/
 
-Photos come from Wikimedia Commons; each photo's author and licence are shown in the game and must stay there.
+No sign-up, no server, no cookies. Each player's games and scores stay in their own browser (local storage).
+
+## Change or extend it
+
+- `src/word/cards.txt`, `src/mime/cards.txt` and `src/trivia/q.txt` hold the cards and questions. In them `!` marks a harder one.
+- `src/` also holds each game's page. After a change, run `python3 build.py` (Python 3, nothing to install).
+- `docs/` is the finished site that GitHub Pages serves. Commit it with your change.
+- `docs/zoom.html` and `docs/packs/` are finished files; `build.py` does not make them.
+
+New cards, corrections and fixes are welcome: open an issue or a pull request.
+
+## Licences
+
+- Code, cards and questions: [MIT](LICENSE).
+- **Photos are not under MIT.** They come from Wikimedia Commons under CC0, CC BY, CC BY-SA or public domain. Each photo's author and licence are shown in the game and must stay with it.
+- Fonts: Lalezar and Vazirmatn, under the SIL Open Font License ([Lalezar](licenses/OFL-Lalezar.txt), [Vazirmatn](licenses/OFL-Vazirmatn.txt)).

@@ -9,7 +9,7 @@ function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],a
     :`<circle cx="${cx}" cy="22" r="44" fill="#fff"/><path d="M${cx+10} -20a44 44 0 0 1 0 84a50 50 0 0 0 0-84" fill="#e9dcd9"/><circle cx="${cx+px*18}" cy="${26+py*16}" r="17" fill="${INK}"/><circle cx="${cx+px*18+6}" cy="${19+py*16}" r="5" fill="#fff"/>`;
   const br=(cx,m)=>`<path d="M${cx-40} ${-34-brow*m*13}Q${cx} ${-58-Math.abs(brow)*8} ${cx+40} ${-34+brow*m*13}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`;
   const arm=(sx,[hx,hy])=>`<path d="M${sx} 150Q${(sx+hx)/2+(sx<200?-30:30)} ${(150+hy)/2+20} ${hx} ${hy}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="21" fill="#fff"/><path d="M${hx-8} ${hy-14}v-16M${hx+3} ${hy-16}v-17M${hx+13} ${hy-11}v-13" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`;
-  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#ffbe1a"/>`;
+  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#0e7a9c"/>`;
   return `<ellipse cx="${200+x}" cy="394" rx="${150-y*-.2}" ry="11" fill="${INK}" opacity=".2"/>`+
   `<g transform="translate(${200+x+jit(f,1,2.5)} ${392+y+jit(f,2,2)}) rotate(${tilt+jit(f,3,1.3)}) scale(${2-sq} ${sq}) translate(-200 -392)">`+
   leg(150,kL,-1)+leg(250,kR,1)+

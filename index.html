@@ -137,7 +137,7 @@ $('#won-open').onclick=()=>{
 tools();
 
 /* "What shall we play?": asks how many people, then the panels light up in turn and one is chosen */
-const FEW=['trivia','zoom'],WHY={word:'یکی توضیح می‌دهد، بقیه داد می‌زنند.',mime:'وقتش است یکی آبرویش را بگذارد وسط.',trivia:'ببینیم کی واقعاً حاضرجواب است.',zoom:'چشم‌ها را تیز کنید.'};
+const FEW=['trivia','zoom'],WHY={word:'یکی حدس می‌زند، بقیه خودشان را می‌کشند تا توضیح بدهند.',mime:'وقتش است یکی آبرویش را بگذارد وسط.',trivia:'ببینیم کی واقعاً حاضرجواب است.',zoom:'چشم‌ها را تیز کنید.'};
 let few=false,last='';
 $('#pick-open').onclick=()=>{
   $('#pick').innerHTML=`<h2 id="pick-h">چند نفرید؟</h2><p>بگویید تا بازی را ما انتخاب کنیم.</p><div class="row"><button id="pick-few">۲ یا ۳ نفر</button><button id="pick-many">۴ نفر یا بیشتر</button></div>`;

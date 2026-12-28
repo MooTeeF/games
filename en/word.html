@@ -821,15 +821,15 @@ const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]
 const HUB=window.name==='hub'?'<button class="hub" data-a="hub">All games</button>':'';
 const V={
 home(){return `${HUB}<main class="home"><button class="mouth" data-a="bite" aria-label="See a gag">${still('idle')}</button>
-<h1>Bite Your Lip</h1><p>Describe the word to your team. But if a forbidden word slips out, you lose a point!</p>
+<h1>Bite Your Lip</h1><p>One person guesses while their whole team explains. But if a forbidden word slips out, you lose a point!</p>
 <div class="row">${G&&!G.done?`<button class="main bigbtn" data-a="resume">Keep playing</button><button data-a="go:setup">New game</button>`:`<button class="main bigbtn" data-a="go:setup">Start a game</button>${G?`<button data-a="resume">Last result</button>`:''}`}
 <button data-a="go:rules">How to play</button><button data-a="go:mine">My cards</button></div></main>`},
 
 rules(){return `<main>${head('How to play')}<ol class="rules">
 <li>Split into two to four teams of at least two people. One phone is enough for everyone.</li>
-<li>Each turn, one person takes the phone and describes the red word to their own team. Teammates must not see the card.</li>
+<li>Each turn, one person guesses and must not see the card. The rest of their team can see it and explain the red word to them. Swap the guesser every turn.</li>
 <li>You can’t say the word, any part of it, a close relative of it, or the five forbidden words. No translating, pointing or acting either.</li>
-<li>Someone from another team sits beside the speaker, watches the card and calls out mistakes.</li>
+<li>The other teams can see the card too, and catch any mistakes.</li>
 <li>Tap a button after each card: “Got it” wins a point, “Oops” loses one, and “Skip” scores nothing.</li>
 <li>The mouth slowly closes. When the samovar boils over, time is up.</li>
 <li>You can correct the results at the end of a turn. If the game ends in a tie, you play one more round.</li></ol>
@@ -852,7 +852,7 @@ setup(){
 <button class="main bigbtn" data-a="start" ${n<20?'disabled':''}>Let’s go</button></main>`},
 
 ready(){const i=cur();return `${HUB}<main><div class="dude">${still('idle')}</div><div class="say"><p>${G.rounds&&round()>G.rounds?'Extra round, because you tied':`Round ${fa(round())}${G.rounds?` of ${fa(G.rounds)}`:''}`}</p>
-<h2>${esc(G.names[i])}</h2><p>Hand the phone to the speaker and keep the card away from teammates. Someone from another team sits beside them to catch mistakes.</p>${cfg.tv?'<p><b>Playing on a TV? Teammates sit with their backs to it!</b></p>':''}
+<h2>${esc(G.names[i])}</h2><p>One person guesses, the rest explain. Only the guesser can’t see the card! Other teams, catch mistakes.</p>${cfg.tv?'<p><b>Playing on a TV? The guesser sits with their back to it!</b></p>':''}
 <div class="row" style="justify-content:center"><button class="bigbtn" data-a="begin">I’m ready</button><button class="quiet" data-a="go:board">Scores</button></div></div></main>`},
 
 play(){const c=G.card,p=G.pass-passes();return `<main>

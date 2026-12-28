@@ -223,19 +223,19 @@ Butterfly
 Shark
 Frog
 Horse
-Cat washing itself
-Dog chasing its tail
+Cat
+Dog
 !Chameleon
 !Sloth
-!Ostrich hiding its head
+!Ostrich
 !Woodpecker
-!Peacock showing off
+!Peacock
 !Hedgehog
 !Flamingo
 !Praying mantis
-!Bear waking up in spring
+!Bear
 !Owl
-!Mosquito at 3 a.m.
+!Mosquito
 !Octopus
 #job Jobs
 Dentist
@@ -282,8 +282,8 @@ Changing a light bulb
 Looking for your keys
 Frying an egg
 !Parallel parking
-!Opening a stubborn jar
-!Assembling flat-pack furniture
+!Opening a jar
+!Building furniture
 !Untangling headphones
 !Putting on tight jeans
 !Changing a diaper
@@ -307,14 +307,14 @@ Baby's first steps
 !A gift you hate
 !Pinning the tail on the donkey
 !Best man's speech
-!Uncle dancing after dinner
-!Goodbye at the door that lasts an hour
+!Bad dancing
+!Saying goodbye
 !Sneaking away from a party
 !Holding in a laugh
 !Forgetting someone's name
 !Three-legged race
 !Wrapping a bicycle
-!Eating one more plate to be polite
+!Being too full
 #feel Feelings and states
 Angry
 In love
@@ -335,9 +335,9 @@ Shy
 !Hangry
 !Déjà vu
 !Brain freeze
-!Pins and needles in your leg
+!Pins and needles
 !Stage fright
-!Hiccups at a funeral
+!Hiccups
 !Trying not to cry
 !Second thoughts
 #sport Sport and games
@@ -414,13 +414,13 @@ Swing
 !Parachute
 !Typewriter
 !Revolving door
-!Popcorn machine
+!Popcorn
 !Metal detector
 !Bubble wrap
 !Mousetrap
 !Accordion
 !Contact lenses
-!Vending machine that ate your coin
+!Vending machine
 #tale Fairy tales and legends
 Cinderella
 Pinocchio
@@ -444,7 +444,7 @@ Aladdin
 !Humpty Dumpty
 !Trojan horse
 !Rapunzel
-!Snow White biting the apple
+!Snow White
 #funny Funny situations
 Slipping on a banana peel
 Stepping on Lego
@@ -453,22 +453,22 @@ Bird poop on your head
 Chewing gum in your hair
 A fly in your soup
 Spilling coffee on your shirt
-!Talking to a baby on video call
-!Waving back at someone who wasn't waving at you
-!Sneezing with your mouth full
+!Video call
+!Waving at a stranger
+!Sneezing
 !Pretending to understand
-!Phone falling on your face in bed
-!Dancing until someone walks in
-!Toilet paper stuck to your shoe
+!Dropping your phone
+!Dancing alone
+!Toilet paper on your shoe
 !Pulling a door that says push
 !Chasing a bus
 !Ice cream falling off the cone
 !A wasp in the car
 !Laughing at the wrong moment
-!Shoe stuck in an escalator
+!Losing a shoe
 !Falling asleep in a meeting
-!Smelling the milk to check it
-!Your zipper has been open all day
+!Sour milk
+!Open zipper
 </script>
 <script>
 {
@@ -537,7 +537,7 @@ function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],a
     :`<circle cx="${cx}" cy="22" r="44" fill="#fff"/><path d="M${cx+10} -20a44 44 0 0 1 0 84a50 50 0 0 0 0-84" fill="#e9dcd9"/><circle cx="${cx+px*18}" cy="${26+py*16}" r="17" fill="${INK}"/><circle cx="${cx+px*18+6}" cy="${19+py*16}" r="5" fill="#fff"/>`;
   const br=(cx,m)=>`<path d="M${cx-40} ${-34-brow*m*13}Q${cx} ${-58-Math.abs(brow)*8} ${cx+40} ${-34+brow*m*13}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`;
   const arm=(sx,[hx,hy])=>`<path d="M${sx} 150Q${(sx+hx)/2+(sx<200?-30:30)} ${(150+hy)/2+20} ${hx} ${hy}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="21" fill="#fff"/><path d="M${hx-8} ${hy-14}v-16M${hx+3} ${hy-16}v-17M${hx+13} ${hy-11}v-13" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`;
-  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#ffbe1a"/>`;
+  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#0e7a9c"/>`;
   return `<ellipse cx="${200+x}" cy="394" rx="${150-y*-.2}" ry="11" fill="${INK}" opacity=".2"/>`+
   `<g transform="translate(${200+x+jit(f,1,2.5)} ${392+y+jit(f,2,2)}) rotate(${tilt+jit(f,3,1.3)}) scale(${2-sq} ${sq}) translate(-200 -392)">`+
   leg(150,kL,-1)+leg(250,kR,1)+
@@ -829,7 +829,7 @@ const clues=c=>{const n=c.w.split(' ').length;return[esc(c.c==='mine'?'Our own c
 const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]===m);if(window.name==='hub'&&w.length===1)parent.postMessage({win:w[0]},'*')};
 const HUB=window.name==='hub'?'<button class="hub" data-a="hub">All games</button>':'';
 const V={
-peek(){const c=G.card;return `<main><div class="dude">${still('hush')}</div><div class="say"><p>Actor only! Everyone else, eyes shut.</p><h2 class="secret ${c.w.length>22?'long':''}">${esc(c.w)}</h2><p>${esc(clues(c)[0])}, ${fa(c.p)} point${c.p===1?'':'s'}</p><button class="bigbtn" data-a="seen">Got it, start</button></div></main>`},
+peek(){const c=G.card;return `<main><div class="dude">${still('eyes')}</div><div class="say"><p>Actor only! Everyone else, eyes shut.</p><h2 class="secret ${c.w.length>22?'long':''}">${esc(c.w)}</h2><p>${esc(clues(c)[0])}, ${fa(c.p)} point${c.p===1?'':'s'}</p><button class="bigbtn" data-a="seen">Got it, start</button></div></main>`},
 home(){return `${HUB}<main class="home"><button class="mouth" data-a="bite" aria-label="See a gag">${still('idle')}</button>
 <h1>All Hands</h1><p>Act it out with your hands and face. Make one sound and you lose a point!</p>
 <div class="row">${G&&!G.done?`<button class="main bigbtn" data-a="resume">Keep playing</button><button data-a="go:setup">New game</button>`:`<button class="main bigbtn" data-a="go:setup">Start a game</button>${G?`<button data-a="resume">Last result</button>`:''}`}
@@ -919,7 +919,7 @@ let fr=0,react=null;
 setInterval(()=>{
   if(document.hidden||calm)return;fr++;
   const box=view==='home'?$('main.home .mouth'):view==='ready'||view==='peek'?$('.dude'):view==='board'&&G?.done?$('.winner'):null;
-  if(box)box.innerHTML=frame(view==='board'?'win':view==='peek'?'hush':'idle',fr);
+  if(box)box.innerHTML=frame(view==='board'?'win':view==='peek'?'eyes':'idle',fr);
   const l=view==='play'&&$('#lips');
   if(l){if(react&&++react.f>=react.n)react=null;if(react||playing)l.innerHTML=react?frame(react.id,react.f):frame('time',fr)}
 },110);

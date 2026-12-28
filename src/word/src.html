@@ -241,15 +241,15 @@ const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]
 const HUB=window.name==='hub'?'<button class="hub" data-a="hub">همه‌ی بازی‌ها</button>':'';
 const V={
 home(){return `${HUB}<main class="home"><button class="mouth" data-a="bite" aria-label="دیدن یک شوخی">${still('idle')}</button>
-<h1>لب‌گزه</h1><p>کلمه را برای هم‌تیمی‌هایت توضیح بده، ولی اگر کلمه‌ی ممنوع از دهانت بپرد، امتیاز کم می‌شود!</p>
+<h1>لب‌گزه</h1><p>یک نفر حدس می‌زند، بقیه‌ی تیم برایش توضیح می‌دهند. اگر کلمه‌ی ممنوع از دهانتان بپرد، امتیاز کم می‌شود!</p>
 <div class="row">${G&&!G.done?`<button class="main bigbtn" data-a="resume">ادامه‌ی بازی</button><button data-a="go:setup">بازی تازه</button>`:`<button class="main bigbtn" data-a="go:setup">شروع بازی</button>${G?`<button data-a="resume">نتیجه‌ی بازی قبل</button>`:''}`}
 <button data-a="go:rules">قانون‌ها</button><button data-a="go:mine">کارت‌های من</button></div></main>`},
 
 rules(){return `<main>${head('قانون‌ها')}<ol class="rules">
 <li>دو تا چهار تیم شوید. هر تیم دست‌کم دو نفر می‌خواهد و یک گوشی برای همه بس است.</li>
-<li>در هر نوبت، یک نفر گوشی را برمی‌دارد و کلمه‌ی قرمز را برای تیم خودش توضیح می‌دهد. هم‌تیمی‌ها نباید کارت را ببینند.</li>
+<li>در هر نوبت، یک نفر از تیم حدس می‌زند و نباید کارت را ببیند. بقیه‌ی تیم کارت را می‌بینند و کلمه‌ی قرمز را برایش توضیح می‌دهند. هر نوبت حدس‌زن را عوض کنید.</li>
 <li>گفتن خود کلمه، بخشی از آن، هم‌خانواده‌اش یا پنج کلمه‌ی ممنوع روی کارت خطاست. ترجمه، اشاره و ادا هم قبول نیست.</li>
-<li>یک نفر از تیم حریف کنار گوینده می‌نشیند، کارت را می‌بیند و خطاها را می‌گیرد.</li>
+<li>تیم حریف هم کارت را می‌بیند و خطاها را می‌گیرد.</li>
 <li>بعد از هر کارت یک دکمه بزنید: «درست» یک امتیاز دارد، «خطا» یک امتیاز کم می‌کند و «رد» امتیازی ندارد.</li>
 <li>دهان کم‌کم بسته می‌شود. وقتی سماور جوش آمد، وقت تمام است.</li>
 <li>آخر نوبت می‌توانید نتیجه‌ها را درست کنید. اگر آخر بازی مساوی شوید، یک دور دیگر بازی می‌کنید.</li></ol>
@@ -272,7 +272,7 @@ setup(){
 <button class="main bigbtn" data-a="start" ${n<20?'disabled':''}>بزن بریم</button></main>`},
 
 ready(){const i=cur();return `${HUB}<main><div class="dude">${still('idle')}</div><div class="say"><p>${G.rounds&&round()>G.rounds?'دور اضافه، چون مساوی شدید':`دور ${fa(round())}${G.rounds?` از ${fa(G.rounds)}`:''}`}</p>
-<h2>${esc(G.names[i])}</h2><p>گوشی را به گوینده بدهید؛ هم‌تیمی‌ها کارت را نبینند. یک نفر از تیم حریف کنارش بنشیند و خطاها را بگیرد.</p>${cfg.tv?'<p><b>اگر روی تلویزیون بازی می‌کنید، هم‌تیمی‌ها پشت به آن بنشینند!</b></p>':''}
+<h2>${esc(G.names[i])}</h2><p>یک نفر حدس می‌زند، بقیه‌ی تیم برایش توضیح می‌دهند. فقط حدس‌زن نباید کارت را ببیند! تیم حریف خطاها را بگیرد.</p>${cfg.tv?'<p><b>اگر روی تلویزیون بازی می‌کنید، حدس‌زن پشت به آن بنشیند!</b></p>':''}
 <div class="row" style="justify-content:center"><button class="bigbtn" data-a="begin">آماده‌ام</button><button class="quiet" data-a="go:board">جدول امتیازها</button></div></div></main>`},
 
 play(){const c=G.card,p=G.pass-passes();return `<main>

@@ -245,7 +245,7 @@ const clues=c=>{const n=c.w.split(' ').length;return[esc(c.c==='mine'?'کارت 
 const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]===m);if(window.name==='hub'&&w.length===1)parent.postMessage({win:w[0]},'*')};
 const HUB=window.name==='hub'?'<button class="hub" data-a="hub">همه‌ی بازی‌ها</button>':'';
 const V={
-peek(){const c=G.card;return `<main><div class="dude">${still('hush')}</div><div class="say"><p>فقط بازیگر ببیند! بقیه چشم‌ها بسته.</p><h2 class="secret ${c.w.length>22?'long':''}">${esc(c.w)}</h2><p>${esc(clues(c)[0])}، ${fa(c.p)} امتیاز</p><button class="bigbtn" data-a="seen">دیدم، شروع</button></div></main>`},
+peek(){const c=G.card;return `<main><div class="dude">${still('eyes')}</div><div class="say"><p>فقط بازیگر ببیند! بقیه چشم‌ها بسته.</p><h2 class="secret ${c.w.length>22?'long':''}">${esc(c.w)}</h2><p>${esc(clues(c)[0])}، ${fa(c.p)} امتیاز</p><button class="bigbtn" data-a="seen">دیدم، شروع</button></div></main>`},
 home(){return `${HUB}<main class="home"><button class="mouth" data-a="bite" aria-label="دیدن یک شوخی">${still('idle')}</button>
 <h1>ادا اطوار</h1><p>پانتومیم خودمانی: با دست و صورت نشانش بده، ولی اگر صدایت دربیاید، امتیاز کم می‌شود!</p>
 <div class="row">${G&&!G.done?`<button class="main bigbtn" data-a="resume">ادامه‌ی بازی</button><button data-a="go:setup">بازی تازه</button>`:`<button class="main bigbtn" data-a="go:setup">شروع بازی</button>${G?`<button data-a="resume">نتیجه‌ی بازی قبل</button>`:''}`}
@@ -335,7 +335,7 @@ let fr=0,react=null;
 setInterval(()=>{
   if(document.hidden||calm)return;fr++;
   const box=view==='home'?$('main.home .mouth'):view==='ready'||view==='peek'?$('.dude'):view==='board'&&G?.done?$('.winner'):null;
-  if(box)box.innerHTML=frame(view==='board'?'win':view==='peek'?'hush':'idle',fr);
+  if(box)box.innerHTML=frame(view==='board'?'win':view==='peek'?'eyes':'idle',fr);
   const l=view==='play'&&$('#lips');
   if(l){if(react&&++react.f>=react.n)react=null;if(react||playing)l.innerHTML=react?frame(react.id,react.f):frame('time',fr)}
 },110);

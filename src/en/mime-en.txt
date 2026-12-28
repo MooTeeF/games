@@ -69,19 +69,19 @@ Butterfly
 Shark
 Frog
 Horse
-Cat washing itself
-Dog chasing its tail
+Cat
+Dog
 !Chameleon
 !Sloth
-!Ostrich hiding its head
+!Ostrich
 !Woodpecker
-!Peacock showing off
+!Peacock
 !Hedgehog
 !Flamingo
 !Praying mantis
-!Bear waking up in spring
+!Bear
 !Owl
-!Mosquito at 3 a.m.
+!Mosquito
 !Octopus
 #job Jobs
 Dentist
@@ -128,8 +128,8 @@ Changing a light bulb
 Looking for your keys
 Frying an egg
 !Parallel parking
-!Opening a stubborn jar
-!Assembling flat-pack furniture
+!Opening a jar
+!Building furniture
 !Untangling headphones
 !Putting on tight jeans
 !Changing a diaper
@@ -153,14 +153,14 @@ Baby's first steps
 !A gift you hate
 !Pinning the tail on the donkey
 !Best man's speech
-!Uncle dancing after dinner
-!Goodbye at the door that lasts an hour
+!Bad dancing
+!Saying goodbye
 !Sneaking away from a party
 !Holding in a laugh
 !Forgetting someone's name
 !Three-legged race
 !Wrapping a bicycle
-!Eating one more plate to be polite
+!Being too full
 #feel Feelings and states
 Angry
 In love
@@ -181,9 +181,9 @@ Shy
 !Hangry
 !Déjà vu
 !Brain freeze
-!Pins and needles in your leg
+!Pins and needles
 !Stage fright
-!Hiccups at a funeral
+!Hiccups
 !Trying not to cry
 !Second thoughts
 #sport Sport and games
@@ -260,13 +260,13 @@ Swing
 !Parachute
 !Typewriter
 !Revolving door
-!Popcorn machine
+!Popcorn
 !Metal detector
 !Bubble wrap
 !Mousetrap
 !Accordion
 !Contact lenses
-!Vending machine that ate your coin
+!Vending machine
 #tale Fairy tales and legends
 Cinderella
 Pinocchio
@@ -290,7 +290,7 @@ Aladdin
 !Humpty Dumpty
 !Trojan horse
 !Rapunzel
-!Snow White biting the apple
+!Snow White
 #funny Funny situations
 Slipping on a banana peel
 Stepping on Lego
@@ -299,19 +299,19 @@ Bird poop on your head
 Chewing gum in your hair
 A fly in your soup
 Spilling coffee on your shirt
-!Talking to a baby on video call
-!Waving back at someone who wasn't waving at you
-!Sneezing with your mouth full
+!Video call
+!Waving at a stranger
+!Sneezing
 !Pretending to understand
-!Phone falling on your face in bed
-!Dancing until someone walks in
-!Toilet paper stuck to your shoe
+!Dropping your phone
+!Dancing alone
+!Toilet paper on your shoe
 !Pulling a door that says push
 !Chasing a bus
 !Ice cream falling off the cone
 !A wasp in the car
 !Laughing at the wrong moment
-!Shoe stuck in an escalator
+!Losing a shoe
 !Falling asleep in a meeting
-!Smelling the milk to check it
-!Your zipper has been open all day
+!Sour milk
+!Open zipper

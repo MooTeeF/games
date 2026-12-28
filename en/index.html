@@ -141,7 +141,7 @@ $('#won-open').onclick=()=>{
 tools();
 
 /* "What shall we play?": asks how many people, then the panels light up in turn and one is chosen */
-const FEW=['trivia','zoom'],WHY={word:'One explains, everyone else shouts.',mime:'Time for someone to lose their dignity.',trivia:'Let’s see who is really quick.',zoom:'Look closely.'};
+const FEW=['trivia','zoom'],WHY={word:'One guesses, everyone else tries desperately to explain.',mime:'Time for someone to lose their dignity.',trivia:'Let’s see who is really quick.',zoom:'Look closely.'};
 let few=false,last='';
 $('#pick-open').onclick=()=>{
   $('#pick').innerHTML=`<h2 id="pick-h">How many of you?</h2><p>Tell us and we’ll choose the game.</p><div class="row"><button id="pick-few">2 or 3</button><button id="pick-many">4 or more</button></div>`;

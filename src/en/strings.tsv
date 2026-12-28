@@ -13,7 +13,7 @@
 چشمت زدن!	Jinxed!
 همه‌ی بازی‌ها	All games
 دیدن یک شوخی	See a gag
-کلمه را برای هم‌تیمی‌هایت توضیح بده، ولی اگر کلمه‌ی ممنوع از دهانت بپرد، امتیاز کم می‌شود!	Describe the word to your team. But if a forbidden word slips out, you lose a point!
+یک نفر حدس می‌زند، بقیه‌ی تیم برایش توضیح می‌دهند. اگر کلمه‌ی ممنوع از دهانتان بپرد، امتیاز کم می‌شود!	One person guesses while their whole team explains. But if a forbidden word slips out, you lose a point!
 ادامه‌ی بازی	Keep playing
 بازی تازه	New game
 شروع بازی	Start a game
@@ -21,9 +21,9 @@
 قانون‌ها	How to play
 کارت‌های من	My cards
 دو تا چهار تیم شوید. هر تیم دست‌کم دو نفر می‌خواهد و یک گوشی برای همه بس است.	Split into two to four teams of at least two people. One phone is enough for everyone.
-در هر نوبت، یک نفر گوشی را برمی‌دارد و کلمه‌ی قرمز را برای تیم خودش توضیح می‌دهد. هم‌تیمی‌ها نباید کارت را ببینند.	Each turn, one person takes the phone and describes the red word to their own team. Teammates must not see the card.
+در هر نوبت، یک نفر از تیم حدس می‌زند و نباید کارت را ببیند. بقیه‌ی تیم کارت را می‌بینند و کلمه‌ی قرمز را برایش توضیح می‌دهند. هر نوبت حدس‌زن را عوض کنید.	Each turn, one person guesses and must not see the card. The rest of their team can see it and explain the red word to them. Swap the guesser every turn.
 گفتن خود کلمه، بخشی از آن، هم‌خانواده‌اش یا پنج کلمه‌ی ممنوع روی کارت خطاست. ترجمه، اشاره و ادا هم قبول نیست.	You can’t say the word, any part of it, a close relative of it, or the five forbidden words. No translating, pointing or acting either.
-یک نفر از تیم حریف کنار گوینده می‌نشیند، کارت را می‌بیند و خطاها را می‌گیرد.	Someone from another team sits beside the speaker, watches the card and calls out mistakes.
+تیم حریف هم کارت را می‌بیند و خطاها را می‌گیرد.	The other teams can see the card too, and catch any mistakes.
 بعد از هر کارت یک دکمه بزنید: «درست» یک امتیاز دارد، «خطا» یک امتیاز کم می‌کند و «رد» امتیازی ندارد.	Tap a button after each card: “Got it” wins a point, “Oops” loses one, and “Skip” scores nothing.
 دهان کم‌کم بسته می‌شود. وقتی سماور جوش آمد، وقت تمام است.	The mouth slowly closes. When the samovar boils over, time is up.
 آخر نوبت می‌توانید نتیجه‌ها را درست کنید. اگر آخر بازی مساوی شوید، یک دور دیگر بازی می‌کنید.	You can correct the results at the end of a turn. If the game ends in a tie, you play one more round.
@@ -69,8 +69,8 @@
 دور اضافه، چون مساوی شدید	Extra round, because you tied
 دور	Round
 از	of
-گوشی را به گوینده بدهید؛ هم‌تیمی‌ها کارت را نبینند. یک نفر از تیم حریف کنارش بنشیند و خطاها را بگیرد.	Hand the phone to the speaker and keep the card away from teammates. Someone from another team sits beside them to catch mistakes.
-اگر روی تلویزیون بازی می‌کنید، هم‌تیمی‌ها پشت به آن بنشینند!	Playing on a TV? Teammates sit with their backs to it!
+یک نفر حدس می‌زند، بقیه‌ی تیم برایش توضیح می‌دهند. فقط حدس‌زن نباید کارت را ببیند! تیم حریف خطاها را بگیرد.	One person guesses, the rest explain. Only the guesser can’t see the card! Other teams, catch mistakes.
+اگر روی تلویزیون بازی می‌کنید، حدس‌زن پشت به آن بنشیند!	Playing on a TV? The guesser sits with their back to it!
 آماده‌ام	I’m ready
 جدول امتیازها	Scores
 این نوبت:	This turn:
@@ -290,7 +290,7 @@
 هر بازی که کسی ببرد، یک تاج می‌گیرد.	Every game won earns a crown.
 ادامه بدهیم	Keep going
 از اول بشماریم	Start over
-یکی توضیح می‌دهد، بقیه داد می‌زنند.	One explains, everyone else shouts.
+یکی حدس می‌زند، بقیه خودشان را می‌کشند تا توضیح بدهند.	One guesses, everyone else tries desperately to explain.
 وقتش است یکی آبرویش را بگذارد وسط.	Time for someone to lose their dignity.
 ببینیم کی واقعاً حاضرجواب است.	Let’s see who is really quick.
 چشم‌ها را تیز کنید.	Look closely.

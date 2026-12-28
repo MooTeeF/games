@@ -11,7 +11,7 @@ const TN=['تیم انار','تیم نعنا','تیم آلبالو','تیم گر
 const SN=['انار','نعنا','پسته','گردو','زرشک','هلو','فندق','نبات','بادام','خرما','ریحان','گیلاس','لواشک'];
 const DEF={mode:'team',team:3,solo:6,tn:TN,sn:SN,size:5,cats:[],pick:'rand',how:'four',turn:'hand',sec:20,level:'mix',lose:true,dbl:true,fin:true,anim:true,sound:true,music:'low'};
 /* What was saved may be old or damaged: keep only values the game still knows */
-const VALID={mode:['team','solo'],team:[2,3,4],size:[4,5,6],pick:['rand','own'],how:['four','open'],turn:['hand','turn'],sec:[15,20,30],level:['easy','mix','hard'],music:['off','low','high']};
+const VALID={mode:['team','solo','one'],team:[2,3,4],size:[4,5,6],pick:['rand','own'],how:['four','open'],turn:['hand','turn'],sec:[15,20,30],level:['easy','mix','hard'],music:['off','low','high']};
 const list=x=>Array.isArray(x)?x:[], texts=x=>list(x).filter(t=>typeof t==='string');
 const cfg=(c=>{
   const r={};for(const k in DEF)r[k]=(VALID[k]?VALID[k].includes(c[k]):typeof c[k]===typeof DEF[k])?c[k]:DEF[k];
@@ -32,7 +32,9 @@ const save=()=>store.set('game',G);
 const pick=a=>a[Math.random()*a.length|0];
 const mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const catList=()=>[...cats,...(mine.length>=5?[{id:'mine',name:'سؤال‌های خودمان'}]:[])];
-const count=()=>cfg.mode==='team'?cfg.team:cfg.solo;
+const count=()=>cfg.mode==='one'?1:cfg.mode==='team'?cfg.team:cfg.solo;
+/* Alone, you play against your own best score for the same length and difficulty */
+const one=()=>G.n===1, best=()=>store.get('best')||{};
 const chosen=()=>{const on=catList().filter(c=>cfg.cats.includes(c.id)).length;return{on,bad:cfg.pick==='own'&&on!==cfg.size}};
 /* Question levels for the five rows, from 100 up to 500 */
 const ROWS={easy:[1,1,2,2,3],mix:[2,3,4,4,5],hard:[3,4,4,5,5]};
@@ -55,16 +57,16 @@ const box=(k,t)=>`<label><input type="checkbox" id="${k}" ${cfg[k]?'checked':''}
 
 /* Inside the page that holds all the games, offer the way back to it */
 /* The menu page counts who won tonight */
-const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]===m);if(window.name==='hub'&&w.length===1)parent.postMessage({win:w[0]},'*')};
+const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]===m);if(window.name==='hub'&&w.length===1&&!one())parent.postMessage({win:w[0]},'*')};
 const HUB=window.name==='hub'?'<button class="hub" data-a="hub">همه‌ی بازی‌ها</button>':'';
 const V={
 home(){return `${HUB}<main class="home"><button class="mouth" data-a="poke" aria-label="حاضرجواب">${still('idle')}</button>
-<h1>حاضرجواب</h1><p>با یک گوشی و چند تا دوست بازی کنید. یک سؤال انتخاب کنید، زودتر از بقیه دستتان را بالا ببرید و جواب بدهید!</p>
+<h1>حاضرجواب</h1><p>با یک گوشی و چند تا دوست بازی کنید. یک سؤال انتخاب کنید، زودتر از بقیه دستتان را بالا ببرید و جواب بدهید! تنهایی هم می‌شود.</p>
 <div class="row">${G&&G.phase!=='end'?`<button class="main bigbtn" data-a="resume">ادامه‌ی بازی</button><button data-a="go:setup">بازی تازه</button>`:`<button class="main bigbtn" data-a="go:setup">شروع بازی</button>${G?'<button data-a="resume">نتیجه‌ی بازی قبل</button>':''}`}
 <button data-a="go:rules">قانون‌ها</button><button data-a="go:mine">سؤال‌های من</button></div></main>`},
 
 rules(){return `<main>${head('قانون‌ها')}<ol class="rules">
-<li>گروهی یا نفری بازی کنید. یک نفر گوشی را نگه می‌دارد و دکمه‌ها را می‌زند.</li>
+<li>گروهی یا نفری بازی کنید. یک نفر گوشی را نگه می‌دارد و دکمه‌ها را می‌زند. اگر تنها هستید، «تک‌نفره» را بزنید و رکورد خودتان را بشکنید.</li>
 <li>هر دندان یک سؤال است. هر چه امتیازش بیشتر، سؤالش سخت‌تر.</li>
 <li>هر کس زودتر دستش را بالا برد، روی اسمش بزنید تا جواب بدهد.</li>
 <li>برای ثبت جواب، دو بار روی گزینه بزنید.</li>
@@ -75,11 +77,11 @@ rules(){return `<main>${head('قانون‌ها')}<ol class="rules">
 <button class="main bigbtn" data-a="go:setup">شروع بازی</button></main>`},
 
 setup(){
-  const t=cfg.mode==='team',n=count(),list=catList(),{on,bad}=chosen();
+  const t=cfg.mode==='team',solo=cfg.mode==='one',n=count(),list=catList(),{on,bad}=chosen();
   return `<main>${head('بازی تازه')}
-<fieldset><legend>چطور بازی می‌کنید؟</legend>${radio('mode',[['team','گروهی'],['solo','نفری']])}</fieldset>
-<fieldset><legend>${t?'گروه‌ها':'بازیکن‌ها'}</legend>${t?radio('team',[[2,'۲ گروه'],[3,'۳ گروه'],[4,'۴ گروه']]):`<div class="step"><button data-a="more:1" aria-label="یکی بیشتر" ${n>12?'disabled':''}>+</button><span>${fa(n)} نفر</span><button data-a="more:-1" aria-label="یکی کمتر" ${n<3?'disabled':''}>−</button></div>`}
-<div class="names" style="margin-top:12px">${cfg[t?'tn':'sn'].slice(0,n).map((x,i)=>`<input type="text" ${team(i)} id="name-${i}" maxlength="${t?18:12}" aria-label="اسم ${t?'گروه':'بازیکن'} ${fa(i+1)}" autocomplete="off" value="${esc(x)}">`).join('')}</div></fieldset>
+<fieldset><legend>چطور بازی می‌کنید؟</legend>${radio('mode',[['team','گروهی'],['solo','نفری'],['one','تک‌نفره']])}</fieldset>
+${solo?'':`<fieldset><legend>${t?'گروه‌ها':'بازیکن‌ها'}</legend>${t?radio('team',[[2,'۲ گروه'],[3,'۳ گروه'],[4,'۴ گروه']]):`<div class="step"><button data-a="more:1" aria-label="یکی بیشتر" ${n>12?'disabled':''}>+</button><span>${fa(n)} نفر</span><button data-a="more:-1" aria-label="یکی کمتر" ${n<3?'disabled':''}>−</button></div>`}
+<div class="names" style="margin-top:12px">${cfg[t?'tn':'sn'].slice(0,n).map((x,i)=>`<input type="text" ${team(i)} id="name-${i}" maxlength="${t?18:12}" aria-label="اسم ${t?'گروه':'بازیکن'} ${fa(i+1)}" autocomplete="off" value="${esc(x)}">`).join('')}</div></fieldset>`}
 <fieldset><legend>سؤال‌ها چقدر سخت باشند؟</legend>${radio('level',[['easy','آسان'],['mix','معمولی'],['hard','سخت']])}</fieldset>
 ${bad?`<p class="err" role="status">باید ${fa(cfg.size)} دسته انتخاب کنید. الان ${fa(on)} تا انتخاب شده.</p>`:''}
 <button class="main bigbtn" data-a="start" ${bad?'disabled':''}>بزن بریم</button>
@@ -88,13 +90,13 @@ ${bad?`<p class="err" role="status">باید ${fa(cfg.size)} دسته انتخا
 <fieldset><legend>دسته‌ها</legend>${radio('pick',[['rand','شانسی'],['own','خودمان انتخاب می‌کنیم']])}
 ${cfg.pick==='own'?`<p style="margin-top:12px"><b>${fa(on)} از ${fa(cfg.size)} دسته</b></p><div class="opts" style="margin-top:8px">${list.map(c=>`<label><input type="checkbox" name="cats" id="cat-${c.id}" value="${c.id}" ${cfg.cats.includes(c.id)?'checked':''}><span>${c.name}</span></label>`).join('')}</div>`:''}</fieldset>
 <fieldset><legend>جواب دادن</legend>${radio('how',[['four','چهارگزینه‌ای'],['open','بدون گزینه (سخت‌تر)']])}</fieldset>
-<fieldset><legend>اول کی جواب بدهد؟</legend>${radio('turn',[['hand','هر کس زودتر دستش را بالا برد'],['turn','نوبتی']])}</fieldset>
+${solo?'':`<fieldset><legend>اول کی جواب بدهد؟</legend>${radio('turn',[['hand','هر کس زودتر دستش را بالا برد'],['turn','نوبتی']])}</fieldset>`}
 <fieldset><legend>وقت فکر کردن</legend>${radio('sec',[[15,'۱۵ ثانیه'],[20,'۲۰ ثانیه'],[30,'۳۰ ثانیه']])}</fieldset>
 <fieldset><legend>آهنگ</legend>${radio('music',[['off','خاموش'],['low','آرام'],['high','بلند']])}</fieldset>
 <fieldset><legend>چیزهای دیگر</legend><div class="opts">${box('lose','جواب غلط امتیاز کم کند')}${box('dbl','جفت‌شیش (دو برابر)')}${box('fin','سؤال آخر با شرط‌بندی')}${box('anim','انیمیشن‌های خنده‌دار')}${box('sound','صداهای بامزه')}</div></fieldset>
 </details></main>`},
 
-grid(){const k=isLeft();return `<main><div class="head"><button data-a="go:home">خانه</button><h2>${k?`${esc(G.names[G.pick])}، انتخاب کن!`:'جدول تمام شد!'}</h2>${k?`<button data-a="finish">${sure?'مطمئنید؟':G.fin?'برویم سؤال آخر':'پایان بازی'}</button>`:`<button class="main" data-a="finish">${G.fin?'سؤال آخر':'نتیجه‌ی بازی'}</button>`}</div>
+grid(){const k=isLeft();return `<main><div class="head"><button data-a="go:home">خانه</button><h2>${k?one()?'یک سؤال انتخاب کن!':`${esc(G.names[G.pick])}، انتخاب کن!`:'جدول تمام شد!'}</h2>${k?`<button data-a="finish">${sure?'مطمئنید؟':G.fin?'برویم سؤال آخر':'پایان بازی'}</button>`:`<button class="main" data-a="finish">${G.fin?'سؤال آخر':'نتیجه‌ی بازی'}</button>`}</div>
 <div class="jaw" style="--c:${G.cats.length}">${G.cats.map(c=>`<div class="gum">${esc(c)}</div>`).join('')}${[0,1,2,3,4].map(r=>G.cats.map((c,i)=>G.cells[i][r]?`<button data-a="open:${i}-${r}" aria-label="${esc(c)}، ${fa((r+1)*100)}">${fa((r+1)*100)}</button>`:'<div class="hole"></div>').join('')).join('')}</div>
 ${strip(G.names.map((_,i)=>`<div class="pl ${i===G.pick&&k?'on':''}" ${team(i)}>${chip(i)}</div>`).join(''))}</main>`},
 
@@ -104,9 +106,9 @@ ask(){const q=G.q,p=G.phase,sh=p==='show'||p==='mark',live=p==='ask'||p==='answe
   const os=G.how==='four'?q.o.map(opt).join(''):sh||q.seen?`<div class="ans">${esc(q.o[q.a])}</div>`:p==='answer'?'<button class="show" data-a="see">جواب را نشان بده</button>':'';
   let act='';
   if(p==='ask')act=`<div class="head"><p>${q.out.length?'کی می‌خواهد سؤال را بدزدد؟':'کی زودتر دستش را بالا برد؟'}</p>${G.prev?'<button class="quiet" data-a="undo">برگرداندن</button>':''}</div>${strip(G.names.map((_,i)=>`<button class="pl" ${team(i)} data-a="who:${i}" ${q.out.includes(i)?'disabled':''}>${chip(i)}</button>`).join(''))}`;
-  if(p==='answer')act=q.seen?`<div class="say" ${team(q.who)}>${esc(G.names[q.who])} درست گفت؟</div><div class="row"><button class="goodb bigbtn" data-a="judge:1">درست</button><button class="badb bigbtn" data-a="judge:0">غلط</button></div>`
-    :`<div class="say" ${team(q.who)}>${esc(G.names[q.who])}، جوابت چیه؟</div>${q.dbl||G.turn==='turn'&&!q.out.length?'':'<div class="row"><button class="quiet" data-a="unwho">اشتباه زدم</button></div>'}`;
-  if(p==='show')act=`<div class="say" ${q.won!=null?team(q.won):'style="--team:var(--ink)"'}>${q.won!=null?`${esc(G.names[q.won])}، ${fa(q.val)} امتیاز!`:'کسی امتیاز نگرفت'}</div><div class="row">${G.prev?'<button class="quiet" data-a="undo">برگرداندن</button>':''}<button class="main bigbtn" data-a="back">ادامه</button></div>`;
+  if(p==='answer')act=q.seen?`<div class="say" ${team(q.who)}>${one()?'درست گفتی؟':`${esc(G.names[q.who])} درست گفت؟`}</div><div class="row"><button class="goodb bigbtn" data-a="judge:1">درست</button><button class="badb bigbtn" data-a="judge:0">غلط</button></div>`
+    :`<div class="say" ${team(q.who)}>${one()?'جوابت چیه؟':`${esc(G.names[q.who])}، جوابت چیه؟`}</div>${q.dbl||G.turn==='turn'&&!q.out.length?'':'<div class="row"><button class="quiet" data-a="unwho">اشتباه زدم</button></div>'}`;
+  if(p==='show')act=`<div class="say" ${q.won!=null?team(q.won):'style="--team:var(--ink)"'}>${one()?q.won!=null?`${fa(q.val)} امتیاز!`:'این یکی نشد!':q.won!=null?`${esc(G.names[q.won])}، ${fa(q.val)} امتیاز!`:'کسی امتیاز نگرفت'}</div><div class="row">${G.prev&&!one()?'<button class="quiet" data-a="undo">برگرداندن</button>':''}<button class="main bigbtn" data-a="back">ادامه</button></div>`;
   if(p==='fin')act=`<div class="say" style="--team:var(--ink)">همه روی کاغذ بنویسید!</div><div class="row"><button class="bigbtn" data-a="stop">همه نوشتند</button></div>`;
   if(p==='mark')act=`<div class="head"><p>روی اسم هر کس که درست نوشته بزنید.</p><button class="main" data-a="tally">ثبت امتیازها</button></div>${strip(G.names.map((_,i)=>`<button class="pl ${G.hit.includes(i)?'yes':'off'}" aria-pressed="${G.hit.includes(i)}" ${team(i)} data-a="hit:${i}"><span>${esc(G.names[i])}</span><b>${G.hit.includes(i)?'✓':'✗'}</b></button>`).join(''))}`;
   return `<main><div class="clock"><div class="big" id="sec" role="timer">${live&&!q.seen?fa(Math.ceil(left)):''}</div><div id="lips">${still(sh?'idle':'time')}</div>
@@ -116,11 +118,15 @@ ${live&&!q.seen?`<div class="row">${p==='ask'?'<button data-a="none">هیچ‌ک
 <div class="act">${act}</div></main>`},
 
 wager(){return `<main><div><p>سؤال آخر از دسته‌ی</p><h2>${esc(G.q.cat)}</h2></div>
-<p>هر کس چقدر شرط می‌بندد؟ روی اسم بزنید تا شرطش عوض شود. درست بنویسد همان را می‌گیرد، غلط بنویسد از دست می‌دهد.</p>
+<p>${one()?'چقدر شرط می‌بندی؟ روی اسمت بزن تا شرط عوض شود. درست بگویی همان را می‌گیری، غلط بگویی از دست می‌دهی.':'هر کس چقدر شرط می‌بندد؟ روی اسم بزنید تا شرطش عوض شود. درست بنویسد همان را می‌گیرد، غلط بنویسد از دست می‌دهد.'}</p>
 ${strip(G.names.map((_,i)=>`<button class="pl" ${team(i)} data-a="bet:${i}"><div>${chip(i)}</div><div><small>${['هیچی','نصف','همه'][G.bet[i]]}</small><small>${fa(stake(i))}</small></div></button>`).join(''))}
 <button class="main bigbtn" data-a="last">سؤال را نشان بده</button></main>`},
 
-end(){const o=G.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]),w=o.filter(x=>x[0]===o[0][0]);
+end(){if(one()){const s=G.score[0],b=G.best??s;return `<main><div class="winner">${still('win')}</div><h2>${G.rec?'رکورد تازه!':s<b?'این بار نشد، دوباره!':'خسته نباشی!'}</h2>
+<div class="strip" style="--per:1;--lper:1"><div class="pl" ${team(0)}><span>امتیاز تو</span><b>${sgn(s)}</b></div><div class="pl" ${team(1)}><span>رکورد تو</span><b>${sgn(b)}</b></div></div>
+<p>${fa(G.right||0)} جواب درست از ${fa(G.asked||0)} سؤال</p>
+<div class="row"><button class="main bigbtn" data-a="start">یک بازی دیگر</button><button data-a="quit">صفحه‌ی اول</button></div></main>`}
+const o=G.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]),w=o.filter(x=>x[0]===o[0][0]);
 return `<main><div class="winner">${still('win')}</div><h2>${w.length>1?`${w.length>3?fa(w.length)+' نفر':w.map(x=>esc(G.names[x[1]])).join(' و ')} مساوی شدند!`:`${esc(G.names[w[0][1]])} برد!`}</h2>
 <div class="strip ${G.n>8?'many':''}" style="--per:${G.n>4?2:1};--lper:${G.n>8?4:G.n>4?2:1}">${o.map(([s,i])=>`<div class="pl" ${team(i)}><span>${esc(G.names[i])}</span><b>${sgn(s)}</b></div>`).join('')}</div>
 <div class="row"><button class="main bigbtn" data-a="start">یک بازی دیگر</button><button data-a="quit">صفحه‌ی اول</button></div></main>`},
@@ -188,12 +194,12 @@ const mark=()=>{G.prev=null;G.prev=JSON.stringify({score:G.score,pick:G.pick,q:G
 function judge(ok,say,cut){
   const q=G.q,w=q.who;halt();mark();sel=null;
   if(ok){
-    G.score[w]+=q.val;q.won=w;if(G.turn==='hand')G.pick=w;const steal=q.out.length;reveal();
+    G.score[w]+=q.val;q.won=w;G.right=(G.right||0)+1;if(G.turn==='hand')G.pick=w;const steal=q.out.length;reveal();
     fx(GOOD[yes%GOOD.length]);
     if(steal)scene('cat','دزدی موفق!',13);else{const [id,t]=YES[yes%YES.length];scene(id,t,15)}
     yes++;return}
   if(cut!=null)q.cut.push(cut);
-  if(G.lose)G.score[w]-=q.val;
+  if(G.lose||q.fin)G.score[w]-=q.val;
   q.out.push(w);q.who=null;buzz(150);
   const [id,t]=FOUL[no++%FOUL.length];
   if(q.dbl||q.seen||q.out.length>=G.n||G.how==='four'&&q.cut.length>=3)reveal();
@@ -201,22 +207,24 @@ function judge(ok,say,cut){
   scene(id,say||t,18);if(!cfg.anim)beep(170,.3,'square',.12);
 }
 function newGame(){
-  const n=count(),t=cfg.mode==='team',names=cfg[t?'tn':'sn'].slice(0,n).map((x,i)=>x.trim()||(t?TN:SN)[i]);
+  const n=count(),t=cfg.mode==='team',names=n===1?['امتیاز تو']:cfg[t?'tn':'sn'].slice(0,n).map((x,i)=>x.trim()||(t?TN:SN)[i]);
   // by chance: your own questions always come along while five of them are still new, and stay out after that
   const own=mine.filter(m=>!used.includes(m.q)).length>=5?catList().slice(-1):[];
   const cs=mix(cfg.pick==='own'?catList().filter(c=>cfg.cats.includes(c.id)):[...own,...mix(cats).slice(0,cfg.size-own.length)]);
   G={n,names,score:names.map(()=>0),pick:Math.random()*n|0,cats:cs.map(c=>c.name),
     cells:cs.map(c=>{const not=[];return ROWS[cfg.level].map(lv=>take(c.id,lv,not))}),
-    how:cfg.how,turn:cfg.turn,sec:cfg.sec,lim:cfg.sec,lose:cfg.lose,fin:cfg.fin,t:0,phase:'grid',q:null,prev:null};
+    how:cfg.how,turn:n===1?'turn':cfg.turn,kind:`${cfg.size}-${cfg.level}-${cfg.how}`,right:0,asked:0,sec:cfg.sec,lim:cfg.sec,lose:cfg.lose,fin:cfg.fin,t:0,phase:'grid',q:null,prev:null};
   if(cfg.dbl){const spots=mix(cs.flatMap((_,c)=>[2,3,4].map(r=>[c,r]))),a=spots[0];for(const [c,r] of cs.length>4?[a,spots.find(s=>s[0]!==a[0])]:[a])G.cells[c][r].dbl=true}
-  save();show('grid');scene('dice',`${names[G.pick]} شروع می‌کنه!`,20);
+  save();show('grid');scene('dice',n===1?'بزن بریم!':`${names[G.pick]} شروع می‌کنه!`,20);
 }
 function finale(){
   const id=pick(cats.filter(c=>!G.cats.includes(c.name))).id;
   G.q={...take(id,cfg.level==='easy'?3:5),cat:cats.find(c=>c.id===id).name,cut:[],out:[],fin:true};seen(G.q.q);
   G.bet=G.names.map(()=>1);G.hit=[];G.phase='wager';save();show('wager');
 }
-function finish(){G.phase='end';save();winFx();crown();show('end')}
+function finish(){
+  if(one()&&G.phase!=='end'){const b=best(),k=G.kind;G.rec=G.score[0]>0&&b[k]!=null&&G.score[0]>b[k];G.best=Math.max(b[k]??G.score[0],G.score[0]);store.set('best',{...b,[k]:G.best})}
+  G.phase='end';save();winFx();crown();show('end')}
 const A={
   hub(){away=true;music(null);ac?.suspend();parent.postMessage('hub','*')},
   go(v){show(v)},
@@ -224,7 +232,7 @@ const A={
   resume(){if(/ask|answer|fin|show|mark/.test(G.phase)){left=G.left??G.sec;playing=false;show('ask')}else show(G.phase)},
   start(){if(chosen().bad)show('setup');else newGame()},
   more(d){cfg.solo=Math.max(2,Math.min(13,cfg.solo+ +d));store.set('cfg',cfg);show(null,true)},
-  open(k){const [c,r]=k.split('-').map(Number),x=G.cells[c][r];if(!x)return;G.cells[c][r]=null;seen(x.q);
+  open(k){const [c,r]=k.split('-').map(Number),x=G.cells[c][r];if(!x)return;G.cells[c][r]=null;seen(x.q);G.asked=(G.asked||0)+1;
     G.q={...x,cat:G.cats[c],val:(r+1)*100*(x.dbl?2:1),cut:[],out:[],who:null,won:null};G.prev=null;sel=null;
     if(x.dbl||G.turn==='turn'){G.phase='answer';G.q.who=G.pick;clockFor(G.sec)}else{G.phase='ask';clockFor(G.sec)}
     save();if(x.dbl){show('ask');scene('dice','جفت‌شیش!',22,run)}else{fx((b,t)=>run6(b,t,[4,7],.08,'tar'));run()}},
@@ -235,12 +243,12 @@ const A={
   see(){halt();G.q.seen=true;save();show()},
   judge(v){judge(v==='1')},
   none(){reveal()},
-  back(){G.t++;if(G.turn==='turn')G.pick=(G.pick+1)%G.n;G.prev=null;G.q=null;G.phase='grid';save();show('grid')},
+  back(){G.t++;if(G.q.fin)return finish();if(G.turn==='turn')G.pick=(G.pick+1)%G.n;G.prev=null;G.q=null;G.phase='grid';save();show('grid')},
   undo(){if(!G.prev)return;halt();const p=JSON.parse(G.prev);Object.assign(G,p,{prev:null});sel=null;G.phase='answer';clockFor(ANSWER);save();playing=false;show('ask')},
   pause,unpause(){run()},
   finish(){if(isLeft()&&!sure){sure=true;show(null,true);return}if(G.fin)finale();else finish()},
   bet(i){G.bet[i]=(G.bet[i]+1)%3;save();show(null,true)},
-  last(){G.phase='fin';clockFor(40);G.t++;save();run()},
+  last(){if(one()){Object.assign(G.q,{who:0,won:null,val:stake(0)});G.asked=(G.asked||0)+1;G.phase='answer';clockFor(40);G.t++;save();run();return}G.phase='fin';clockFor(40);G.t++;save();run()},
   stop(){halt();G.phase='mark';save();show('ask');scene('samovar','قلم‌ها پایین!',18)},
   hit(i){i=+i;G.hit=G.hit.includes(i)?G.hit.filter(x=>x!==i):[...G.hit,i];save();show(null,true)},
   tally(){const s=G.names.map((_,i)=>stake(i));s.forEach((x,i)=>G.score[i]+=G.hit.includes(i)?x:-x);finish()},

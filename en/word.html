@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Bite Your Lip</title>
+<title>Bite Your Tongue</title>
 <meta name="claude:search" content="A forbidden-word party game in English for two to four teams sharing one phone. Describe the word without saying five forbidden ones while a cartoon mouth slowly closes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="../fonts/lalezar-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -821,7 +821,7 @@ const crown=()=>{const m=Math.max(...G.score),w=G.names.filter((_,i)=>G.score[i]
 const HUB=window.name==='hub'?'<button class="hub" data-a="hub">All games</button>':'';
 const V={
 home(){return `${HUB}<main class="home"><button class="mouth" data-a="bite" aria-label="See a gag">${still('idle')}</button>
-<h1>Bite Your Lip</h1><p>One person guesses while their whole team explains. But if a forbidden word slips out, you lose a point!</p>
+<h1>Bite Your Tongue</h1><p>One person guesses while their whole team explains. But if a forbidden word slips out, you lose a point!</p>
 <div class="row">${G&&!G.done?`<button class="main bigbtn" data-a="resume">Keep playing</button><button data-a="go:setup">New game</button>`:`<button class="main bigbtn" data-a="go:setup">Start a game</button>${G?`<button data-a="resume">Last result</button>`:''}`}
 <button data-a="go:rules">How to play</button><button data-a="go:mine">My cards</button></div></main>`},
 

@@ -31,7 +31,7 @@ Four party games for one phone, in Persian and English, made by Summer Kabiri. P
 - The `.html` files, `en/`, `fonts/` and `packs/` beside this file are the finished site that GitHub Pages serves. Commit them with your change.
 - `zoom.html`, `en/zoom.html` and `packs/` are finished files; `build.py` does not make them.
 
-New cards, corrections and fixes are welcome: open an issue or a pull request.
+New cards, corrections and fixes are welcome, and a card is one line of text. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
 
 ## Licences
 

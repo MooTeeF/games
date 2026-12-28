@@ -89,4 +89,4 @@ for p,at,name,d,lang in (('index.html','','شب‌نشینی','چهار بازی
     write(p,s.replace('<style>','<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n<style>',1))
 pages=['']+[f'{g}.html' for g in SAY]
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(
-    f'<url><loc>{URL}{at}{g}</loc><xhtml:link rel="alternate" hreflang="fa" href="{URL}{g}"/><xhtml:link rel="alternate" hreflang="en" href="{URL}en/{g}"/></url>\n' for at in ('','en/') for g in pages)+'</urlset>\n')
+    f'<url><loc>{URL}{at}{g}</loc><xhtml:link rel="alternate" hreflang="fa" href="{URL}{g}"/><xhtml:link rel="alternate" hreflang="en" href="{URL}en/{g}"/></url>\n' for at in ('','en/') for g in pages)+f'<url><loc>{URL}bazi-dorehami.html</loc></url>\n</urlset>\n')

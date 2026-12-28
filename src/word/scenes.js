@@ -4,17 +4,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const INK='#35082a', G1='#f0a500', G2='#b87400';
 const jit=(f,k,a)=>(((Math.sin((f+1)*12.9898+k*78.233)*43758.5453)%1+1)%1-.5)*2*a;
 const g=(x,y,r,s,body)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
-function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],aR=[420,230],kL=0,kR=0,hat='',on='',must=0}={}){
-  const d=(1-o)*88, eye=(cx,i)=>shut>i?`<circle cx="${cx}" cy="22" r="44" fill="#f5c9b0"/><path d="M${cx-34} 28Q${cx} 52 ${cx+34} 28" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`
-    :`<circle cx="${cx}" cy="22" r="44" fill="#fff"/><path d="M${cx+10} -20a44 44 0 0 1 0 84a50 50 0 0 0 0-84" fill="#e9dcd9"/><circle cx="${cx+px*18}" cy="${26+py*16}" r="17" fill="${INK}"/><circle cx="${cx+px*18+6}" cy="${19+py*16}" r="5" fill="#fff"/>`;
-  const br=(cx,m)=>`<path d="M${cx-40} ${-34-brow*m*13}Q${cx} ${-58-Math.abs(brow)*8} ${cx+40} ${-34+brow*m*13}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`;
-  const arm=(sx,[hx,hy])=>`<path d="M${sx} 150Q${(sx+hx)/2+(sx<200?-30:30)} ${(150+hy)/2+20} ${hx} ${hy}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="19" fill="#f5c9b0"/><path d="M${hx-8} ${hy-14}v-16M${hx+3} ${hy-16}v-17M${hx+13} ${hy-11}v-13" stroke="#f5c9b0" stroke-width="9" stroke-linecap="round"/>`;
-  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#0e7a9c"/>`;
-  return `<ellipse cx="${200+x}" cy="394" rx="${150-y*-.2}" ry="11" fill="${INK}" opacity=".2"/>`+
-  `<g transform="translate(${200+x+jit(f,1,2.5)} ${392+y+jit(f,2,2)}) rotate(${tilt+jit(f,3,1.3)}) scale(${2-sq} ${sq}) translate(-200 -392)">`+
-  leg(150,kL,-1)+leg(250,kR,1)+
-  `<g transform="translate(0 ${d})">${arm(48,[aL[0],aL[1]-d*.4])}${eye(146,0)}${eye(254,.5)}${br(146,1)}${br(254,-1)}${lips(o)}${must?`<path d="M200 62C170 40 120 52 92 88C130 80 165 96 200 78C235 96 270 80 308 88C280 52 230 40 200 62Z" fill="${INK}"/>`:''}${hat}${arm(352,[aR[0],aR[1]-d*.4])}${on}</g></g>`;
-}
+/* How body.js dresses the character in this game */
+const SKIN=['#f5c9b0','#e8b094'], SHOE=['#0e7a9c','#075a75'], HAT=()=>'', GLOVE='', CUFF='#fff', HELD=()=>'';
 const P={
  slipper:`<path d="M-66 0C-70 -34 -30 -40 0 -30S66 -40 72 -4S40 36 4 28S-62 36 -66 0Z" fill="#075a75"/><path d="M-60 -4C-62 -32 -28 -36 0 -27S62 -36 66 -6S38 28 4 21S-58 28 -60 -4Z" fill="#1fa3c9"/><path d="M0 -34C26 -44 52 -40 62 -24L58 22C40 34 18 32 4 26Q24 -4 0 -34Z" fill="#0b7fa3"/><path d="M22 -34v60M40 -36v62" stroke="#7fd6ec" stroke-width="5"/>`,
  melon:`<circle r="86" fill="#1d6b2f"/><path d="M-60 -60Q-30 0 -60 60M-22 -83Q6 0 -22 83M24 -83Q50 0 24 83M62 -58Q80 0 62 58" fill="none" stroke="#0d4119" stroke-width="13"/><path d="M-52 -46Q-30 -70 -4 -72" stroke="#7cc47f" stroke-width="8" fill="none" stroke-linecap="round"/>`,

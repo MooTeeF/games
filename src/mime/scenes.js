@@ -4,17 +4,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const INK='#35082a', G1='#f0a500', G2='#b87400';
 const jit=(f,k,a)=>(((Math.sin((f+1)*12.9898+k*78.233)*43758.5453)%1+1)%1-.5)*2*a;
 const g=(x,y,r,s,body)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
-function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],aR=[420,230],kL=0,kR=0,hat=P.beret,on='',must=0}={}){
-  const d=(1-o)*88, eye=(cx,i)=>shut>i?`<circle cx="${cx}" cy="22" r="44" fill="#f5c9b0"/><path d="M${cx-34} 28Q${cx} 52 ${cx+34} 28" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`
-    :`<circle cx="${cx}" cy="22" r="44" fill="#fff"/><path d="M${cx+10} -20a44 44 0 0 1 0 84a50 50 0 0 0 0-84" fill="#e9dcd9"/><circle cx="${cx+px*18}" cy="${26+py*16}" r="17" fill="${INK}"/><circle cx="${cx+px*18+6}" cy="${19+py*16}" r="5" fill="#fff"/>`;
-  const br=(cx,m)=>`<path d="M${cx-40} ${-34-brow*m*13}Q${cx} ${-58-Math.abs(brow)*8} ${cx+40} ${-34+brow*m*13}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`;
-  const arm=(sx,[hx,hy])=>`<path d="M${sx} 150Q${(sx+hx)/2+(sx<200?-30:30)} ${(150+hy)/2+20} ${hx} ${hy}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="21" fill="#fff"/><path d="M${hx-8} ${hy-14}v-16M${hx+3} ${hy-16}v-17M${hx+13} ${hy-11}v-13" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`;
-  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#0e7a9c"/>`;
-  return `<ellipse cx="${200+x}" cy="394" rx="${150-y*-.2}" ry="11" fill="${INK}" opacity=".2"/>`+
-  `<g transform="translate(${200+x+jit(f,1,2.5)} ${392+y+jit(f,2,2)}) rotate(${tilt+jit(f,3,1.3)}) scale(${2-sq} ${sq}) translate(-200 -392)">`+
-  leg(150,kL,-1)+leg(250,kR,1)+
-  `<g transform="translate(0 ${d})">${arm(48,[aL[0],aL[1]-d*.4])}${eye(146,0)}${eye(254,.5)}${br(146,1)}${br(254,-1)}${lips(o)}${must?`<path d="M200 62C170 40 120 52 92 88C130 80 165 96 200 78C235 96 270 80 308 88C280 52 230 40 200 62Z" fill="${INK}"/>`:''}${hat}${arm(352,[aR[0],aR[1]-d*.4])}${on}</g></g>`;
-}
+/* How body.js dresses the character in this game */
+const SKIN=['#f5c9b0','#e8b094'], SHOE=['#ffbe1a','#d99a00'], HAT=()=>P.beret, GLOVE='#fff', CUFF='#0e7a9c', HELD=()=>'';
 const P={
  beret:`<path d="M96 -48C70 -120 180 -146 262 -118C318 -98 322 -58 300 -46C240 -66 160 -66 96 -48Z" fill="#35082a"/><path d="M196 -128q4 -18 14 -22" stroke="#35082a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M118 -76Q140 -112 196 -114" stroke="#7a3a68" stroke-width="8" stroke-linecap="round" fill="none"/>`,
  tape:`<g transform="rotate(-4 200 150)"><path d="M60 112l10 12l-10 12l10 12l-10 12l10 12l-10 12h280l-10 -12l10 -12l-10 -12l10 -12l-10 -12l10 -12z" fill="#b9b3bd"/><path d="M70 128h260" stroke="#e4e0e6" stroke-width="9"/></g>`,
@@ -35,7 +26,7 @@ const F={
  wall(f){const s=Math.floor(f/4)%4,u=f%4<1?14:0;return dude(f,{o:.15,px:s%2?.8:-.8,py:-.2,brow:-.6,aL:[s<2?30:80,[40,150,40,120][s]-u],aR:[s<2?320:370,[150,40,120,40][s]-u],tilt:s%2?3:-3})},
  rope(f){const k=f%8,p=k<5?k/5:1-(k-5)/3;return dude(f,{o:.1+.3*p,tilt:-6-10*p,x:-24*p,px:1,brow:1,aL:[300-60*p,150],aR:[420-70*p,130],kR:k>5?20:0})},
  idle(f){const k=f%110;if(k<36)return F.wall(k);if(k<72)return F.rope(k-36);const b=k===84||k===85;return dude(f,{o:0,px:Math.round(Math.sin(f/9)*1.4),shut:b?1:0,aL:k>92?[-10,60+(f%2)*26]:[-14,235],aR:[414,235]})},
- hush(f){return dude(f,{o:0,px:Math.round(Math.sin(f/5)*1.3),brow:-.7,aL:[-14,235],aR:[212,118]})},
+ hush(f){return dude(f,{o:0,px:Math.round(Math.sin(f/5)*1.3),brow:-.7,aL:[-14,235],aR:[212,172],gR:2})},
  eyes(f){return dude(f,{o:0,sq:f<2?.86:1,shut:1,aL:[112,30],aR:[288,30],tilt:f%4<2?3:-3})},
  tape(f){return f<5?dude(f,{o:f%2?.9:.4,aL:[-30,60],aR:[430,60],brow:.4}):dude(f,{o:0,sq:f<7?.8:1,on:P.tape,brow:-1.5,shut:f%6===0?1:0,px:f%4<2?1:-1,aL:[f%2?70:50,150],aR:[f%2?350:330,150],tilt:jit(f,8,5)})},
  time(f){const t=left/G.sec,p=left<=10;return dude(f,{o:t,px:p?jit(f,9,1.2):-.6,py:.3,brow:p?-1.4:0,aL:p?[70,10]:[-14,235],aR:p?[330,10]:[414,235],kL:p&&f%2?20:0,kR:p&&!(f%2)?20:0,

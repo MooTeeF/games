@@ -152,9 +152,9 @@ let fr=0;
 setInterval(()=>{
   if(document.hidden||calm||ov)return;fr++;
   const b=view==='home'?$('main.home .mouth'):view==='end'?$('.winner'):null;
-  if(b)b.innerHTML=frame(view==='end'?'win':'idle',fr);
+  if(b)act(b,view==='end'?'win':'idle',fr);
   const l=view==='ask'&&$('#lips');
-  if(l&&(playing||G.phase==='show'||G.phase==='mark'))l.innerHTML=frame(playing?'time':'idle',fr);
+  if(l&&(playing||G.phase==='show'||G.phase==='mark'))act(l,playing?'time':'idle',fr);
 },110);
 /* Full-screen scene; the game clock is stopped meanwhile, a tap skips it */
 let ov=null;
@@ -163,7 +163,7 @@ function scene(id,say,n,done=()=>{}){
   if(!cfg.anim){done();return}
   const d=document.createElement('div');d.id='ov';d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;if(say.length>18)d.lastChild.classList.add('long');
   document.body.append(d);let f=0;const g=d.firstChild;
-  const step=()=>{g.innerHTML=frame(id,calm?n-3:f);SFX[id]?.(f);if(++f>=n)fin()};
+  const step=()=>{act(g,id,calm?n-3:f);SFX[id]?.(f);if(++f>=n)fin()};
   const fin=()=>{if(ov!==d)return;clearInterval(t);ov=null;since=performance.now();d.remove();done();tune()};
   const born=performance.now();ov=d;music(null);const t=setInterval(step,110);step();d.onclick=()=>{if(performance.now()-born>TWICE)fin()};
 }

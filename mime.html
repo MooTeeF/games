@@ -100,7 +100,11 @@ main.home .mouth{width:min(100%,430px)}
 .mini{display:none;list-style:none;margin:0;padding:0}
 .clock{grid-template-columns:1fr minmax(120px,170px) 1fr}
 #ov{position:fixed;inset:0;z-index:9;background:var(--ground);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;cursor:pointer}
-#ov{overflow:hidden}#ov svg{overflow:visible}
+#ov{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){#ov div{animation:pop .42s cubic-bezier(.3,1.7,.5,1)}#ov p{animation:drop .5s .08s cubic-bezier(.3,1.3,.5,1) backwards}}
+@keyframes pop{0%{transform:scale(.55,.75)}45%{transform:scale(1.08,.93)}100%{transform:none}}
+@keyframes drop{0%{transform:translateY(-60px) rotate(-7deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+#ov svg{overflow:visible}
 #ov div{width:min(92vw,62vh,560px)}
 #ov p{font-size:clamp(44px,11vw,96px);text-align:center;line-height:1.15}
 .hub{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;font-size:15px!important;padding:4px 16px!important;min-height:44px;color:var(--ink)}
@@ -1083,12 +1087,12 @@ const sane=g=>g&&[2,3,4].includes(g.n)&&[g.names,g.score,g.turn].every(Array.isA
 let G=sane(store.get('game')), view='home', tick=0, end=0, left=0, playing=false, lastBeep=0;
 
 /* The mouth: o=1 is wide open, o=0 is biting its lip */
-function lips(o){
-  const ut=62-34*o, dip=ut+15, ui=122-26*o, li=126+94*o, lo=li+58-6*o, c=128;
+function lips(o,mood=0){
+  const ut=62-34*o, dip=ut+15, ui=122-26*o, li=126+94*o, lo=li+58-6*o, c=128-30*mood;
   const xs=[[104,24],[132,30],[166,33],[201,33],[235,30],[265,24]];
   const teeth=xs.map(([x,w],i)=>{const h=[24,32,41,41,32,24][i],k=Math.abs(x+w/2-201)/200,y=ui+k*k*22-10;
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${i<3?'#fff':'#f3e6e4'}"/>`}).join('');
-  return `<path d="M28 ${c}C90 ${ui-8} 140 ${ui-8} 200 ${ui-8}S310 ${ui-8} 372 ${c}C320 ${li+14} 260 ${li+14} 200 ${li+14}S80 ${li+14} 28 ${c}Z" fill="#35082a"/>
+  return `<path d="M28 ${c}C90 ${ui-8} 140 ${ui-8} 200 ${ui-8}S310 ${ui-8} 372 ${c}C320 ${li+14} 260 ${li+14} 200 ${li+14}S80 ${li+14} 28 ${c}Z" fill="#35082a" stroke="#35082a" stroke-width="7" stroke-linejoin="round"/>
 <path d="M${200-86*o} ${li+10}C${200-70*o} ${li-52*o} ${200-14*o} ${li-46*o} 200 ${li-32*o}C${200+14*o} ${li-46*o} ${200+70*o} ${li-52*o} ${200+86*o} ${li+10}Z" fill="#ef5b74"/>
 <path d="M22 ${c}C90 ${li+4} 140 ${li} 200 ${li}S310 ${li+4} 378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}S70 ${lo-6} 22 ${c}Z" fill="#c8102e"/>
 <path d="M378 ${c}C330 ${lo-6} 270 ${lo+16} 200 ${lo+16}C185 ${lo+16} 172 ${lo+16} 160 ${lo+14}C180 ${lo+8} 195 ${lo+2} 215 ${lo-3}C290 ${lo-8} 335 ${lo-40} 378 ${c}Z" fill="#94091f"/>
@@ -1104,17 +1108,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const INK='#35082a', G1='#f0a500', G2='#b87400';
 const jit=(f,k,a)=>(((Math.sin((f+1)*12.9898+k*78.233)*43758.5453)%1+1)%1-.5)*2*a;
 const g=(x,y,r,s,body)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
-function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],aR=[420,230],kL=0,kR=0,hat=P.beret,on='',must=0}={}){
-  const d=(1-o)*88, eye=(cx,i)=>shut>i?`<circle cx="${cx}" cy="22" r="44" fill="#f5c9b0"/><path d="M${cx-34} 28Q${cx} 52 ${cx+34} 28" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`
-    :`<circle cx="${cx}" cy="22" r="44" fill="#fff"/><path d="M${cx+10} -20a44 44 0 0 1 0 84a50 50 0 0 0 0-84" fill="#e9dcd9"/><circle cx="${cx+px*18}" cy="${26+py*16}" r="17" fill="${INK}"/><circle cx="${cx+px*18+6}" cy="${19+py*16}" r="5" fill="#fff"/>`;
-  const br=(cx,m)=>`<path d="M${cx-40} ${-34-brow*m*13}Q${cx} ${-58-Math.abs(brow)*8} ${cx+40} ${-34+brow*m*13}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`;
-  const arm=(sx,[hx,hy])=>`<path d="M${sx} 150Q${(sx+hx)/2+(sx<200?-30:30)} ${(150+hy)/2+20} ${hx} ${hy}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="21" fill="#fff"/><path d="M${hx-8} ${hy-14}v-16M${hx+3} ${hy-16}v-17M${hx+13} ${hy-11}v-13" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`;
-  const leg=(lx,k,m)=>`<path d="M${lx} ${250-d}Q${lx+m*(12+k*.5)} ${320-k*.6} ${lx+m*4} ${372-k}" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${lx+m*4-m*16} ${386-k}h${m*52}q${m*6} -20 ${-m*18} -22l${-m*32} -4z" fill="#0e7a9c"/>`;
-  return `<ellipse cx="${200+x}" cy="394" rx="${150-y*-.2}" ry="11" fill="${INK}" opacity=".2"/>`+
-  `<g transform="translate(${200+x+jit(f,1,2.5)} ${392+y+jit(f,2,2)}) rotate(${tilt+jit(f,3,1.3)}) scale(${2-sq} ${sq}) translate(-200 -392)">`+
-  leg(150,kL,-1)+leg(250,kR,1)+
-  `<g transform="translate(0 ${d})">${arm(48,[aL[0],aL[1]-d*.4])}${eye(146,0)}${eye(254,.5)}${br(146,1)}${br(254,-1)}${lips(o)}${must?`<path d="M200 62C170 40 120 52 92 88C130 80 165 96 200 78C235 96 270 80 308 88C280 52 230 40 200 62Z" fill="${INK}"/>`:''}${hat}${arm(352,[aR[0],aR[1]-d*.4])}${on}</g></g>`;
-}
+/* How body.js dresses the character in this game */
+const SKIN=['#f5c9b0','#e8b094'], SHOE=['#ffbe1a','#d99a00'], HAT=()=>P.beret, GLOVE='#fff', CUFF='#0e7a9c', HELD=()=>'';
 const P={
  beret:`<path d="M96 -48C70 -120 180 -146 262 -118C318 -98 322 -58 300 -46C240 -66 160 -66 96 -48Z" fill="#35082a"/><path d="M196 -128q4 -18 14 -22" stroke="#35082a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M118 -76Q140 -112 196 -114" stroke="#7a3a68" stroke-width="8" stroke-linecap="round" fill="none"/>`,
  tape:`<g transform="rotate(-4 200 150)"><path d="M60 112l10 12l-10 12l10 12l-10 12l10 12l-10 12h280l-10 -12l10 -12l-10 -12l10 -12l-10 -12l10 -12z" fill="#b9b3bd"/><path d="M70 128h260" stroke="#e4e0e6" stroke-width="9"/></g>`,
@@ -1135,7 +1130,7 @@ const F={
  wall(f){const s=Math.floor(f/4)%4,u=f%4<1?14:0;return dude(f,{o:.15,px:s%2?.8:-.8,py:-.2,brow:-.6,aL:[s<2?30:80,[40,150,40,120][s]-u],aR:[s<2?320:370,[150,40,120,40][s]-u],tilt:s%2?3:-3})},
  rope(f){const k=f%8,p=k<5?k/5:1-(k-5)/3;return dude(f,{o:.1+.3*p,tilt:-6-10*p,x:-24*p,px:1,brow:1,aL:[300-60*p,150],aR:[420-70*p,130],kR:k>5?20:0})},
  idle(f){const k=f%110;if(k<36)return F.wall(k);if(k<72)return F.rope(k-36);const b=k===84||k===85;return dude(f,{o:0,px:Math.round(Math.sin(f/9)*1.4),shut:b?1:0,aL:k>92?[-10,60+(f%2)*26]:[-14,235],aR:[414,235]})},
- hush(f){return dude(f,{o:0,px:Math.round(Math.sin(f/5)*1.3),brow:-.7,aL:[-14,235],aR:[212,118]})},
+ hush(f){return dude(f,{o:0,px:Math.round(Math.sin(f/5)*1.3),brow:-.7,aL:[-14,235],aR:[212,172],gR:2})},
  eyes(f){return dude(f,{o:0,sq:f<2?.86:1,shut:1,aL:[112,30],aR:[288,30],tilt:f%4<2?3:-3})},
  tape(f){return f<5?dude(f,{o:f%2?.9:.4,aL:[-30,60],aR:[430,60],brow:.4}):dude(f,{o:0,sq:f<7?.8:1,on:P.tape,brow:-1.5,shut:f%6===0?1:0,px:f%4<2?1:-1,aL:[f%2?70:50,150],aR:[f%2?350:330,150],tilt:jit(f,8,5)})},
  time(f){const t=left/G.sec,p=left<=10;return dude(f,{o:t,px:p?jit(f,9,1.2):-.6,py:.3,brow:p?-1.4:0,aL:p?[70,10]:[-14,235],aR:p?[330,10]:[414,235],kL:p&&f%2?20:0,kR:p&&!(f%2)?20:0,
@@ -1163,6 +1158,61 @@ const F={
 const FOUL=[['tape','هیس! حرف نزن!'],['slipper','صدات دراومد!'],['wash','دهنتو آب بکش!'],['melon','ای وای، گفتی!'],['esfand','زبونتو نگه دار!']];
 const frame=(id,f)=>`<svg viewBox="-110 -170 620 590" aria-hidden="true">${F[id](f)}</svg>`;
 const still=id=>frame(id,fr);
+/* The character's body, shared by the games: it takes a pose and draws it. The number of shapes is the same for every pose,
+   so that act() below can draw the steps between two frames by moving every number part of the way.
+   A game sets SKIN, SHOE, HAT, GLOVE, CUFF and HELD before this. mood: 1 smiles, -1 frowns; gL, gR: 1 closes that hand around something, 2 points the finger beside the thumb (never the middle one). */
+const R1=v=>Math.round(v*10)/10, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+/* One eye. Its lids are drawn, not clipped: s=1 is shut, tip leans the lid (angry or sad), bend<0 makes the happy ^ shape */
+const eyeball=(cx,s,px,py,tip,bend,wide)=>{
+  const U=Array.from({length:17},(_,i)=>-Math.cos(Math.PI*i/16)),r=44,up=[],lo=[],lash=[];
+  const mid=-.92+s*1.2-wide*.2;
+  for(const u of U){const c=r*Math.sqrt(1-u*u),w=r*(mid+tip*u*(1-s*.6))+bend*s*(26*(1-u*u)-9),e=clamp(w,-c,c),l=clamp(e+(r*1.02-e)*(1-s),e,c);up.push([cx+r*u,22+e]);lo.push([cx+r*u,22+l]);if(u*u<.97)lash.push([cx+r*u,22+e+(w-e)*s])}
+  const P2=a=>a.map(([x,y])=>R1(x)+' '+R1(y)).join('L'),top=U.map(u=>[cx+(r+1)*u,22-(r+1)*Math.sqrt(1-u*u)]),bot=U.map(u=>[cx+(r+1)*u,22+(r+1)*Math.sqrt(1-u*u)]);
+  const p=18-wide*3;
+  return `<circle cx="${cx}" cy="22" r="43.5" fill="#fff"/><path d="M${cx+10} -20a43 43 0 0 1 0 84a50 50 0 0 0 0-84" fill="#e9dcd9"/><circle cx="${R1(cx+px*18)}" cy="${R1(26+py*16)}" r="${p}" fill="${INK}"/><circle cx="${R1(cx+px*18+6)}" cy="${R1(19+py*16)}" r="5.5" fill="#fff"/><circle cx="${R1(cx+px*18-6)}" cy="${R1(33+py*16)}" r="2.5" fill="#fff"/>`+
+  `<path d="M${P2(top)}L${P2([...up].reverse())}Z" fill="${SKIN[0]}"/><path d="M${P2(bot)}L${P2([...lo].reverse())}Z" fill="${SKIN[1]}"/><path d="M${P2(lash)}" fill="none" stroke="${INK}" stroke-width="${R1(5+s*4)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+};
+/* A hand that points where the forearm points: open and spread when it is up, loose when it hangs, a fist when it grips */
+const hand=(x,y,a,open,hold,m)=>{
+  const grip=Math.min(hold,1), point=hold>1?24:0, len=(6+open*13)*(1-grip)+2,sp=8+open*20,c=GLOVE||SKIN[0],c2=GLOVE?'#e4dce6':SKIN[1];
+  const fin=(t,l,ox)=>{const q=t*Math.PI/180;return `M${ox} -11L${R1(ox+Math.sin(q)*(l+6))} ${R1(-11-Math.cos(q)*(l+6))}`};
+  return `<g transform="translate(${R1(x)} ${R1(y)}) rotate(${R1(a)})"><path d="M-13 23H13" stroke="${CUFF}" stroke-width="11" stroke-linecap="round"/>`+
+  `<path d="${fin(m<0&&point?0:-sp,len-1+(m<0?point:0),-11)}${fin(0,len+3-point/6,0)}${fin(m>0&&point?0:sp,len-1+(m>0?point:0),11)}" stroke="${c}" stroke-width="11" stroke-linecap="round" fill="none"/>`+
+  `<path d="M${m*12} 4L${R1(m*(20+open*7*(1-grip)))} ${R1(-3-open*7+grip*4)}" stroke="${c2}" stroke-width="11" stroke-linecap="round"/><ellipse rx="19" ry="18" fill="${c}"/><path d="M-9 9Q0 15 10 8" fill="none" stroke="${c2}" stroke-width="5" stroke-linecap="round"/></g>`;
+};
+function dude(f,{o=.8,x=0,y=0,tilt=0,sq=1,px=0,py=0,shut=0,brow=0,aL=[-20,230],aR=[420,230],kL=0,kR=0,hat=HAT(),on='',must=0,mad=0,mood=clamp(mad?-.7:brow*.7+(o>.6&&brow>-.5?.35:0),-1,1),gL=0,gR=0}={}){
+  const d=(1-o)*88, wide=clamp(o-.7,0,.3)*3*(brow>=0?1:.4), blink=!shut&&f%43===29?1:0;
+  /* brow: above 0 is lifted and glad, below 0 is worried; mad pulls the inner ends down */
+  const lean=mad*1.5+clamp(brow,-1.7,0), lift=Math.max(0,brow)*9+wide*7;
+  /* tight shut when angry, ^ ^ when happy, plain when asleep */
+  const bend=mad?.2:brow>.4||o>.8&&brow>-.5?-1:brow<-1?.3:1, squint=mad*.3+clamp(mood-.6,0,.4)*.3;
+  const eye=(cx,i,m)=>eyeball(cx,Math.max(clamp(shut>i?1:0),blink,squint),clamp(px,-1.2,1.2),clamp(py,-1.1,1.1),m*lean*.2,bend,wide);
+  const br=(cx,m)=>{const a=-36-lift-lean*m*13,b=-36-lift+lean*m*13,c=-60-lift*1.3-Math.abs(lean)*5;const [l,r]=m>0?[4,9]:[9,4];
+    return `<path d="M${cx-42} ${R1(a)}Q${cx} ${R1(c-l)} ${cx+42} ${R1(b)}Q${cx+44} ${R1(b+r)} ${cx+36} ${R1(b+r)}Q${cx} ${R1(c+20)} ${cx-36} ${R1(a+l)}Q${cx-44} ${R1(a+l)} ${cx-42} ${R1(a)}Z" fill="${INK}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`};
+  const arm=(sx,[hx,hy],grip,m)=>{
+    const ex=(sx+hx)/2+m*(28+clamp((200-hy)/200)*8),ey=(150+hy)/2+22, a=grip>1?-6:Math.atan2(hx-ex,-(hy-ey))*180/Math.PI, open=clamp((215-hy)/110,.2,1);
+    return `<path d="M${sx} 150Q${R1(ex)} ${R1(ey)} ${R1(hx-Math.sin(a*Math.PI/180)*20)} ${R1(hy+Math.cos(a*Math.PI/180)*20)}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/>`+hand(hx,hy,a,open,grip,-m)};
+  const leg=(lx,k,m)=>{const fx=lx+m*4,fy=386-k,bx=lx+m*(12+k*.5),by=320-k*.6;
+    return `<path d="M${lx} ${R1(250-d)}Q${R1(bx)} ${R1(by)} ${fx} ${R1(fy-14)}" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><g transform="translate(${fx} ${R1(fy)}) rotate(${R1(m*clamp(k*.7,0,28))}) scale(${m} 1)"><path d="M-9 -30H9M-9 -42H9" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-15 0V-22Q-4 -28 12 -22Q18 -13 34 -11Q46 -8 45 0Z" fill="${SHOE[0]}"/><path d="M-15 0V-22L-6 -25Q-6 -10 6 0Z" fill="${SHOE[1]}"/><path d="M-17 2H46" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M10 -19L17 -11M18 -17L24 -10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`};
+  const br8=1+Math.sin(f*.42)*.008, blush=clamp(mood*1.3-.3)*.55, sh=clamp(1+y/170,.45,1);
+  return `<ellipse cx="${R1(200+x)}" cy="394" rx="${R1(150*sh)}" ry="${R1(11*sh)}" fill="${INK}" opacity=".2"/>`+
+  `<g transform="translate(${R1(200+x+jit(f,1,1.2))} ${R1(392+y+jit(f,2,1))}) rotate(${R1(tilt+jit(f,3,.7))}) scale(${2-sq*br8} ${sq*br8}) translate(-200 -392)">`+
+  leg(150,kL,-1)+leg(250,kR,1)+
+  `<g transform="translate(0 ${R1(d)})">${arm(48,[aL[0],aL[1]-d*.4],gL,-1)}${eye(146,0,1)}${eye(254,.5,-1)}${br(146,1)}${br(254,-1)}<g fill="#ff6f86" opacity="${R1(blush)}"><ellipse cx="72" cy="88" rx="21" ry="14"/><ellipse cx="328" cy="88" rx="21" ry="14"/></g>${lips(o,mood)}${must?`<path d="M200 62C170 40 120 52 92 88C130 80 165 96 200 78C235 96 270 80 308 88C280 52 230 40 200 62Z" fill="${INK}"/>`:''}${hat}${HELD([aR[0],aR[1]-d*.4])}${arm(352,[aR[0],aR[1]-d*.4],gR||(HELD([0,0])?1:0),1)}${on}</g></g>`;
+}
+/* The drawing part of the way from a to b: every number moves, if both have the same shapes. A number that jumps far is a prop
+   that starts again somewhere else, so it waits for the next frame. */
+const NUM=/#[0-9a-f]{3,6}\b|-?\d*\.?\d+(?:e-?\d+)?/gi;
+function between(a,b,t){
+  if(a.replace(NUM,'~')!==b.replace(NUM,'~'))return a;
+  const n=b.match(NUM);let i=0;
+  return a.replace(NUM,m=>{const k=n[i++];if(k===m||m[0]==='#')return m;const d=k-m;return Math.abs(d)>170?m:String(R1((+m+d*t)*10)/10)});
+}
+/* Draws frame f now and two steps on the way to the next one, before the 110 ms clock comes round again */
+function act(box,id,f){
+  const a=frame(id,f);box.innerHTML=a;const now=box.firstChild;if(calm||!F[id])return;
+  let b;for(const [ms,t] of [[37,.36],[74,.72]])setTimeout(()=>{if(box.firstChild!==now||!box.isConnected)return;b??=frame(id,f+1);const s=between(a,b,t);if(s!==a)now.innerHTML=s.slice(s.indexOf('>')+1,-6)},ms);
+}
 
 /* The band: original dance tunes and Persian instruments, all synthesised here, no recordings. Shared by every game;
    each game's music.js picks its tunes (BOOK) and adds its own effects.
@@ -1374,10 +1424,10 @@ const glass=`<path d="M-26 -44C-26 -20 -14 -14 -14 0S-28 24 -24 40H24C28 24 14 1
 const hz=n=>220*2**(n/12);
 const more={
  /* "khak be saram": both hands come down on the head and the dust rises */
- dust(f){const k=f%5,hit=k<2;return dude(f,{o:.9,sq:hit?.86:1,shut:hit?1:0,brow:1.5,py:-.5,tilt:f%10<5?-4:4,aL:hit?[128,-66]:[10,-120],aR:hit?[272,-66]:[390,-120]})
+ dust(f){const k=f%5,hit=k<2;return dude(f,{o:.9,sq:hit?.86:1,shut:hit?1:0,brow:-1.5,py:-.5,tilt:f%10<5?-4:4,aL:hit?[128,-66]:[10,-120],aR:hit?[272,-66]:[390,-120]})
    +Array.from({length:7},(_,i)=>{const t=((f%5)/5+i*.37)%1;return `<circle cx="${200+(i-3)*46+jit(f,i,8)}" cy="${-40-t*90}" r="${10+t*20}" fill="#a8764a" opacity="${.75-t*.7}"/>`}).join('')},
  /* faints; a glass of sugar water comes to the rescue */
- faint(f){const a=ease(at(f,3,8));return dude(f,{o:f<4?.95:.35,shut:f<3?0:1,brow:1.3,tilt:-82*a,x:150*a,y:-150*a,aL:f<3?[112,30]:[-30,60],aR:f<3?[288,-40]:[430,60],kL:f>8&&f%6<2?26:0})
+ faint(f){const a=ease(at(f,3,8));return dude(f,{o:f<4?.95:.35,shut:f<3?0:1,brow:-1.3,tilt:-82*a,x:150*a,y:-150*a,aL:f<3?[112,30]:[-30,60],aR:f<3?[288,-40]:[430,60],kL:f>8&&f%6<2?26:0})
    +(f>7?[0,1,2].map(i=>g(-20+Math.cos(f*.6+i*2.1)*66,60+Math.sin(f*.6+i*2.1)*22,f*20,.95,P.star)).join(''):'')
    +(f>9?g(440-120*ease(at(f,9,14)),0,-12*at(f,13,16),1.35,glass.replace('#a3401a','#f7e3a1')+`<path d="M10 -70L-6 20" stroke="#b9b3bd" stroke-width="7" stroke-linecap="round"/>`):'')},
  /* zips itself shut */
@@ -1400,7 +1450,7 @@ const more={
    +dude(f,{o:on?.12:.8,tilt:s*6,x:s*24,sq:f%2?.94:1.03,px:0,py:on?.9:-1,shut:on&&f%8<3?1:0,brow:1.2,aL:s>0?[40,-60]:[-40,60],aR:s>0?[440,60]:[360,-60],kL:s>0?24:0,kR:s<0?24:0,
     on:note(200+Math.sin(f)*60*(1-t),-240+t*372,(1-t)*f*50-7,1.3+t*1.1,'#7cc47f')})},
  /* sunglasses drop into place */
- cool(f){const t=ease(at(f,0,7)),y=-190+t*212;return dude(f,{o:f<8?.6:.25,px:0,py:-t,brow:f<8?.6:-1,tilt:f>8?-7:0,aL:f>8?[90,250]:REST,aR:f>8?[330,-6]:RESTR,sq:f===7||f===8?.93:1,
+ cool(f){const t=ease(at(f,0,7)),y=-190+t*212;return dude(f,{o:f<8?.6:.25,px:0,py:-t,brow:f<8?.6:0,mad:f<8?0:.6,mood:f<8?.4:.7,tilt:f>8?-7:0,aL:f>8?[90,250]:REST,aR:f>8?[330,-6]:RESTR,sq:f===7||f===8?.93:1,
     on:g(200,y,f<7?f*52:0,1,`<path d="M-108 -34H-4Q-6 34 -58 36T-108 -34ZM4 -34H108Q108 34 58 36T4 -34Z" fill="#120412"/><path d="M-108 -30H108" stroke="#120412" stroke-width="14" stroke-linecap="round"/><path d="M-88 -18l22 30M-66 -20l16 22M26 -18l22 30M48 -20l16 22" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${f>7?.85:.4}"/>`)})
    +(f>9&&f%4<2?g(330,-60,f*20,1.6,P.star):'')},
  /* plays a goblet drum */
@@ -1408,9 +1458,9 @@ const more={
    +g(200,318,f%8<4?-3:3,1,`<path d="M-92 -46C-88 20 -30 22 -30 50S-52 74 -52 82H52C52 74 30 78 30 50S88 20 92 -46Z" fill="#a8581e"/><path d="M0 -46H92C88 20 30 22 30 50S52 74 52 82H0Z" fill="#7a3a10"/><ellipse cy="-46" rx="92" ry="22" fill="#fff3dc"/><path d="M-70 -14H70" stroke="${G1}" stroke-width="8"/>`)
    +(a?`<path d="M96 236l-30 -18M92 262h-34" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`:`<path d="M304 236l30 -18M308 262h34" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
  /* tea solves everything */
- tea(f){const s=f>5&&f<14;return dude(f,{o:s?.3:f>13?.75:.1,shut:s?1:0,brow:f>13?1:0,px:.6,aL:REST,aR:s?[292,140]:[350,190],sq:s&&f%2?1.03:1,on:g(s?262:350,s?110:150,s?-26:0,1.15,glass)})+(f>13?steam(200,20,f,3):s?'':steam(350,120,f,3))},
+ tea(f){const s=f>5&&f<14;return dude(f,{o:s?.3:f>13?.75:.1,shut:s?1:0,brow:f>13?1:0,px:.6,aL:REST,aR:s?[292,140]:[350,190],gR:1,mood:.6,sq:s&&f%2?1.03:1,on:g(s?262:350,s?110:150,s?-26:0,1.15,glass)})+(f>13?steam(200,20,f,3):s?'':steam(350,120,f,3))},
  /* sulks and turns its back on you */
- sulk(f){const t=ease(at(f,2,6));return dude(f,{o:.02,px:-1,py:-.6,brow:-1.7,tilt:-6*t,x:-20*t,aL:t>.5?[250,196]:REST,aR:t>.5?[150,204]:RESTR,kR:f>7&&f%4<2?16:0,shut:f>9&&f%10<3?1:0})
+ sulk(f){const t=ease(at(f,2,6));return dude(f,{o:.02,px:-1,py:-.6,mad:1,tilt:-6*t,x:-20*t,aL:t>.5?[250,196]:REST,aR:t>.5?[150,204]:RESTR,kR:f>7&&f%4<2?16:0,shut:f>9&&f%10<3?1:0})
    +(f>6?g(372,-66,jit(f,3,3),1,`<path d="M-24 -30q24 30 0 60M24 -30q-24 30 0 60M-30 -24q30 24 60 0M-30 24q30 -24 60 0" fill="none" stroke="#c8102e" stroke-width="10" stroke-linecap="round"/>`):'')},
  /* nods off, with a bubble */
  snooze(f){const b=20+Math.abs(Math.sin(f*.28))*34;return dude(f,{o:.18+.12*Math.sin(f*.28),shut:1,tilt:10+Math.sin(f*.28)*4,aL:REST,aR:RESTR,on:`<circle cx="${230+b*.7}" cy="${66-b*.2}" r="${b}" fill="#b8ecfa" opacity=".85"/><path d="M${230+b*.4} ${66-b*.7}q${b*.2} -${b*.2} ${b*.5} -${b*.1}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`})
@@ -1577,9 +1627,9 @@ let fr=0,react=null;
 setInterval(()=>{
   if(document.hidden||calm)return;fr++;
   const box=view==='home'?$('main.home .mouth'):view==='ready'||view==='peek'?$('.dude'):view==='board'&&G?.done?$('.winner'):null;
-  if(box)box.innerHTML=frame(view==='board'?'win':view==='peek'?'eyes':'idle',fr);
+  if(box)act(box,view==='board'?'win':view==='peek'?'eyes':'idle',fr);
   const l=view==='play'&&$('#lips');
-  if(l){if(react&&++react.f>=react.n)react=null;if(react||playing)l.innerHTML=react?frame(react.id,react.f):frame('time',fr)}
+  if(l){if(react&&++react.f>=react.n)react=null;if(react||playing)react?act(l,react.id,react.f):act(l,'time',fr)}
 },110);
 /* Full-screen scene; the game clock is stopped meanwhile, a tap skips it */
 let ov=null;
@@ -1587,7 +1637,7 @@ function scene(id,say,n,done){
   if(!cfg.anim){done();return}
   const d=document.createElement('div');d.id='ov';d.setAttribute('role','status');d.innerHTML='<div></div><p class="big"></p>';d.lastChild.textContent=say;if(say.length>18)d.lastChild.classList.add('long');
   document.body.append(d);let f=0;const g=d.firstChild;
-  const step=()=>{g.innerHTML=frame(id,calm?n-3:f);SFX[id]?.(f);if(id==='count')d.lastChild.textContent=fa(3-Math.floor(f/9));if(++f>=n)fin()};
+  const step=()=>{act(g,id,calm?n-3:f);SFX[id]?.(f);if(id==='count')d.lastChild.textContent=fa(3-Math.floor(f/9));if(++f>=n)fin()};
   const fin=()=>{if(ov!==d)return;d.drop();shown=performance.now();done();tune()}, born=performance.now();
   d.drop=()=>{clearInterval(t);ov=null;d.remove()};
   ov=d;music(null);const t=setInterval(step,110);step();d.onclick=()=>{if(!bounce(born))fin()};

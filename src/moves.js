@@ -11,10 +11,10 @@ const glass=`<path d="M-26 -44C-26 -20 -14 -14 -14 0S-28 24 -24 40H24C28 24 14 1
 const hz=n=>220*2**(n/12);
 const more={
  /* "khak be saram": both hands come down on the head and the dust rises */
- dust(f){const k=f%5,hit=k<2;return dude(f,{o:.9,sq:hit?.86:1,shut:hit?1:0,brow:1.5,py:-.5,tilt:f%10<5?-4:4,aL:hit?[128,-66]:[10,-120],aR:hit?[272,-66]:[390,-120]})
+ dust(f){const k=f%5,hit=k<2;return dude(f,{o:.9,sq:hit?.86:1,shut:hit?1:0,brow:-1.5,py:-.5,tilt:f%10<5?-4:4,aL:hit?[128,-66]:[10,-120],aR:hit?[272,-66]:[390,-120]})
    +Array.from({length:7},(_,i)=>{const t=((f%5)/5+i*.37)%1;return `<circle cx="${200+(i-3)*46+jit(f,i,8)}" cy="${-40-t*90}" r="${10+t*20}" fill="#a8764a" opacity="${.75-t*.7}"/>`}).join('')},
  /* faints; a glass of sugar water comes to the rescue */
- faint(f){const a=ease(at(f,3,8));return dude(f,{o:f<4?.95:.35,shut:f<3?0:1,brow:1.3,tilt:-82*a,x:150*a,y:-150*a,aL:f<3?[112,30]:[-30,60],aR:f<3?[288,-40]:[430,60],kL:f>8&&f%6<2?26:0})
+ faint(f){const a=ease(at(f,3,8));return dude(f,{o:f<4?.95:.35,shut:f<3?0:1,brow:-1.3,tilt:-82*a,x:150*a,y:-150*a,aL:f<3?[112,30]:[-30,60],aR:f<3?[288,-40]:[430,60],kL:f>8&&f%6<2?26:0})
    +(f>7?[0,1,2].map(i=>g(-20+Math.cos(f*.6+i*2.1)*66,60+Math.sin(f*.6+i*2.1)*22,f*20,.95,P.star)).join(''):'')
    +(f>9?g(440-120*ease(at(f,9,14)),0,-12*at(f,13,16),1.35,glass.replace('#a3401a','#f7e3a1')+`<path d="M10 -70L-6 20" stroke="#b9b3bd" stroke-width="7" stroke-linecap="round"/>`):'')},
  /* zips itself shut */
@@ -37,7 +37,7 @@ const more={
    +dude(f,{o:on?.12:.8,tilt:s*6,x:s*24,sq:f%2?.94:1.03,px:0,py:on?.9:-1,shut:on&&f%8<3?1:0,brow:1.2,aL:s>0?[40,-60]:[-40,60],aR:s>0?[440,60]:[360,-60],kL:s>0?24:0,kR:s<0?24:0,
     on:note(200+Math.sin(f)*60*(1-t),-240+t*372,(1-t)*f*50-7,1.3+t*1.1,'#7cc47f')})},
  /* sunglasses drop into place */
- cool(f){const t=ease(at(f,0,7)),y=-190+t*212;return dude(f,{o:f<8?.6:.25,px:0,py:-t,brow:f<8?.6:-1,tilt:f>8?-7:0,aL:f>8?[90,250]:REST,aR:f>8?[330,-6]:RESTR,sq:f===7||f===8?.93:1,
+ cool(f){const t=ease(at(f,0,7)),y=-190+t*212;return dude(f,{o:f<8?.6:.25,px:0,py:-t,brow:f<8?.6:0,mad:f<8?0:.6,mood:f<8?.4:.7,tilt:f>8?-7:0,aL:f>8?[90,250]:REST,aR:f>8?[330,-6]:RESTR,sq:f===7||f===8?.93:1,
     on:g(200,y,f<7?f*52:0,1,`<path d="M-108 -34H-4Q-6 34 -58 36T-108 -34ZM4 -34H108Q108 34 58 36T4 -34Z" fill="#120412"/><path d="M-108 -30H108" stroke="#120412" stroke-width="14" stroke-linecap="round"/><path d="M-88 -18l22 30M-66 -20l16 22M26 -18l22 30M48 -20l16 22" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${f>7?.85:.4}"/>`)})
    +(f>9&&f%4<2?g(330,-60,f*20,1.6,P.star):'')},
  /* plays a goblet drum */
@@ -45,9 +45,9 @@ const more={
    +g(200,318,f%8<4?-3:3,1,`<path d="M-92 -46C-88 20 -30 22 -30 50S-52 74 -52 82H52C52 74 30 78 30 50S88 20 92 -46Z" fill="#a8581e"/><path d="M0 -46H92C88 20 30 22 30 50S52 74 52 82H0Z" fill="#7a3a10"/><ellipse cy="-46" rx="92" ry="22" fill="#fff3dc"/><path d="M-70 -14H70" stroke="${G1}" stroke-width="8"/>`)
    +(a?`<path d="M96 236l-30 -18M92 262h-34" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`:`<path d="M304 236l30 -18M308 262h34" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
  /* tea solves everything */
- tea(f){const s=f>5&&f<14;return dude(f,{o:s?.3:f>13?.75:.1,shut:s?1:0,brow:f>13?1:0,px:.6,aL:REST,aR:s?[292,140]:[350,190],sq:s&&f%2?1.03:1,on:g(s?262:350,s?110:150,s?-26:0,1.15,glass)})+(f>13?steam(200,20,f,3):s?'':steam(350,120,f,3))},
+ tea(f){const s=f>5&&f<14;return dude(f,{o:s?.3:f>13?.75:.1,shut:s?1:0,brow:f>13?1:0,px:.6,aL:REST,aR:s?[292,140]:[350,190],gR:1,mood:.6,sq:s&&f%2?1.03:1,on:g(s?262:350,s?110:150,s?-26:0,1.15,glass)})+(f>13?steam(200,20,f,3):s?'':steam(350,120,f,3))},
  /* sulks and turns its back on you */
- sulk(f){const t=ease(at(f,2,6));return dude(f,{o:.02,px:-1,py:-.6,brow:-1.7,tilt:-6*t,x:-20*t,aL:t>.5?[250,196]:REST,aR:t>.5?[150,204]:RESTR,kR:f>7&&f%4<2?16:0,shut:f>9&&f%10<3?1:0})
+ sulk(f){const t=ease(at(f,2,6));return dude(f,{o:.02,px:-1,py:-.6,mad:1,tilt:-6*t,x:-20*t,aL:t>.5?[250,196]:REST,aR:t>.5?[150,204]:RESTR,kR:f>7&&f%4<2?16:0,shut:f>9&&f%10<3?1:0})
    +(f>6?g(372,-66,jit(f,3,3),1,`<path d="M-24 -30q24 30 0 60M24 -30q-24 30 0 60M-30 -24q30 24 60 0M-30 24q30 -24 60 0" fill="none" stroke="#c8102e" stroke-width="10" stroke-linecap="round"/>`):'')},
  /* nods off, with a bubble */
  snooze(f){const b=20+Math.abs(Math.sin(f*.28))*34;return dude(f,{o:.18+.12*Math.sin(f*.28),shut:1,tilt:10+Math.sin(f*.28)*4,aL:REST,aR:RESTR,on:`<circle cx="${230+b*.7}" cy="${66-b*.2}" r="${b}" fill="#b8ecfa" opacity=".85"/><path d="M${230+b*.4} ${66-b*.7}q${b*.2} -${b*.2} ${b*.5} -${b*.1}" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`})

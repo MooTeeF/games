@@ -10,8 +10,8 @@ No sign-up, no server, no cookies. Each player's games and scores stay in their 
 
 - `src/word/cards.txt`, `src/mime/cards.txt` and `src/trivia/q.txt` hold the cards and questions. In them `!` marks a harder one.
 - `src/` also holds each game's page. After a change, run `python3 build.py` (Python 3, nothing to install).
-- `docs/` is the finished site that GitHub Pages serves. Commit it with your change.
-- `docs/zoom.html` and `docs/packs/` are finished files; `build.py` does not make them.
+- The `.html` files, `fonts/` and `packs/` beside this file are the finished site that GitHub Pages serves. Commit them with your change.
+- `zoom.html` and `packs/` are finished files; `build.py` does not make them.
 
 New cards, corrections and fixes are welcome: open an issue or a pull request.
 

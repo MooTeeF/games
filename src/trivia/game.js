@@ -28,6 +28,7 @@ let G=store.get('game'), view='home', tick=0, end=0, left=0, playing=false, last
 let extra=false, sure=false, screen='', since=-1e4; // settings opened; end-game tapped once; what is on screen and since when
 if(!okGame(G))G=null;
 @@LIPS@@
+YES.push(...YAY);YES.sort(()=>Math.random()-.5);
 const save=()=>store.set('game',G);
 const pick=a=>a[Math.random()*a.length|0];
 const mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -118,13 +119,12 @@ ${live&&!q.seen?`<div class="row">${p==='ask'?'<button data-a="none">هیچ‌ک
 <div class="act">${act}</div></main>`},
 
 wager(){return `<main><div><p>سؤال آخر از دسته‌ی</p><h2>${esc(G.q.cat)}</h2></div>
-<p>${one()?'چقدر شرط می‌بندی؟ روی اسمت بزن تا شرط عوض شود. درست بگویی همان را می‌گیری، غلط بگویی از دست می‌دهی.':'هر کس چقدر شرط می‌بندد؟ روی اسم بزنید تا شرطش عوض شود. درست بنویسد همان را می‌گیرد، غلط بنویسد از دست می‌دهد.'}</p>
+<p>${one()?'چقدر شرط می‌بندی؟ روی امتیازت بزن تا شرط عوض شود. درست بگویی همان را می‌گیری، غلط بگویی از دست می‌دهی.':'هر کس چقدر شرط می‌بندد؟ روی اسم بزنید تا شرطش عوض شود. درست بنویسد همان را می‌گیرد، غلط بنویسد از دست می‌دهد.'}</p>
 ${strip(G.names.map((_,i)=>`<button class="pl" ${team(i)} data-a="bet:${i}"><div>${chip(i)}</div><div><small>${['هیچی','نصف','همه'][G.bet[i]]}</small><small>${fa(stake(i))}</small></div></button>`).join(''))}
 <button class="main bigbtn" data-a="last">سؤال را نشان بده</button></main>`},
 
 end(){if(one()){const s=G.score[0],b=G.best??s;return `<main><div class="winner">${still('win')}</div><h2>${G.rec?'رکورد تازه!':s<b?'این بار نشد، دوباره!':'خسته نباشی!'}</h2>
-<div class="strip" style="--per:1;--lper:1"><div class="pl" ${team(0)}><span>امتیاز تو</span><b>${sgn(s)}</b></div><div class="pl" ${team(1)}><span>رکورد تو</span><b>${sgn(b)}</b></div></div>
-<p>${fa(G.right||0)} جواب درست از ${fa(G.asked||0)} سؤال</p>
+<div class="strip" style="--per:1;--lper:1"><div class="pl" ${team(0)}><span>امتیاز تو</span><b>${sgn(s)}</b></div><div class="pl" ${team(1)}><span>رکورد تو</span><b>${sgn(b)}</b></div><p>${fa(G.right||0)} تا از ${fa(G.asked||0)} تا را درست گفتی!</p></div>
 <div class="row"><button class="main bigbtn" data-a="start">یک بازی دیگر</button><button data-a="quit">صفحه‌ی اول</button></div></main>`}
 const o=G.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]),w=o.filter(x=>x[0]===o[0][0]);
 return `<main><div class="winner">${still('win')}</div><h2>${w.length>1?`${w.length>3?fa(w.length)+' نفر':w.map(x=>esc(G.names[x[1]])).join(' و ')} مساوی شدند!`:`${esc(G.names[w[0][1]])} برد!`}</h2>

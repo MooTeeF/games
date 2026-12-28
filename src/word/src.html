@@ -385,7 +385,7 @@ const A={
       playing=false;clearInterval(tick);left=G.left;react=null;
       const [id,say]=FOUL[foul++%FOUL.length];scene(id,say,20,run);return}
     fx(s===1?GOOD[good%GOOD.length]:SKIP[skip%SKIP.length]);
-    if(cfg.anim)react={id:s===1?['dance','kebab','wink'][good%3]:['cat','shrug','shrug'][skip%3],f:0,n:s===1?13:14};
+    if(cfg.anim)react={id:s===1?['dance','flower','kebab','kiss','wink','cool','shabash','tonbak'][good%8]:['cat','tea','shrug','sulk'][skip%4],f:0,n:s===1?15:16};
     s===1?good++:skip++;show()},
   undo(){const t=G.turn.pop();if(!t)return;used=used.filter(w=>w!==G.card.w);store.set('used',used);G.card={w:t.w,f:t.f};save();show()},
   pause,unpause(){run()},

@@ -4,7 +4,7 @@ r=lambda f:open(f,encoding='utf8').read()
 b=lambda f:base64.b64encode(open(f,'rb').read()).decode()
 css=r('css_base.css').replace('@@NEW@@',r('new.css'))+r('land.css')
 css=css.replace('@@F1@@',b('font1.woff2')).replace('@@F2@@',b('font2.woff2'))
-js=r('game.js').replace('@@LIPS@@',r('lips.js')+r('scenes.js')+r('../band.js')+r('music.js'))
+js=r('game.js').replace('@@LIPS@@',r('lips.js')+r('scenes.js')+r('../band.js')+r('music.js')+r('../moves.js'))
 n=sum('|' in l for l in r('q.txt').split('\n'))
 s=f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">

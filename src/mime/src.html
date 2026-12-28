@@ -394,8 +394,8 @@ const A={
     if(s===2)buzz(150);
     if(!cfg.anim){fx(s===1?GOOD[good++%GOOD.length]:SKIP[skip++%SKIP.length]);next();return}
     if(s===2){const [id,say]=FOUL[foul++%FOUL.length];scene(id,say,20,next)}
-    else if(s===1){fx(GOOD[good%GOOD.length]);const [id,say]=[['dance','آفرین!'],['kebab','نوش جان!'],['wink','ایول!'],['rope','گرفتی!']][good++%4];scene(id,say,13,next)}
-    else{fx(SKIP[skip%SKIP.length]);const [id,say]=[['cat','بی‌خیال!'],['shrug','نشد که نشد!']][skip++%2];scene(id,say,13,next)}},
+    else if(s===1){fx(GOOD[good%GOOD.length]);const [id,say]=[['dance','آفرین!'],YAY[0],['kebab','نوش جان!'],YAY[1],['wink','ایول!'],YAY[2],['rope','گرفتی!'],YAY[3],YAY[4]][good++%9];scene(id,say,15,next)}
+    else{fx(SKIP[skip%SKIP.length]);const [id,say]=[['cat','بی‌خیال!'],MEH[0],['shrug','نشد که نشد!'],MEH[1],MEH[2]][skip++%5];scene(id,say,16,next)}},
   undo(){const t=G.turn.pop();if(!t)return;seen=!cfg.tv;used=used.filter(w=>w!==G.card.w);store.set('used',used);G.card={w:t.w,c:t.c,p:t.p,r:1};save();show()},
   /* After a reload the actor may not have read the word yet */
   pause,unpause(){cfg.tv&&!G.card.r?A.peek():run()},

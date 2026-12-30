@@ -19,7 +19,7 @@ Four party games for one phone, in Persian and English, made by Summer Kabiri. P
 - You can add your own cards and questions in the first three games. They stay on your phone.
 - The character is a mouth with arms and legs who pulls faces, faints, drinks tea and plays the drum, all drawn in code.
 - The music and sounds are made in the browser too, with no recordings.
-- No sign-up, no server, no cookies. Each player's games and scores stay in their own browser (local storage).
+- No sign-up and no server of its own. Each player's games and scores stay in their own browser (local storage). Visits are counted with Google Analytics (page views, "Start a game" and "Send to friends" taps), which sets its own cookies; nothing about names, cards or scores is sent.
 
 ## Change or extend it
 

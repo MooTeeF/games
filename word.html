@@ -159,6 +159,10 @@ main.home h1{font-size:min(17vw,34vh);align-self:end}main.home p{margin:0;font-s
 .board main.over{display:grid;grid-template-columns:min(34vw,76vh) 1fr;align-content:center;column-gap:3vw}.over .winner{width:100%;grid-row:1/4}.board main.over{gap:6px 3vw}.over .bar{line-height:1.3;font-size:19px!important}.over .bar .big{font-size:min(9vw,16vh)!important}.over h2{font-size:min(7vw,15vh);text-align:start!important}.over .bar{padding:8px 10px}
 }
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SHB41X32RZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SHB41X32RZ');
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="go:setup"],[data-a="go:how"],#share');if(!b)return;
+gtag('event',b.id==='share'?'share':'game_start',{game:(location.pathname.split('/').pop()||'index.html').replace('.html',''),language:document.documentElement.lang})},true);</script>
 </head>
 <body>
 <div id="app"></div>

@@ -46,5 +46,5 @@ For anything larger than cards, open an issue first so we can agree on the idea 
 ## What to keep in mind
 
 - Photos in the zoom game are not accepted through pull requests for now, because each one needs its licence and credit checked.
-- No tracking, sign-up, ads or paid services. The games run from static files and keep everything in the browser.
+- No sign-up, ads or paid services. The games run from static files and keep cards, names and scores in the browser. The only outside script is Google Analytics, which counts visits and taps on "Start a game".
 - By contributing you agree that your code, cards and questions are released under the [MIT licence](LICENSE).

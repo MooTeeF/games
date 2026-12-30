@@ -171,6 +171,10 @@ button.pl{min-height:44px}
 .end .strip{--per:var(--lper)!important}.end .pl{font-size:clamp(14px,2.1vw,24px);padding:4px 12px}
 }
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SHB41X32RZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SHB41X32RZ');
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="go:setup"],[data-a="go:how"],#share');if(!b)return;
+gtag('event',b.id==='share'?'share':'game_start',{game:(location.pathname.split('/').pop()||'index.html').replace('.html',''),language:document.documentElement.lang})},true);</script>
 </head>
 <body>
 <div id="app"></div>

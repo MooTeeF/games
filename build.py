@@ -90,3 +90,19 @@ for p,at,name,d,lang in (('index.html','','شب‌نشینی','چهار بازی
 pages=['']+[f'{g}.html' for g in SAY]
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+''.join(
     f'<url><loc>{URL}{at}{g}</loc><xhtml:link rel="alternate" hreflang="fa" href="{URL}{g}"/><xhtml:link rel="alternate" hreflang="en" href="{URL}en/{g}"/></url>\n' for at in ('','en/') for g in pages)+f'<url><loc>{URL}bazi-dorehami.html</loc></url>\n</urlset>\n')
+
+# Visitor counting (Google Analytics, Summer's personal property "Game Night"). It counts page views,
+# taps on "Start a game" and taps on the menu's "Send to friends" button. No names, no card or score data.
+GA='G-SHB41X32RZ'
+TAG=f'''<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');
+addEventListener('click',e=>{{const b=e.target.closest&&e.target.closest('[data-a="go:setup"],[data-a="go:how"],#share');if(!b)return;
+gtag('event',b.id==='share'?'share':'game_start',{{game:(location.pathname.split('/').pop()||'index.html').replace('.html',''),language:document.documentElement.lang}})}},true);</script>
+'''
+import glob
+for p in sorted(glob.glob('*.html')+glob.glob('en/*.html')):
+    s=read(p)
+    if GA in s or '</head>' not in s:
+        if GA not in s:print('no head in',p)
+        continue
+    write(p,s.replace('</head>',TAG+'</head>',1))

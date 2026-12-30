@@ -106,3 +106,11 @@ for p in sorted(glob.glob('*.html')+glob.glob('en/*.html')):
         if GA not in s:print('no head in',p)
         continue
     write(p,s.replace('</head>',TAG+'</head>',1))
+
+# The invite panel on both menus: a QR code and the short address, so guests watching the TV can open the game themselves.
+import segno,io
+for p,u in (('index.html',URL),('en/index.html',URL+'en/')):
+    s=read(p)
+    if '<!--QR-->' not in s:continue
+    o=io.BytesIO();segno.make(u,error='m').save(o,kind='svg',border=1,dark='#35082a',xmldecl=False,svgns=True,nl=False,omitsize=True)
+    write(p,s.replace('<!--QR-->',o.getvalue().decode()).replace('<!--ADDR-->',u.replace('https://','').rstrip('/')))

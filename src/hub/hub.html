@@ -25,6 +25,8 @@ footer a{color:#ffbe1a;font-weight:700;display:inline-block;padding:6px 4px}
 nav button{transition:opacity .12s steps(2),filter .12s steps(2)}
 nav.spin button{opacity:.28}nav.spin button.on{opacity:1}
 dialog{border:0;border-radius:24px;padding:22px 22px 20px;width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 24px);overflow:auto;color:#35082a;background:#fff}
+dialog .qr{width:min(230px,52vw,46dvh);margin:0 auto 8px}dialog .qr svg{display:block;width:100%;height:auto}@media(max-height:480px){#invite{padding:14px 20px}#invite .qr{width:36dvh}#invite h2{font-size:26px;margin-bottom:2px}#invite p{margin-bottom:6px}#invite .addr{margin-bottom:8px}}
+dialog .addr{text-align:center;font:800 clamp(17px,4.6vw,22px)/1.3 Vazirmatn,Tahoma,sans-serif;margin:0 0 16px}
 dialog::backdrop{background:rgba(53,8,42,.72)}
 dialog h2{margin:0 0 10px;font:400 clamp(28px,7vw,38px)/1.2 Lalezar,Tahoma,sans-serif}
 dialog p{margin:0 0 14px}dialog ol{list-style:persian}dialog ol,dialog ul{margin:0 0 16px;padding-inline-start:24px}dialog li{margin-bottom:8px}
@@ -61,6 +63,10 @@ iframe.warm{visibility:hidden;pointer-events:none}
 <li>تیم‌ها را بچینید و «بزن بریم»!</li></ol>
 <p>لب‌گزه و ادا اطوار دست‌کم چهار نفر می‌خواهند. حاضرجواب و ذره‌بین دونفره هم می‌چسبند. حاضرجواب تک‌نفره هم دارد.</p>
 <div class="row"><button class="go" data-close>فهمیدم</button></div></dialog>
+<dialog id="invite" aria-labelledby="invite-h"><h2 id="invite-h">بقیه رو هم خبر کن</h2>
+<p>با دوربین گوشی این رو اسکن کنین، یا آدرس پایین رو باز کنین.</p>
+<div class="qr"><!--QR--></div><p class="addr" dir="ltr"><!--ADDR--></p>
+<div class="row"><button class="go" id="send">فرستادن لینک</button><button class="soft" data-close>بستن</button></div></dialog>
 <dialog id="pick" aria-labelledby="pick-h"></dialog>
 <dialog id="won" aria-labelledby="won-h"></dialog>
 <script type="application/json" id="frames">@@FRAMES@@</script>
@@ -128,7 +134,8 @@ $('#won-open').onclick=()=>{
 };
 tools();
 /* Players pass the link on themselves: the phone's own share sheet, or the link on the clipboard */
-$('#share').onclick=async()=>{const b=$('#share'),url=$('link[rel=canonical]')?.href||location.href.split('#')[0];
+$('#share').onclick=()=>$('#invite').showModal();
+$('#send').onclick=async()=>{const b=$('#send'),url=$('link[rel=canonical]')?.href||location.href.split('#')[0];
   try{if(navigator.share)await navigator.share({title:document.title,text:'شب‌نشینی: چهار بازی دورهمی با یک گوشی',url});
     else{await navigator.clipboard.writeText(url);const t=b.textContent;b.textContent='لینک کپی شد';setTimeout(()=>b.textContent=t,1800)}}catch{}};
 

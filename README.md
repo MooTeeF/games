@@ -13,7 +13,7 @@ Four party games for one phone, in Persian and English, made by Summer Kabiri. P
 | **لب‌گزه** / Bite Your Tongue | One person guesses, the rest of the team explains the word without saying the forbidden ones. Only the guesser must not see the card. | 4 or more, in 2 to 4 teams | 654 cards | 311 cards |
 | **ادا اطوار** / All Hands | Charades: films, proverbs, jobs, animals, feelings and more. The actor reads the card, everyone else keeps their eyes shut, then the clock starts. | 4 or more, in 2 to 4 teams | 881 cards, 219 of them proverbs | 305 cards |
 | **حاضرجواب** / Quick Wit | A quiz board. Pick a category and a value, answer first, steal from the others, bet on the last question. | 1 to 13, or 2 to 4 teams. Alone, you play against your own best score | 1590 questions | 648 questions |
-| **ذره‌بین** / Close Up | A photo starts very close and slowly zooms out. The sooner you guess, the more points. | 2 or more | 409 photos | the same 409 photos |
+| **ذره‌بین** / Close Up | A photo starts very close and slowly zooms out. The sooner you guess, the more points. | 2 or more | 273 photos | the same 273 photos |
 
 - The Persian and English cards and questions were each written for their own language, not translated.
 - You can add your own cards and questions in the first three games. They stay on your phone.
